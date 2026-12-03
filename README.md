@@ -19,7 +19,7 @@ nowcaption.co.uk, with no cookies, analytics, adverts or trackers (see the
 ## Thanks
 
 The look and the components come from [techlm77.co.uk](https://techlm77.co.uk/). Both sites are
-built with Aleta Lovelace's libraries [Jel](https://github.com/tiadrop/jel-ts) and
+built with [Aleta Lovelace](https://github.com/tiadrop)'s libraries [Jel](https://github.com/tiadrop/jel-ts) and
 [Timeline](https://github.com/tiadrop/timeline), used with her permission and under the MIT licence.
 Their notices are kept in the built site at `/assets/licenses.txt`.
 

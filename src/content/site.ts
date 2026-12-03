@@ -38,7 +38,7 @@ export const footerNotices: Rich[] = [
   ],
   "Other product and company names on this site, such as Discord, NVIDIA, Whisper, Vosk, Moonshine, Parakeet, April-ASR and Live Captions, belong to their owners. They are used only to say what NowCaption works with and to report our own published test results. NowCaption is not affiliated with or endorsed by them.",
   [
-    "This website is built with Aleta’s libraries ", { label: "Jel", href: "https://www.npmjs.com/package/@xtia/jel" },
+    "This website is built with ", { label: "Aleta", href: "https://github.com/tiadrop" }, "’s libraries ", { label: "Jel", href: "https://www.npmjs.com/package/@xtia/jel" },
     " and ", { label: "Timeline", href: "https://www.npmjs.com/package/@xtia/timeline" },
     " (MIT; ", { label: "licences", href: "/assets/licenses.txt" },
     ") and published from ", { label: "its own repository", href: "https://github.com/Techlm77/nowcaption.co.uk" }, " on GitHub.",
