@@ -10,21 +10,11 @@ captions for Linux, by Techlm77.
 - **See which languages are coming, and ask for yours first:**
   [nowcaption.co.uk/#languages](https://nowcaption.co.uk/#languages)
 
-This repository holds the website itself. It rebuilds every hour, so the latest release, GitHub
+This repository holds the website's source code ([notes for changing it](docs/maintaining.md)). The
+site rebuilds every hour, so the latest release, GitHub
 numbers, reviews and language progress stay up to date. Visitors' browsers only load files from
 nowcaption.co.uk, with no cookies, analytics, adverts or trackers (see the
 [privacy note](https://nowcaption.co.uk/privacy/)).
-
-## Building it yourself
-
-```sh
-npm ci --ignore-scripts
-npm run build     # builds the site into dist/
-npm run preview   # http://127.0.0.1:8795/
-```
-
-Node 20 or newer. How the site is put together, and how to change it, is in
-[docs/maintaining.md](docs/maintaining.md).
 
 ## Thanks
 
