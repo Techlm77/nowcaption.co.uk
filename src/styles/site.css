@@ -4,7 +4,7 @@
 :root {
   --radius: 14px;
   --wide: 72rem;
-  --text-width: 44rem;
+  --text-width: 100%;   /* text uses the full page width (user, 3 Dec) */
   --card: rgba(22, 17, 28, 0.82);
   --code-bg: #07050a;
   --bar-other: #7a7086;
@@ -103,7 +103,7 @@ strong { color: #fff; }
   border: 1px solid var(--line-strong); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
 }
 .figure figcaption { color: var(--text-dim); font-size: 0.9rem; margin-top: 0.6rem; }
-.shots { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; max-width: 60rem; }
+.shots { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; }
 .zoomable { cursor: zoom-in; }
 
 /* Key numbers */
@@ -161,7 +161,7 @@ tr.highlight th { box-shadow: inset 3px 0 0 var(--pink); }
 /* Bar charts: inline SVG with their values written as text; the same numbers are in the tables */
 .chart {
   background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius);
-  padding: 1.1rem; margin: 1.25rem 0; max-width: 46rem;
+  padding: 1.1rem; margin: 1.25rem 0;
 }
 .chart figcaption strong { color: #fff; }
 .chart svg { display: block; width: 100%; height: auto; margin-top: 0.5rem; }
@@ -192,7 +192,7 @@ tr.highlight th { box-shadow: inset 3px 0 0 var(--pink); }
 .faq h3 { font-size: 1.12rem; margin-top: 1.9rem; }
 
 /* Reviews, copied in at build time */
-.reviews { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); margin: 1.5rem 0; max-width: 62rem; }
+.reviews { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); margin: 1.5rem 0; }
 .review {
   background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius);
   padding: 1.2rem 1.3rem; margin: 0;
@@ -226,7 +226,7 @@ tr.highlight th { box-shadow: inset 3px 0 0 var(--pink); }
 /* Footer */
 .site-footer { padding: 3rem 1.25rem 3.5rem; color: var(--text-dim); font-size: 0.92rem; background: rgba(8, 5, 11, 0.6); }
 .site-footer .inner { max-width: var(--wide); margin: 0 auto; }
-.site-footer p { max-width: 52rem; }
+.site-footer p { max-width: none; }
 .footer-links { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
 .footer-links li { margin: 0; }
 .footer-links a { color: var(--text); }
