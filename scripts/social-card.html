@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- The link preview picture (public/assets/social-card.png, 1200×630). Re-render with:
+     chromium --headless --hide-scrollbars --window-size=1200,630 --screenshot=public/assets/social-card.png scripts/social-card.html -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Noto Sans", "Cantarell", sans-serif; color: #ece6f0; padding: 64px 72px;
+    background:
+      radial-gradient(circle at 86% 30%, transparent 0 230px, rgba(255,255,255,0.035) 231px 254px, transparent 255px),
+      radial-gradient(ellipse 60% 70% at 8% 12%, rgba(110, 20, 150, 0.6), transparent 70%),
+      radial-gradient(ellipse 55% 60% at 94% 96%, rgba(208, 16, 48, 0.5), transparent 70%),
+      linear-gradient(160deg, #120a1a, #0b0810 60%, #12070c);
+    display: flex; flex-direction: column;
+  }
+  .brand { display: flex; align-items: center; gap: 22px; }
+  .brand img { width: 84px; height: 84px; border-radius: 18px; }
+  h1 { font-size: 76px; font-weight: 800; letter-spacing: -1.5px; color: #fff; }
+  h1 sup { font-size: 30px; font-weight: 600; color: #a59cb0; vertical-align: 38px; }
+  .bar { width: 96px; height: 6px; border-radius: 3px; background: linear-gradient(120deg, #7a1a9c, #d01030); margin: 30px 0 22px; }
+  h2 { font-size: 44px; font-weight: 700; color: #fff; }
+  p { font-size: 27px; color: #a59cb0; margin-top: 12px; }
+  .shot { margin-top: auto; width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 18px 50px rgba(0,0,0,0.5); }
+  .url { position: absolute; right: 72px; top: 92px; font-size: 26px; font-weight: 600; color: #ffb3c8;
+         padding: 6px 18px; border-radius: 999px; background: rgba(255, 92, 138, 0.13); border: 1px solid rgba(255, 92, 138, 0.3); }
+</style>
+</head>
+<body>
+  <div class="brand"><img src="../public/assets/nowcaption-icon.png" alt=""><h1>NowCaption<sup>™</sup></h1></div>
+  <div class="url">nowcaption.co.uk</div>
+  <div class="bar"></div>
+  <h2>Free, offline live captions for Linux</h2>
+  <p>Recognised on your own computer · no GPU · no account · open source</p>
+  <img class="shot" src="../public/assets/captions-1.2.0.png" alt="">
+</body>
+</html>

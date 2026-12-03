@@ -1,0 +1,39 @@
+/* The design tokens: colours, fonts and sizes. Everything else reads these, so a new look
+   starts here. The logo's colours run from #500070 (purple) to #d01030 (red). */
+:root {
+  color-scheme: dark;
+
+  --background: #0b0810;
+  --panel: rgba(16, 11, 22, 0.84);
+  --menu: rgba(22, 16, 30, 0.96);
+  --surface: #16111c;
+  --surface-raised: #1e1726;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --hover: rgba(255, 255, 255, 0.06);
+  --hover-strong: rgba(255, 255, 255, 0.1);
+
+  --text: #ece6f0;
+  --text-dim: #a59cb0;
+  --pink: #ff5c8a;
+  --violet: #c39bff;
+  --red: #d01030;
+
+  --accent: linear-gradient(120deg, #7a1a9c, #d01030);
+  --accent-soft: rgba(255, 92, 138, 0.13);
+  --accent-glow: rgba(255, 92, 138, 0.12);
+
+  --sans: "Noto Sans", "Cantarell", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Hack", "DejaVu Sans Mono", ui-monospace, monospace;
+
+  --panel-height: 44px;
+  --titlebar-height: 38px;
+  --window-radius: 11px;
+
+  /* the wallpaper: two glows in the logo's colours and a faint ring */
+  --wallpaper:
+    radial-gradient(circle at 72% 58%, transparent 0 238px, rgba(255, 255, 255, 0.035) 239px 262px, transparent 263px),
+    radial-gradient(ellipse 60% 70% at 12% 18%, rgba(110, 20, 150, 0.55), transparent 70%),
+    radial-gradient(ellipse 55% 60% at 88% 86%, rgba(208, 16, 48, 0.42), transparent 70%),
+    linear-gradient(160deg, #120a1a, #0b0810 60%, #12070c);
+}

@@ -1,0 +1,21 @@
+{
+  "name": "nowcaption-co-uk",
+  "private": true,
+  "version": "1.0.0",
+  "description": "nowcaption.co.uk: the NowCaption website, built with Jel, Timeline and friends",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/fetch-data.mjs",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "preview": "python3 -m http.server 8795 --bind 127.0.0.1 --directory dist"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@xtia/jel": "^0.13.1",
+    "@xtia/timeline": "^1.4.4"
+  }
+}

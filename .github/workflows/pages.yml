@@ -1,0 +1,51 @@
+name: Pages
+# Builds nowcaption.co.uk and publishes it with GitHub Pages: on every push to main, once a day
+# (so new releases, GitHub numbers and reviews show up), and by hand. The data is fetched here,
+# at build time; if a fetch fails, the copy saved in data/site-data.json is used instead.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Install (exact versions from package-lock.json, no install scripts)
+        run: |
+          node --version
+          npm ci --ignore-scripts
+      - name: Fetch the latest release, GitHub numbers and reviews
+        run: node scripts/fetch-data.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Build
+        run: npm run build
+      - name: Check the output
+        run: |
+          test -f dist/index.html && test -f dist/CNAME
+          ! grep -rIl '{{' dist --include='*.html'
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
