@@ -29,6 +29,11 @@ from GitHub, and saves them in `data/site-data.json` (if a fetch fails, the save
 no training status saved at all, the Languages section is left out). Browsers only ever load files
 from nowcaption.co.uk.
 
+Each language in the training status is `ready`, `training`, `next` or `waiting` (shown as "On
+hold"), and one still training or up next may have an `estimate` date (YYYY-MM-DD), shown as
+"Expected early/mid/late <month>". An estimate that isn't a real date, or is more than 200 days
+out, is dropped without failing the rest.
+
 To preview other language data, point `NC_TRAINING_FILE` at a training status file and
 `NC_REQUESTS_FILE` at a JSON list of issues (as GitHub's issues API returns them), then build:
 `NC_TRAINING_FILE=status.json NC_REQUESTS_FILE=issues.json npm run data && npm run build`. Both

@@ -10,7 +10,7 @@ export type Release = { tag: string; name: string; published: string; url: strin
 
 /** the parts that may not be saved yet (the training status, and the requests that go with it) */
 type Optional = {
-  training?: { updated: string; languages: { code: string; name: string; status: LanguageState }[] };
+  training?: { updated: string; languages: { code: string; name: string; status: LanguageState; estimate?: string }[] };
   requests?: { languages: Record<string, { people: number; working: boolean } | undefined> };
 };
 
@@ -30,21 +30,31 @@ export const ratings = { count: centres.ratings.count, average: centres.ratings.
 export const writtenReviews = centres.reviews;
 export const reviewSource = centres.source;
 
-const STATE_ORDER: LanguageState[] = ["ready", "training", "next"];
+const STATE_ORDER: LanguageState[] = ["ready", "training", "next", "waiting"];
 
-/** the languages being trained, ready ones first, each with how many people asked for it and whether
- *  it's being worked on; null when no training status has been saved yet */
+/** the languages being trained, ready ones first, each with when it's expected to be ready (if it
+ *  isn't), how many people asked for it and whether it's being worked on; null when no training
+ *  status has been saved yet */
 export const languageProgress = training?.languages.length ? {
   updated: longDate(training.updated),
   ready: training.languages.filter((l) => l.status === "ready").length,
   total: training.languages.length,
   languages: [...training.languages]
     .sort((a, b) => STATE_ORDER.indexOf(a.status) - STATE_ORDER.indexOf(b.status))
-    .map(({ code, name, status }) => {
+    .map(({ code, name, status, estimate }) => {
       const asked = requests?.languages[code];
-      return { name, status, people: asked?.people ?? 0, working: !!asked?.working };
+      return { name, status, expected: estimate && partOfMonth(estimate), people: asked?.people ?? 0, working: !!asked?.working };
     }),
 } : null;
+
+/** "early December", "mid-December" or "late December" (with the year when it isn't this year's),
+ *  for a YYYY-MM-DD date: estimates are rough, so no exact day */
+function partOfMonth(iso: string) {
+  const date = new Date(`${iso}T12:00:00Z`), day = date.getUTCDate();
+  const month = date.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" });
+  const year = date.getUTCFullYear() === new Date().getUTCFullYear() ? "" : ` ${date.getUTCFullYear()}`;
+  return `${day <= 10 ? "early " : day <= 20 ? "mid-" : "late "}${month}${year}`;
+}
 
 /** when the numbers were fetched, and when the site was built */
 export const dataDate = longDate(gh.fetched);

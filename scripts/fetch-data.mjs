@@ -10,7 +10,7 @@ import { readFile, writeFile } from "node:fs/promises";
 const REPO = "Techlm77/NowCaption";
 const REVIEWS_URL = "https://techlm77.co.uk/data/nowcaption-reviews.json";
 const TRAINING_URL = "https://techlm77.co.uk/data/nowcaption-training.json";
-const LANGUAGE_STATES = ["ready", "training", "next"];
+const LANGUAGE_STATES = ["ready", "training", "next", "waiting"];
 const REQUEST_LABEL = "language request"; // the label the issue form gives a request
 const WORKING_LABEL = "working on it";    // added by hand when work on a requested language starts
 const OUT = new URL("../data/site-data.json", import.meta.url);
@@ -103,13 +103,24 @@ function checkTraining(feed) {
     if (!LANGUAGE_STATES.includes(status)) throw new Error(`bad status ${JSON.stringify(status)} for ${name}`);
     if (codes.has(code) || names.has(name.toLowerCase())) throw new Error(`${name} (${code}) is listed twice`);
     codes.add(code); names.add(name.toLowerCase());
-    return { code, name, status };
+    const estimate = checkEstimate(l?.estimate, status, feed.updated);
+    return estimate ? { code, name, status, estimate } : { code, name, status };
   });
   const ready = languages.filter((l) => l.status === "ready").length;
   if ((feed.ready !== undefined && feed.ready !== ready) || (feed.total !== undefined && feed.total !== languages.length)) {
     throw new Error(`the counts (${feed.ready} of ${feed.total} ready) don't match the list (${ready} of ${languages.length})`);
   }
   return { updated: new Date(feed.updated).toISOString(), languages };
+}
+
+/** an expected date (YYYY-MM-DD) for a language still training or up next, within 200 days of the
+ *  status; anything else is dropped rather than failing the whole status */
+function checkEstimate(value, status, updated) {
+  if (value === undefined || !["training", "next"].includes(status)) return undefined;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+  const t = Date.parse(`${value}T12:00:00Z`), from = Date.parse(updated);
+  if (Number.isNaN(t) || new Date(t).toISOString().slice(0, 10) !== value) return undefined;
+  return t > from - 86400e3 && t < from + 200 * 86400e3 ? value : undefined;
 }
 
 /** every issue with the request label, open and closed (GitHub's issues API also returns pull requests) */
