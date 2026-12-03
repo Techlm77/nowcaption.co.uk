@@ -23,9 +23,16 @@ the bar, Copy buttons, the screenshot viewer, numbers counting up, bars growing 
 All of it respects *reduce motion*.
 
 The numbers are fetched when the site is built, not when someone visits: `scripts/fetch-data.mjs`
-gets the latest release, stars and forks from GitHub and the ratings and reviews from
-techlm77.co.uk, and saves them in `data/site-data.json` (if a fetch fails, the saved copy is used).
-Browsers only ever load files from nowcaption.co.uk.
+gets the latest release, stars and forks from GitHub, the ratings and reviews and the languages'
+training status from techlm77.co.uk, and the language requests (issues labelled "language request")
+from GitHub, and saves them in `data/site-data.json` (if a fetch fails, the saved copy is used; with
+no training status saved at all, the Languages section is left out). Browsers only ever load files
+from nowcaption.co.uk.
+
+To preview other language data, point `NC_TRAINING_FILE` at a training status file and
+`NC_REQUESTS_FILE` at a JSON list of issues (as GitHub's issues API returns them), then build:
+`NC_TRAINING_FILE=status.json NC_REQUESTS_FILE=issues.json npm run data && npm run build`. Both
+write into `data/site-data.json`, so run `npm run data` without them afterwards.
 
 ## Where things are
 
@@ -42,7 +49,7 @@ src/
     site.ts           name, address, the footer's links and notices (trade mark, official sources, other names)
     home.ts           the home page's title and description, and the order of its sections
     sections/         one file per home-page section: hero, what, install, reviews, gamers, compared,
-                      benchmarks, training, prosCons, story, future, faq
+                      benchmarks, training, prosCons, story, languages, future, faq
     history.ts        the history page: milestones and releases (newer releases come from GitHub)
     privacy.ts        the privacy note
     types.ts          the shape all of it follows
@@ -50,7 +57,7 @@ src/
     header/ sectionNav/ section/ footer/ head/ skipLink/
     blocks/           draws a section's blocks, each with the component below that fits it
     richText/ note/ codeBlock/ actions/ stats/ screenshot/ viewer/ table/ barChart/
-    cards/ timeline/ review/ faq/
+    cards/ timeline/ review/ faq/ languages/
     button/ link/ glyph/ svg/
   services/           the numbers (data.ts), dates (format.ts), animation (motion.ts)
   styles/
@@ -58,7 +65,7 @@ src/
     base.css          page basics: text, headings, lists
 scripts/
   build.mjs           the build (see above)
-  fetch-data.mjs      gets the numbers and reviews
+  fetch-data.mjs      gets the numbers, reviews, language status and language requests
   social-card.html    the picture shown when a link is shared (how to make it is at the top)
 public/               copied as it is: CNAME, pictures
 ```
@@ -92,7 +99,8 @@ compare two versions. `max` is the value a full-length bar stands for. Mark NowC
 wide paragraphs get). Each part's own styling is next to it, eg `src/components/table/table.css`.
 
 **Deploy.** Push to `main`: `.github/workflows/pages.yml` builds and publishes the site with GitHub
-Pages, and also rebuilds it once a day so new releases, GitHub numbers and reviews show up.
+Pages, and also rebuilds it every hour so new releases, GitHub numbers, reviews, the languages' status
+and requests for them show up.
 `public/CNAME` points GitHub Pages at nowcaption.co.uk.
 
 ## Thanks

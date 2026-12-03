@@ -30,6 +30,7 @@ export type Block =
   | { cards: Card[] }
   | { timeline: Milestone[] }
   | { reviews: Review[] }
+  | { languages: Language[]; label: string }
   | { questions: Question[] };
 
 /** a big link button; `badge` is a small count inside it */
@@ -62,6 +63,12 @@ export type Series = { name: string; label: string; ours?: boolean };
 export type Card = { title: string; items: Rich[] };
 export type Milestone = { title: string; text: Rich };
 export type Review = { stars: number; summary: string; text: string; author: string; distro: string; version: string; date: string };
+
+/** how far along a language is: finished training, being trained, or the next to be trained */
+export type LanguageState = "ready" | "training" | "next";
+/** a language NowCaption is learning: its `status` in words (`state` picks how it looks), the link to
+ *  `ask` for it first, how many people already have (`asked`), and `working` once work on it starts */
+export type Language = { name: string; state: LanguageState; status: string; ask?: Link; asked?: string; working?: string };
 
 /** a question and its answer; `schema: false` leaves it out of the FAQ data for search engines */
 export type Question = { id: string; question: string; answer: Rich; schema?: false };

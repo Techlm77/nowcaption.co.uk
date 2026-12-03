@@ -2,17 +2,26 @@
 // Visitors' browsers never contact GitHub or any other service: everything is written into
 // the pages as plain HTML. If a fetch fails, the last saved data is kept and the build goes on.
 // No dependencies: Node 20+ has fetch built in. Set GITHUB_TOKEN to raise GitHub's rate limit.
+// For previews: NC_TRAINING_FILE=<path> reads the language training status from a file instead of
+// techlm77.co.uk, and NC_REQUESTS_FILE=<path> reads language requests from a file of issues (as
+// GitHub's issues API returns them) instead of GitHub.
 import { readFile, writeFile } from "node:fs/promises";
 
 const REPO = "Techlm77/NowCaption";
 const REVIEWS_URL = "https://techlm77.co.uk/data/nowcaption-reviews.json";
+const TRAINING_URL = "https://techlm77.co.uk/data/nowcaption-training.json";
+const LANGUAGE_STATES = ["ready", "training", "next"];
+const REQUEST_LABEL = "language request"; // the label the issue form gives a request
+const WORKING_LABEL = "working on it";    // added by hand when work on a requested language starts
 const OUT = new URL("../data/site-data.json", import.meta.url);
 
 const headers = { "User-Agent": "nowcaption.co.uk-build", Accept: "application/vnd.github+json" };
-if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+// the token goes to GitHub's API only, never to the other sites the data comes from
+const auth = process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
 
 async function getJson(url, extraHeaders = {}) {
-  const res = await fetch(url, { headers: { ...headers, ...extraHeaders }, signal: AbortSignal.timeout(20_000) });
+  const github = new URL(url).origin === "https://api.github.com";
+  const res = await fetch(url, { headers: { ...headers, ...(github ? auth : {}), ...extraHeaders }, signal: AbortSignal.timeout(20_000) });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return res.json();
 }
@@ -51,8 +60,92 @@ try {
   console.warn(`Reviews fetch failed, keeping the saved reviews: ${e.message}`);
 }
 
+// The languages being trained and how far along each is. Optional: with none saved yet, the site
+// is built without its Languages section.
+try {
+  const file = process.env.NC_TRAINING_FILE;
+  const feed = file ? JSON.parse(await readFile(file, "utf8")) : await getJson(TRAINING_URL, { Accept: "application/json" });
+  data.training = checkTraining(feed);
+  const ready = data.training.languages.filter((l) => l.status === "ready").length;
+  console.log(`Languages: ${ready} of ${data.training.languages.length} ready, as of ${data.training.updated}${file ? ` (from ${file})` : ""}`);
+} catch (e) {
+  console.warn(`Training status fetch failed, ${data.training ? "keeping the saved status" : "no status saved: the Languages section is left out"}: ${e.message}`);
+}
+
+// Requests to have a language first: GitHub issues with the "language request" label, open and closed.
+if (data.training) {
+  try {
+    const file = process.env.NC_REQUESTS_FILE;
+    const issues = file ? JSON.parse(await readFile(file, "utf8")) : await requestIssues();
+    data.requests = { languages: countRequests(issues, data.training.languages), fetched: new Date().toISOString() };
+    const asked = Object.entries(data.requests.languages).map(([code, r]) => `${code} ${r.people}${r.working ? " (being worked on)" : ""}`);
+    console.log(`Language requests: ${asked.length ? asked.join(", ") : "none"}${file ? ` (from ${file})` : ""}`);
+  } catch (e) {
+    console.warn(`Language requests fetch failed, keeping the saved requests: ${e.message}`);
+  }
+}
+
 if (!data.github || !data.reviews) {
   console.error("No data saved yet and a fetch failed: the build needs data/site-data.json.");
   process.exit(1);
 }
 await writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
+
+/** the training status, checked: a date, and languages each with a code, a name and a known status */
+function checkTraining(feed) {
+  if (!feed || typeof feed !== "object" || !Array.isArray(feed.languages) || !feed.languages.length) throw new Error("unexpected format");
+  if (typeof feed.updated !== "string" || Number.isNaN(Date.parse(feed.updated))) throw new Error("no valid \"updated\" date");
+  const codes = new Set(), names = new Set();
+  const languages = feed.languages.map((l) => {
+    const code = l?.code, name = typeof l?.name === "string" ? l.name.trim() : l?.name, status = l?.status;
+    if (typeof code !== "string" || !/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(code)) throw new Error(`bad language code ${JSON.stringify(code)}`);
+    if (typeof name !== "string" || !/^\p{L}[\p{L}\p{M} '’()-]{0,39}$/u.test(name)) throw new Error(`bad language name ${JSON.stringify(name)}`);
+    if (!LANGUAGE_STATES.includes(status)) throw new Error(`bad status ${JSON.stringify(status)} for ${name}`);
+    if (codes.has(code) || names.has(name.toLowerCase())) throw new Error(`${name} (${code}) is listed twice`);
+    codes.add(code); names.add(name.toLowerCase());
+    return { code, name, status };
+  });
+  const ready = languages.filter((l) => l.status === "ready").length;
+  if ((feed.ready !== undefined && feed.ready !== ready) || (feed.total !== undefined && feed.total !== languages.length)) {
+    throw new Error(`the counts (${feed.ready} of ${feed.total} ready) don't match the list (${ready} of ${languages.length})`);
+  }
+  return { updated: new Date(feed.updated).toISOString(), languages };
+}
+
+/** every issue with the request label, open and closed (GitHub's issues API also returns pull requests) */
+async function requestIssues() {
+  const issues = [];
+  for (let page = 1; page <= 20; page++) {
+    const batch = await getJson(`https://api.github.com/repos/${REPO}/issues?labels=${encodeURIComponent(REQUEST_LABEL)}&state=all&per_page=100&page=${page}`);
+    if (!Array.isArray(batch)) throw new Error("unexpected format");
+    issues.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return issues;
+}
+
+/** per language code: how many different people asked for it, and whether an open request is being worked on */
+function countRequests(issues, languages) {
+  if (!Array.isArray(issues)) throw new Error("unexpected format");
+  const byName = new Map(languages.map((l) => [l.name.toLowerCase(), l.code]));
+  const people = new Map(), working = new Set();
+  for (const issue of issues) {
+    if (!issue || issue.pull_request || typeof issue.user?.login !== "string") continue;
+    const code = requestedLanguage(issue, byName);
+    if (!code) continue;
+    if (!people.has(code)) people.set(code, new Set());
+    people.get(code).add(issue.user.login.toLowerCase());
+    const labels = Array.isArray(issue.labels) ? issue.labels.map((l) => String(typeof l === "string" ? l : l?.name).toLowerCase()) : [];
+    if (issue.state === "open" && labels.includes(WORKING_LABEL)) working.add(code);
+  }
+  return Object.fromEntries(languages.filter((l) => people.has(l.code))
+    .map((l) => [l.code, { people: people.get(l.code).size, working: working.has(l.code) }]));
+}
+
+/** the language an issue asks for: the name after "Language request:" in its title, or else the
+ *  answer under "### Language" in the issue form's text; only a language in the list counts */
+function requestedLanguage({ title, body }, byName) {
+  const fromTitle = typeof title === "string" ? /^\s*language request:\s*(.+?)\s*$/i.exec(title)?.[1] : undefined;
+  const fromForm = typeof body === "string" ? /^###[ \t]*language[ \t]*\r?\n(?:[ \t]*\r?\n)*[ \t]*(\S[^\r\n]*?)[ \t]*$/im.exec(body)?.[1] : undefined;
+  return [fromTitle, fromForm].map((name) => name && byName.get(name.toLowerCase())).find(Boolean);
+}

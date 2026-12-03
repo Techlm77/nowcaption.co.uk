@@ -27,7 +27,7 @@ export const sections: Section[] = [
           ],
           [
             { strong: "No third parties." },
-            " Every file on these pages comes from nowcaption.co.uk itself: no fonts, scripts or images are loaded from anywhere else. The GitHub numbers and reviews you see were copied in when the site was last built, so your browser doesn’t contact GitHub or any other service to show them.",
+            " Every file on these pages comes from nowcaption.co.uk itself: no fonts, scripts or images are loaded from anywhere else. The GitHub numbers, reviews and language progress you see were copied in when the site was last built, so your browser doesn’t contact GitHub or any other service to show them.",
           ],
           [
             { strong: "No cookies or storage." },

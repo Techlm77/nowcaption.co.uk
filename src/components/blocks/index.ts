@@ -6,6 +6,7 @@ import { barChart } from "../barChart";
 import { cards } from "../cards";
 import { codeBlock } from "../codeBlock";
 import { questions } from "../faq";
+import { languages } from "../languages";
 import { note } from "../note";
 import { reviews } from "../review";
 import { rich } from "../richText";
@@ -32,5 +33,6 @@ function block(b: Block): DOMContent {
   if ("cards" in b) return cards(b.cards);
   if ("timeline" in b) return timeline(b.timeline);
   if ("reviews" in b) return reviews(b.reviews);
+  if ("languages" in b) return languages(b.languages, b);
   return questions(b.questions);
 }

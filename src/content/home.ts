@@ -6,12 +6,14 @@ import { faq } from "./sections/faq";
 import { future } from "./sections/future";
 import { gamers } from "./sections/gamers";
 import { install } from "./sections/install";
+import { languages } from "./sections/languages";
 import { prosCons } from "./sections/prosCons";
 import { reviews } from "./sections/reviews";
 import { story } from "./sections/story";
 import { training } from "./sections/training";
 import { what } from "./sections/what";
 import { buildDate, latest } from "../services/data";
+import type { Section } from "./types";
 
 export { hero } from "./sections/hero";
 export { questions } from "./sections/faq";
@@ -20,7 +22,10 @@ export const title = "NowCaption: free, offline live captions for Linux";
 export const description = "The official NowCaption™ website, by Techlm77: free, open-source live captions for Linux that run offline on your own computer, with no GPU and no subscription.";
 export const updated = `Page last updated on ${buildDate}, for NowCaption ${latest.version}.`;
 
-export const sections = [what, install, reviews, gamers, compared, benchmarks, training, prosCons, story, future, faq];
+// Languages is left out until there is a training status to show (see sections/languages.ts)
+export const sections: Section[] = [
+  what, install, reviews, gamers, compared, benchmarks, training, prosCons, story, ...(languages ? [languages] : []), future, faq,
+];
 
 /** the facts for the page's SoftwareApplication data */
 export const app = {

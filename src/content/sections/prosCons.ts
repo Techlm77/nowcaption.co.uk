@@ -1,5 +1,12 @@
 // Advantages and limitations.
-import type { Section } from "../types";
+import type { Rich, Section } from "../types";
+import { languageProgress } from "../../services/data";
+import { plural } from "../../services/format";
+
+const total = languageProgress?.total;
+const englishOnly: Rich = total
+  ? ["English only for now; ", { label: `${total} more ${plural(total, "language is", "languages are")} on the way`, href: "#languages" }, "."]
+  : "English only.";
 
 export const prosCons: Section = {
   id: "pros-cons",
@@ -25,7 +32,7 @@ export const prosCons: Section = {
         {
           title: "Limitations",
           items: [
-            "English only.",
+            englishOnly,
             "Mistakes still happen: about 13 words in 100 on everyday speech.",
             "A short sentence straight after a pause can show slightly later than in 1.1.x.",
             "Strong accents, overlapping voices, music and noisy recordings reduce accuracy; sung lyrics are mostly wrong.",

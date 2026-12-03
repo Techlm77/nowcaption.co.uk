@@ -1,12 +1,12 @@
 name: Pages
-# Builds nowcaption.co.uk and publishes it with GitHub Pages: on every push to main, once a day
+# Builds nowcaption.co.uk and publishes it with GitHub Pages: on every push to main, once an hour
 # (so new releases, GitHub numbers and reviews show up), and by hand. The data is fetched here,
 # at build time; if a fetch fails, the copy saved in data/site-data.json is used instead.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 5 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: read

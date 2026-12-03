@@ -1,0 +1,39 @@
+// The languages NowCaption is learning, how far along each one is, and asking for yours first.
+// The status and the requests come from services/data.ts, as of the last build. With no status
+// saved yet, there is no section (null) and it is left out of the page.
+import type { Block, Language, Section } from "../types";
+import { languageProgress as progress } from "../../services/data";
+import { plural } from "../../services/format";
+import { site } from "../site";
+
+const STATUS = { ready: "Ready", training: "Training now", next: "Up next" };
+
+/** GitHub's form for a language request, filled in with the language */
+const askLink = (name: string) =>
+  `${site.repo}/issues/new?template=language-request.yml&title=${encodeURIComponent(`Language request: ${name}`)}&language=${encodeURIComponent(name)}`;
+
+const list: Language[] = (progress?.languages ?? []).map(({ name, status, people, working }) => ({
+  name,
+  state: status,
+  status: STATUS[status],
+  ask: status === "ready" ? { label: "Ask for it first", href: askLink(name) } : undefined,
+  asked: people ? `Asked for by ${people} ${plural(people, "person", "people")}` : undefined,
+  working: working ? "Being worked on" : undefined,
+}));
+
+function blocks({ ready, total, updated }: NonNullable<typeof progress>): Block[] {
+  return [
+    { p: `NowCaption is learning ${total} more ${plural(total, "language", "languages")}. Each one has to pass the same four checks as English before it ships: fewer than 14 wrong words in every 100 on everyday speech, less than a fifth of one CPU core, under 380 MB of memory and a download under 150 MB.` },
+    ...(ready ? [{ note: `${ready} of ${total} ${plural(ready, "is", "are")} ready and coming in NowCaption 1.2.5.` }] : []),
+    { p: "Want yours first? Ask for it on GitHub (you'll need a free GitHub account). I'll move it to the front of the queue and reply to you there when I start on it." },
+    { languages: list, label: `The ${total} ${plural(total, "language", "languages")} and how far along each one is` },
+    { p: `Updated ${updated}.`, style: "small muted" },
+  ];
+}
+
+export const languages: Section | null = progress && {
+  id: "languages",
+  nav: "Languages",
+  title: "Languages",
+  blocks: blocks(progress),
+};

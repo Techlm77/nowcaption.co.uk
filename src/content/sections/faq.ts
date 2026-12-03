@@ -1,5 +1,19 @@
 // Frequently asked questions. These also go into the page's FAQ data for search engines, unless `schema: false`.
-import type { Question, Section } from "../types";
+import type { Question, Rich, Section } from "../types";
+import { languageProgress } from "../../services/data";
+import { plural } from "../../services/format";
+
+/** English for now, and the languages on their way when there's a training status to point to */
+function languagesAnswer(): Rich {
+  if (!languageProgress) return "English only. Recognising other languages and translating between them are future goals, not current features.";
+  const { ready, total } = languageProgress;
+  return [
+    `English, for now. NowCaption is learning ${total} more ${plural(total, "language", "languages")}`,
+    ready ? `, and ${ready} of them ${plural(ready, "is", "are")} ready and coming in NowCaption 1.2.5` : "",
+    ". See ", { label: "Languages", href: "#languages" }, ready ? " for the list, and to ask for yours first." : " for the list.",
+    " Translating between languages is a future goal, not a current feature.",
+  ];
+}
 
 export const questions: Question[] = [
   {
@@ -57,7 +71,7 @@ export const questions: Question[] = [
   {
     id: "faq-languages",
     question: "Which languages does NowCaption support?",
-    answer: "English only. Recognising other languages and translating between them are future goals, not current features.",
+    answer: languagesAnswer(),
   },
   {
     id: "faq-free",

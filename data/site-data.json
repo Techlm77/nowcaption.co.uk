@@ -203,12 +203,12 @@
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.4"
       }
     ],
-    "fetched": "2026-12-03T08:46:05.402Z"
+    "fetched": "2026-12-03T11:14:19.572Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-03T08:36:02Z",
+    "updated": "2026-12-03T10:40:36Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -231,5 +231,94 @@
         "date": "2026-10-27"
       }
     ]
+  },
+  "training": {
+    "updated": "2026-12-03T11:13:34.000Z",
+    "languages": [
+      {
+        "code": "es",
+        "name": "Spanish",
+        "status": "ready"
+      },
+      {
+        "code": "pt",
+        "name": "Portuguese",
+        "status": "ready"
+      },
+      {
+        "code": "fr",
+        "name": "French",
+        "status": "ready"
+      },
+      {
+        "code": "de",
+        "name": "German",
+        "status": "ready"
+      },
+      {
+        "code": "it",
+        "name": "Italian",
+        "status": "ready"
+      },
+      {
+        "code": "ru",
+        "name": "Russian",
+        "status": "ready"
+      },
+      {
+        "code": "uk",
+        "name": "Ukrainian",
+        "status": "ready"
+      },
+      {
+        "code": "pl",
+        "name": "Polish",
+        "status": "ready"
+      },
+      {
+        "code": "nl",
+        "name": "Dutch",
+        "status": "ready"
+      },
+      {
+        "code": "sv",
+        "name": "Swedish",
+        "status": "ready"
+      },
+      {
+        "code": "da",
+        "name": "Danish",
+        "status": "ready"
+      },
+      {
+        "code": "cs",
+        "name": "Czech",
+        "status": "ready"
+      },
+      {
+        "code": "ro",
+        "name": "Romanian",
+        "status": "training"
+      },
+      {
+        "code": "el",
+        "name": "Greek",
+        "status": "training"
+      },
+      {
+        "code": "fi",
+        "name": "Finnish",
+        "status": "next"
+      },
+      {
+        "code": "hu",
+        "name": "Hungarian",
+        "status": "next"
+      }
+    ]
+  },
+  "requests": {
+    "languages": {},
+    "fetched": "2026-12-03T11:14:20.039Z"
   }
 }
