@@ -1,0 +1,11 @@
+/* The small buttons: Copy, and the screenshot viewer's controls. */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px;
+  border: 1px solid var(--line-strong); background: var(--hover); color: var(--text);
+  font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--hover-strong); }
+
+@media (forced-colors: active) {
+  .btn { border: 1px solid ButtonText; }
+}

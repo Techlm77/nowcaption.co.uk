@@ -1,0 +1,22 @@
+/* A section of the page: full width with a line under it, its content centred. */
+.section { padding: 4.5rem 1.25rem; border-bottom: 1px solid var(--line); }
+.section > .inner { max-width: var(--wide); margin: 0 auto; }
+.section > .inner > h2:not(:first-child) { margin-top: 3rem; } /* a second heading in one section */
+/* runs of text keep to --text-width (theme.css) */
+.section > .inner > :is(p, h3, ul:not(.stats), ol:not(.timeline)) { max-width: var(--text-width); }
+
+.hero { padding-top: 4rem; }
+.eyebrow {
+  display: inline-block; margin: 0 0 1.1rem; padding: 0.25rem 0.8rem; border-radius: 999px;
+  background: var(--accent-soft); border: 1px solid rgba(255, 92, 138, 0.28);
+  color: var(--pink-pale); font-weight: 600; font-size: 0.9rem;
+}
+
+@media (max-width: 40rem) {
+  .section { padding: 3rem 1rem; }
+  .hero { padding-top: 2.5rem; }
+  .eyebrow { border-radius: 12px; }
+}
+@media print {
+  .section { border: 0; padding: 1rem 0; }
+}

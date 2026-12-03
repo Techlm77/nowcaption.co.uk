@@ -1,0 +1,15 @@
+/* Screenshots with a caption; several sit side by side. With the script, each opens in the viewer. */
+.figure { margin: 1.75rem 0; }
+.figure img {
+  display: block; max-width: 100%; height: auto; border-radius: 12px;
+  border: 1px solid var(--line-strong); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+.figure figcaption { color: var(--text-dim); font-size: 0.9rem; margin-top: 0.6rem; }
+.shots { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; }
+
+.zoom {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;
+  border-radius: 12px; text-align: left;
+}
+.zoom img { transition: filter 0.2s; }
+.zoom:hover img { filter: brightness(1.08); }

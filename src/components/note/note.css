@@ -1,0 +1,7 @@
+/* A highlighted paragraph; a bold start reads as its heading. */
+.note {
+  background: var(--accent-soft); border: 1px solid rgba(255, 92, 138, 0.22); border-left: 4px solid var(--pink);
+  border-radius: 10px; padding: 0.9rem 1.1rem; margin: 1.4rem 0; max-width: var(--text-width);
+}
+.note p { margin-bottom: 0; }
+.note strong:first-child { display: block; }

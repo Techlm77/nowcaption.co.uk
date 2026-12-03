@@ -1,0 +1,15 @@
+/* Key numbers in cards. The live ones (from GitHub and the software centres) sit two to a row on phones. */
+.stats { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin: 1.75rem 0; padding: 0; list-style: none; }
+.stat {
+  position: relative; overflow: hidden; margin: 0; padding: 1.15rem 1.2rem 1.05rem;
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius);
+}
+.stat::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); }
+.stat .value { display: block; font-size: 1.75rem; font-weight: 700; line-height: 1.2; color: #fff; font-variant-numeric: tabular-nums; }
+.stat .label { display: block; color: var(--text-dim); font-size: 0.92rem; margin-top: 0.3rem; }
+
+@media (max-width: 40rem) {
+  .stat .value { font-size: 1.5rem; }
+  .live-numbers { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .live-numbers .stat { padding: 0.95rem 1rem 0.9rem; }
+}

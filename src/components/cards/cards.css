@@ -1,0 +1,5 @@
+/* Cards side by side, each a heading and a list (two columns when there's room). */
+.cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 1.15rem 1.25rem; }
+.card h3 { margin-top: 0; font-size: 1.1rem; }
+.card ul:last-child { margin-bottom: 0; }

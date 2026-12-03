@@ -1,0 +1,26 @@
+/* The bar at the top: the name on the left, the page's sections on the right. */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+}
+@supports (backdrop-filter: blur(10px)) {
+  .site-header { backdrop-filter: blur(14px) saturate(1.2); }
+}
+.site-header .inner {
+  max-width: 86rem; margin: 0 auto; padding: 0 1rem;
+  display: flex; align-items: center; gap: 1rem; min-height: 3.5rem;
+}
+.site-name {
+  display: inline-flex; align-items: center; gap: 0.55rem; flex: none;
+  font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; white-space: nowrap;
+}
+.site-name img { border-radius: 7px; }
+.tm { font-size: 0.6em; vertical-align: super; font-weight: 600; color: var(--text-dim); margin-left: 1px; }
+
+@media (max-width: 40rem) {
+  .site-header .inner { flex-wrap: wrap; gap: 0; padding: 0.4rem 0 0; }
+  .site-name { padding: 0 1rem; }
+}
+@media print {
+  .site-header { display: none; }
+}

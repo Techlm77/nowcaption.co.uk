@@ -1,0 +1,368 @@
+// The 1.2.2 benchmarks: speech model v4 against v3, test sets, accents, resources and the test setup.
+import type { Section } from "../types";
+
+export const benchmarks: Section = {
+  id: "benchmarks",
+  nav: "Benchmarks",
+  title: "NowCaption 1.2.2 benchmarks",
+  blocks: [
+    { p: "1.2.2 brings speech model v4. The first part below compares it with v3, the model in 1.2.0 and 1.2.1, on exactly the same audio and PC; further down are 1.2.0's measurements of v3 against v2. 1.2.3 and 1.2.4 use the same speech model, so these results still hold: 1.2.4's fix for repeated words left accuracy unchanged (13.04% → 13.03% of words wrong)." },
+    { h3: "What the numbers mean", id: "terms" },
+    {
+      list: [
+        [
+          { strong: "Words wrong" },
+          " (word error rate, WER): the words that had to be changed, added or removed to turn the captions into what was actually said, as a share of the words said. 13% means roughly 13 mistakes per 100 words. British and American spellings count as the same word.",
+        ],
+        [
+          { strong: "Delay" },
+          " (latency): the time from the end of a spoken word until it shows on screen in its final form. The ",
+          { strong: "median" },
+          " is the typical word; the ",
+          { strong: "90%" },
+          " and ",
+          { strong: "99%" },
+          " figures (p90, p99) say how long the slowest 10% and 1% of words take.",
+        ],
+        [
+          { strong: "Continuous use" },
+          " is how the app runs: one stream that never stops, with pauses between sentences. A ",
+          { strong: "fresh stream" },
+          " starts the recogniser anew for each clip, as many benchmarks do. v2 lost words when someone started talking after a pause, so it did much worse in continuous use; v3 was trained to fix that.",
+        ],
+        [
+          { strong: "The ranges in brackets" },
+          " are 95% ranges: the clips were redrawn 2,000 times, and the change stayed inside that range 95% of the time. A change counts as real when its whole range lies on one side of zero.",
+        ],
+      ],
+    },
+    { h3: "1.2.2: speech model v4 against v3", id: "v4" },
+    { p: "v4 is v3 trained further on transcripts that keep the first and last words of each recording, with an encoder that no longer repeats the same work at every step. It was measured on 28 and 29 October 2026 with the same audio, settings and PC as v3's published results from 26 October; v3 wasn't measured again." },
+    {
+      stats: [
+        { value: "13.31% → 13.04%", label: "words wrong in continuous use: fewer, beyond chance" },
+        { value: "17.7% → 7.2%", label: "of one CPU core for the speech model, fed non-stop speech in real time" },
+        { value: "13.78% → 13.47%", label: "words wrong on 2,992 accented clips from 20 regions" },
+        { value: "−6 ms", label: "typical delay until a word shows (continuous use)" },
+      ],
+      label: "Headline changes from 1.2.0 to 1.2.2",
+    },
+    {
+      chart: {
+        id: "v4-acc",
+        title: "Words wrong: speech model v4 against v3",
+        note: "Lower is better. Continuous live use unless noted; the same clips for both models.",
+        label: "Words wrong: speech model v4 against v3",
+        max: 16,
+        series: [{ name: "v3", label: "v3 (1.2.0, 1.2.1)" }, { name: "v4", label: "v4 (1.2.2)", ours: true }],
+        rows: [
+          { name: "Everyday speech", values: ["13.31%", "13.04%"] },
+          { name: "Everyday, fresh stream", values: ["13.18%", "12.89%"] },
+          { name: "Unseen clips", values: ["12.43%", "12.33%"] },
+          { name: "Accents (20 regions)", values: ["13.78%", "13.47%"] },
+          { name: "Hard cases", values: ["9.07%", "8.82%"] },
+        ],
+      },
+    },
+    {
+      chart: {
+        id: "v4-lat",
+        title: "Delay until a word shows, continuous use",
+        note: "Lower is better. Time from the end of a spoken word until it is on screen, over about 46,000 words.",
+        label: "Delay until a word shows, continuous use",
+        max: 0.8,
+        series: [{ name: "v3", label: "v3 (1.2.0, 1.2.1)" }, { name: "v4", label: "v4 (1.2.2)", ours: true }],
+        rows: [
+          { name: "Median", values: ["0.210 s", "0.204 s"] },
+          { name: "90% of words", values: ["0.406 s", "0.403 s"] },
+          { name: "95% of words", values: ["0.472 s", "0.468 s"] },
+          { name: "99% of words", values: ["0.619 s", "0.620 s"] },
+        ],
+      },
+    },
+    {
+      chart: {
+        id: "v4-cpu",
+        title: "CPU time per second of speech",
+        note: "Lower is better. 0.10 = a tenth of one CPU core; Ryzen 7 7800X3D, one thread.",
+        label: "CPU time per second of speech",
+        max: 0.25,
+        series: [{ name: "v3", label: "v3 (1.2.0, 1.2.1)" }, { name: "v4", label: "v4 (1.2.2)", ours: true }],
+        rows: [{ name: "NowCaption alone", values: ["0.161", "0.073"] }, { name: "Speech model, real time", values: ["0.177", "0.072"] }, { name: "Real audio capture", values: ["0.195", "0.093"] }],
+      },
+    },
+    {
+      chart: {
+        id: "v4-mem",
+        title: "Peak memory of the caption process",
+        note: "Lower is better. Resident memory of the test process; the app's window adds to it.",
+        label: "Peak memory of the caption process",
+        max: 400,
+        series: [{ name: "v3", label: "v3 (1.2.0, 1.2.1)" }, { name: "v4", label: "v4 (1.2.2)", ours: true }],
+        rows: [{ name: "NowCaption alone", values: ["352 MB", "331 MB"] }, { name: "Real audio capture", values: ["353 MB", "336 MB"] }, { name: "Speech model, real time", values: ["353 MB", "325 MB"] }],
+      },
+    },
+    {
+      table: {
+        id: "v4",
+        caption: "NowCaption 1.2.0 and 1.2.1 (speech model v3) against 1.2.2 (v4)",
+        note: "Through the app's own caption pipeline on a Ryzen 7 7800X3D, one thread; a minus means fewer mistakes or less time with v4",
+        columns: ["Measurement", { label: "v3", num: true }, { label: "v4", num: true }, "Change (95% range)"],
+        rows: [
+          ["Words wrong, continuous use (8 everyday sets, 3,200 clips)", "13.31%", "13.04%", "−0.27 points (−0.47 to −0.07)"],
+          ["Words wrong, fresh stream per clip", "13.18%", "12.89%", "−0.28 points (−0.49 to −0.08)"],
+          ["400 other clips per set, never used to choose the model: continuous", "12.43%", "12.33%", "−0.10 points (−0.30 to +0.11), within chance"],
+          ["The same, fresh stream", "12.19%", "11.94%", "−0.26 points (−0.47 to −0.06)"],
+          ["Accent set, all 2,992 clips (continuous)", "13.78%", "13.47%", "Average of the 20 regions −0.51 points (−0.85 to −0.11)"],
+          ["Hard cases: gaming, names, numbers, live streams, 370 clips (continuous)", "9.07%", "8.82%", "Average of the 4 kinds −0.26 points (−0.59 to +0.07), within chance"],
+          ["First two words after a pause wrong (continuous)", "17.4%", "16.9%", []],
+          ["Delay, continuous: median / 90% / 95% / 99%", "0.210 / 0.406 / 0.472 / 0.619 s", "0.204 / 0.403 / 0.468 / 0.620 s", "Median −6 ms (−8 to −6), on the words both got right"],
+          ["Delay, fresh stream: median / 90% / 95% / 99%", "0.235 / 0.448 / 0.513 / 0.658 s", "0.226 / 0.435 / 0.501 / 0.646 s", "Median −9 ms (−10 to −8)"],
+          ["Delay through real audio capture, median (LibriSpeech clean / other)", "0.201 / 0.240 s", "0.192 / 0.226 s", []],
+          ["Clips where a word repeats four or more times (9,762 clips, continuous)", "1", "4", "See the limitations below"],
+          ["CPU, NowCaption alone (CPU seconds per second of audio)", "0.161", "0.073", "−55%"],
+          ["CPU, 10 minutes of non-stop speech in real time (speech model)", "17.7% of a core", "7.2% of a core", "7.0–7.2% in four runs"],
+          ["One model step (160 ms of audio): median / slowest 1%", "28 / 37 ms", "11 / 13 ms", []],
+          ["Peak memory of the caption pipeline (test program, alone)", "352 MB", "331 MB", []],
+          ["Audio dropped through real capture", "not measured", "none (18,502 blocks)", []],
+          ["Words printed over noise / instrumental music", "0 / 35", "0 / 27", "In the same two music clips"],
+          ["Speech model download", "127 MB", "111 MB", []],
+        ],
+      },
+    },
+    { p: { strong: "Known limitations of v4." } },
+    {
+      list: [
+        "Very occasionally it repeats a word several times in a row (\"sir sir sir sir sir sir sird\" for an unusual name): in 4 of 9,762 test clips, where v3 did it in 1.",
+        "On LibriSpeech's harder audiobook speakers it is slightly worse in one of our tests (6.42% → 6.70% words wrong over six runs), though not in the others.",
+        "Slightly worse but within chance: Northern English accents (6.0% → 6.5%), AMI meetings and Earnings-22 calls on the other clips (about +0.2 points) and live-stream talk in the hard cases (+0.2). Common Voice's short sentences straight after a pause show 17 ms later.",
+        "The hard-case references are what two NVIDIA models agreed on, one of them the model that wrote v4's training transcripts, which may favour v4 on that set.",
+        "The whole app's memory hasn't been measured again under the same conditions; the 436 and 385 MB figures below are 1.2.0's.",
+      ],
+    },
+    {
+      p: [
+        "Every test set and accent region with its range, the hardware and the method are in the ",
+        { label: "benchmark README", href: "https://github.com/Techlm77/NowCaption/blob/main/benchmark/README.md#whats-new-in-122-speech-model-v4" },
+        ".",
+      ],
+    },
+    { h3: "1.2.0: speech model v3 against v2", id: "v3-vs-v2" },
+    { p: "1.2.0 brought speech model v3. These measurements compare it with v2, the model in 1.1.x, on exactly the same audio, on the same day and the same PC." },
+    {
+      stats: [
+        { value: "17.31% → 13.31%", label: "words wrong in continuous use: about 23% fewer mistakes" },
+        { value: "28% → 17%", label: "of the first two words after a pause wrong" },
+        { value: "17.24% → 13.78%", label: "words wrong on 2,992 accented clips from 20 regions" },
+        { value: "−13 ms", label: "typical delay until a word shows (continuous use)" },
+      ],
+      label: "Headline changes from 1.1.x to 1.2.0",
+    },
+    {
+      table: {
+        id: "main",
+        caption: "NowCaption 1.1.x (speech model v2) against 1.2.0 (v3)",
+        note: "Eight everyday test sets, 400 clips each, through the app's own caption pipeline; 26 October 2026",
+        columns: [
+          "Measurement",
+          { label: "1.1.x (v2)", num: true },
+          { label: "1.2.0 (v3)", num: true },
+          "Change (95% range)",
+        ],
+        rows: [
+          ["Words wrong, continuous use", "17.31%", "13.31%", "−4.01 points (−4.45 to −3.59)"],
+          ["Words wrong, fresh stream per clip", "13.51%", "13.18%", "−0.34 points (−0.65 to −0.03)"],
+          ["400 other clips per set, never used to choose the model: continuous", "16.18%", "12.43%", "−3.76 points (−4.16 to −3.35)"],
+          ["The same, fresh stream", "12.65%", "12.19%", "−0.46 points (−0.75 to −0.16)"],
+          ["First two words after a pause wrong (continuous)", "28.4%", "17.4%", []],
+          ["Accent set, 2,992 clips in 20 regions (continuous)", "17.24%", "13.78%", "−3.46 points (−3.86 to −3.04)"],
+          ["Delay, continuous: median / 90% / 99%", "0.219 / 0.399 / 0.591 s", "0.210 / 0.406 / 0.619 s", "Median −13 ms (−15 to −10), 90% −6 ms (−9 to −2), 99% +28 ms, on the words both got right"],
+          ["Delay, fresh stream: median / 90% / 99%", "0.317 / 0.528 / 0.736 s", "0.235 / 0.448 / 0.658 s", "Median −82 ms (−84 to −80)"],
+          ["Clips where a word repeats four or more times", "6", "0", []],
+          ["CPU, 10 minutes of non-stop speech in real time", "17.2% of a core", "17.7% of a core", []],
+          ["Peak memory of the caption pipeline (test program)", "321 MB", "353 MB", []],
+          ["Speech model download", "101 MB", "127 MB", []],
+        ],
+      },
+    },
+    {
+      table: {
+        id: "sets",
+        caption: "Words wrong by test set",
+        note: "400 clips each from the ESB English test sets; a minus means fewer mistakes with v3",
+        columns: [
+          "Test set",
+          { label: "Continuous v2", num: true },
+          { label: "Continuous v3", num: true },
+          "Change (95% range)",
+          { label: "Fresh v2", num: true },
+          { label: "Fresh v3", num: true },
+          "Change (95% range)",
+        ],
+        rows: [
+          ["AMI (meetings)", "25.8%", "16.4%", "−9.35 (−11.2 to −7.5)", "19.8%", "16.5%", "−3.23 (−4.7 to −1.9)"],
+          ["Common Voice (home microphones, accents)", "27.5%", "17.5%", "−10.02 (−11.9 to −8.3)", "18.3%", "17.2%", "−1.08 (−2.4 to +0.2)"],
+          ["URGENT 2024 (noisy speech)", "28.2%", "22.1%", "−6.05 (−7.5 to −4.7)", "20.7%", "21.6%", "+0.88 (0.0 to +1.7)"],
+          ["Earnings-22 (business calls, accents)", "19.8%", "16.8%", "−2.99 (−4.1 to −1.9)", "17.1%", "16.6%", "−0.54 (−1.5 to +0.4)"],
+          ["GigaSpeech (podcasts, YouTube)", "16.4%", "14.0%", "−2.45 (−3.5 to −1.5)", "13.3%", "13.6%", "+0.21 (−0.3 to +0.8)"],
+          ["VoxPopuli (speeches, accents)", "9.5%", "9.0%", "−0.52 (−1.0 to −0.1)", "9.0%", "9.2%", "+0.19 (−0.2 to +0.6)"],
+          ["LibriSpeech test-other (harder audiobooks)", "8.1%", "7.3%", "−0.73 (−1.3 to −0.2)", "7.0%", "7.5%", "+0.46 (−0.1 to +1.0)"],
+          ["LibriSpeech test-clean (clear audiobooks)", "3.3%", "3.4%", "+0.06 (−0.4 to +0.5)", "2.9%", "3.3%", "+0.38 (+0.1 to +0.7)"],
+          ["Average of the eight", "17.31%", "13.31%", "−4.01 (−4.45 to −3.59)", "13.51%", "13.18%", "−0.34 (−0.65 to −0.03)"],
+        ],
+      },
+    },
+    { h3: "Accents", id: "accents" },
+    { p: "2,992 clips from 20 regions, from Common Voice 22's accent labels, the Edinburgh International Accents of English Corpus, Google's British Isles recordings (OpenSLR 83) and CORAAL for African-American English. 16 of the 20 regions are better beyond chance and none is worse beyond chance. The other four (Northern Ireland, US Hispanic, US Northeast and US South) have only 5 to 15 clips each, too few to tell: three of them are better, and US Hispanic (5 clips) is 5.0 points worse. With a fresh stream per clip, every region is within chance of v2." },
+    {
+      table: {
+        id: "accent",
+        caption: "Words wrong by accent region, continuous use",
+        columns: ["Region", { label: "1.1.x (v2)", num: true }, { label: "1.2.0 (v3)", num: true }],
+        rows: [
+          ["Africa", "25.8%", "23.0%"],
+          ["Australia and New Zealand", "13.8%", "9.5%"],
+          ["Canada", "14.3%", "7.6%"],
+          ["England, Midlands", "8.7%", "6.2%"],
+          ["England, North", "7.6%", "6.0%"],
+          ["England, South", "12.1%", "10.4%"],
+          ["India and South Asia", "24.4%", "17.7%"],
+          ["Ireland and Northern Ireland", "22.6%", "19.8%"],
+          ["Other second-language English", "20.5%", "17.7%"],
+          ["Scotland", "13.3%", "10.6%"],
+          ["UK, general", "18.8%", "13.0%"],
+          ["US, African-American English", "21.4%", "19.9%"],
+          ["US, general", "18.8%", "12.1%"],
+          ["US, regional (Midwest, West, Northeast, South, Hispanic)", "13.8%", "10.7%"],
+          ["Wales", "9.4%", "7.1%"],
+          ["All 2,992 clips", "17.24%", "13.78%"],
+        ],
+      },
+    },
+    { h3: "After a pause, and through the real audio system", id: "pauses" },
+    { p: "The first words after a pause are the hardest: the model has nothing yet to go on. v3 gets them wrong far less often (in continuous use, 28.4% → 17.4% for the first two words of each clip; on Common Voice, 41.1% → 19.0%). The cost is that a short sentence straight after a pause shows a little later than before: on the accent set, which is mostly short sentences, 26 ms later at the median and 44 ms later for the slowest tenth of words." },
+    { p: "Played into a real PipeWire sound device and captured as the app does it, from the moment the audio player starts until the caption is ready (not counting the screen):" },
+    {
+      table: {
+        id: "e2e",
+        caption: "Delay through real audio capture, LibriSpeech, one clip per speaker",
+        columns: [
+          "Delay",
+          { label: "test-clean, v2", num: true },
+          { label: "test-clean, v3", num: true },
+          { label: "test-other, v2", num: true },
+          { label: "test-other, v3", num: true },
+        ],
+        rows: [
+          ["Median", "0.254 s", "0.201 s", "0.295 s", "0.240 s"],
+          ["90% of words within", "0.391 s", "0.364 s", "0.453 s", "0.402 s"],
+          ["99% of words within", "0.525 s", "0.534 s", "0.638 s", "0.588 s"],
+        ],
+      },
+    },
+    { h3: "CPU and memory", id: "resources" },
+    {
+      list: [
+        "Fed ten minutes of non-stop speech in real time on one thread, v3 used 17.7% of one Ryzen 7 7800X3D core (v2: 17.2%). Each model step, which covers 160 ms of audio, took 28 ms at the median and 37 ms for the slowest 1%, so captions never fall behind.",
+        "The whole app, as installed from the Flatpak, used 436 MB at its peak while starting and about 385 MB after four minutes of listening.",
+        "Nine tenths of the CPU time is the speech model itself. NowCaption uses one thread on purpose: a second thread makes each step faster (27 → 18 ms) but more than triples the CPU used, because the extra threads keep spinning between steps.",
+      ],
+    },
+    { h3: "The targets set before training, and the ones it missed", id: "targets" },
+    { p: "Before training started, on 24 October 2026, these targets were written down for the new model. Not all of them were met, and it would be wrong to hide that:" },
+    {
+      table: {
+        id: "targets",
+        caption: "Targets for the 1.2.0 model, and the results",
+        columns: ["Target", "Result", "Met?"],
+        rows: [
+          [
+            "Better than v2 on average and on accents, with no test set worse beyond chance by more than 0.5 points",
+            "Continuous −4.01, fresh −0.34, accents −3.46 points; no set worse beyond chance by more than 0.5",
+            "Yes",
+          ],
+          [
+            "Better than v2 in every accent region",
+            "16 of 20 regions better beyond chance; the four smallest within chance, one of them 5.0 points worse",
+            "No (not shown for the four smallest regions)",
+          ],
+          ["At most 12.5% words wrong on the eight sets", "13.31% continuous, 13.18% fresh; 12.43% and 12.19% on the 400 other clips per set", "No (only on the other clips)"],
+          ["Delay at most 0.20 s median and 0.35 s for 90% of words, continuous", "0.210 / 0.406 s on the eight sets; 0.162 / 0.315 s on LibriSpeech clean", "No, on the everyday sets"],
+          ["CPU at most 15% of one 7800X3D core", "17.7% (v2: 17.2%)", "No"],
+          ["Real-time factor at most 0.3 on an older 4-core PC (about 2017)", "Not measured: no such PC was available", "Unknown"],
+          ["Whole app at most 450 MB of memory", "436 MB at its peak, about 385 MB after four minutes", "Yes"],
+          ["Download at most 150 MB", "127 MB", "Yes"],
+        ],
+      },
+    },
+    { h3: "How it was measured", id: "setup" },
+    {
+      list: [
+        [
+          { strong: "The PC:" },
+          " AMD Ryzen 7 7800X3D (8 cores, 16 threads), Arch Linux; sherpa-onnx 1.13.8 with ONNX Runtime 1.28, on the CPU, one thread; 26 October 2026 (the whole-app memory on the 27th). A separate machine with a Ryzen 9 7900X and an NVIDIA GeForce RTX 5060 Ti trained the model and ran experiments; none of the release figures on this page come from it.",
+        ],
+        [
+          { strong: "Everyday speech:" },
+          " the ",
+          { label: "ESB English test sets", href: "https://huggingface.co/datasets/hf-audio/esb-datasets-test-only-sorted" },
+          " (AMI, Common Voice, Earnings-22, GigaSpeech, LibriSpeech clean and other, URGENT 2024, VoxPopuli), a fixed random sample of 400 clips from each, plus 400 other clips from each that played no part in choosing the model.",
+        ],
+        [
+          { strong: "Streaming:" },
+          " each set's clips joined by 2.0 to 2.1 seconds of silence, fed in 40 ms pieces through the app's own caption pipeline, with 0.96 s of silence before each new stream as the app does.",
+        ],
+        [
+          { strong: "Scoring:" },
+          " Whisper's English text normaliser, as on the Open ASR Leaderboard; delays measured on the words recognised correctly, and changes in delay on the words both models got right.",
+        ],
+      ],
+    },
+    {
+      p: [
+        { strong: "Run it yourself" },
+        " (from the ",
+        { code: "benchmark" },
+        " folder of the source code; the ",
+        { label: "benchmark README", href: "https://github.com/Techlm77/NowCaption/blob/main/benchmark/README.md#running-it" },
+        " lists what to install):",
+      ],
+    },
+    { codeBlock: "python get-esb.py                          # --fresh for the 400 other clips per set\nfor s in data/esb/*/; do python word_times.py --data $s; done\nfor s in data/esb/*/; do\n  python stream.py app:../models/nowcaption-fastconformer-en-80ms-cc-by-v4 --data $s --name v4-cont\n  python stream.py appreset:../models/nowcaption-fastconformer-en-80ms-cc-by-v4 --data $s --name v4-fresh\ndone                                       # the same with the v3 folder and --name v3-cont / v3-fresh\npython compare.py --models v4 v3 --base v3" },
+    { p: { strong: "Full details and raw results:" } },
+    {
+      list: [
+        [
+          { label: "Benchmark README", href: "https://github.com/Techlm77/NowCaption/blob/main/benchmark/README.md" },
+          ": every table, method and limitation.",
+        ],
+        [
+          {
+            label: "Per-clip results for 1.2.2",
+            href: "https://github.com/Techlm77/NowCaption/releases/download/v1.2.2/nowcaption-1.2.2-benchmark-results.tar.xz",
+          },
+          " (1.3 MB): v3 and v4, every clip's word errors and word timings, CPU, memory and audio-queue logs.",
+        ],
+        [
+          { label: "The v4 model card", href: "https://github.com/Techlm77/NowCaption/blob/main/MODEL-CARD-v4.md" },
+          ": training data, provenance and checksums (also inside the ",
+          { label: "model archive", href: "https://github.com/Techlm77/NowCaption/releases/tag/models-v4" },
+          ").",
+        ],
+        [
+          {
+            label: "Per-clip results for 1.2.0",
+            href: "https://github.com/Techlm77/NowCaption/releases/download/v1.2.0/nowcaption-1.2.0-benchmark-results.tar.xz",
+          },
+          " (1.1 MB): every clip's word errors and word timings, and what NowCaption recognised where the test set's licence allows it.",
+        ],
+        [
+          { label: "The v3 model card", href: "https://github.com/Techlm77/NowCaption/blob/main/MODEL-CARD-v3.md" },
+          ": training data, provenance and checksums (also inside the ",
+          { label: "models-v3", href: "https://github.com/Techlm77/NowCaption/releases/tag/models-v3" },
+          " archive).",
+        ],
+      ],
+    },
+  ],
+};

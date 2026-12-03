@@ -1,13 +1,16 @@
-/* The design tokens: colours, fonts and sizes. Everything else reads these, so a new look
-   starts here. The logo's colours run from #500070 (purple) to #d01030 (red). */
+/* The design tokens: colours, fonts and sizes, the same as techlm77.co.uk. Everything else reads
+   these, so a new look starts here. The logo's colours run from #500070 (purple) to #d01030 (red).
+   Text contrast on the background: body text 15:1, dim text 7:1, links 8:1; buttons 5.6:1 or more;
+   chart bars and focus rings 3:1 or more. */
 :root {
   color-scheme: dark;
 
   --background: #0b0810;
   --panel: rgba(16, 11, 22, 0.84);
-  --menu: rgba(22, 16, 30, 0.96);
   --surface: #16111c;
   --surface-raised: #1e1726;
+  --card: rgba(22, 17, 28, 0.82);
+  --code-bg: #07050a;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.14);
   --hover: rgba(255, 255, 255, 0.06);
@@ -15,9 +18,10 @@
 
   --text: #ece6f0;
   --text-dim: #a59cb0;
+  --link: #ff8fb0;
   --pink: #ff5c8a;
-  --violet: #c39bff;
-  --red: #d01030;
+  --pink-pale: #ffb3c8;
+  --bar-other: #7a7086;
 
   --accent: linear-gradient(120deg, #7a1a9c, #d01030);
   --accent-soft: rgba(255, 92, 138, 0.13);
@@ -26,9 +30,9 @@
   --sans: "Noto Sans", "Cantarell", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", "Hack", "DejaVu Sans Mono", ui-monospace, monospace;
 
-  --panel-height: 44px;
-  --titlebar-height: 38px;
-  --window-radius: 11px;
+  --radius: 14px;
+  --wide: 72rem;          /* the widest the page's content gets */
+  --text-width: 100%;     /* paragraphs and lists use the full width of the content */
 
   /* the wallpaper: two glows in the logo's colours and a faint ring */
   --wallpaper:

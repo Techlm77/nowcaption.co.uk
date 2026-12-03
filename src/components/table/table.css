@@ -1,0 +1,19 @@
+/* Tables scroll sideways inside their own box on small screens. Number columns line up on the right;
+   the highlighted rows are NowCaption's. */
+.table-wrap {
+  overflow-x: auto; margin: 1rem 0 1.75rem; border: 1px solid var(--line-strong); border-radius: 12px;
+  background: var(--card);
+}
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
+.table-wrap caption { text-align: left; font-weight: 700; padding: 0.8rem 0.95rem 0.3rem; color: #fff; }
+.table-wrap caption .small { display: block; font-weight: 400; color: var(--text-dim); }
+.table-wrap :is(th, td) { padding: 0.55rem 0.95rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.table-wrap thead th { background: var(--surface-raised); white-space: nowrap; color: #fff; }
+.table-wrap tbody th { font-weight: 600; }
+.table-wrap .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-wrap .highlight :is(th, td) { background: var(--accent-soft); }
+.table-wrap .highlight th { box-shadow: inset 3px 0 0 var(--pink); }
+
+@media (max-width: 40rem) {
+  .table-wrap :is(th, td) { padding: 0.5rem 0.65rem; }
+}

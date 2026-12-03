@@ -1,0 +1,5 @@
+/* Inline code, such as a command or a file name in a sentence. */
+code {
+  font-family: var(--mono); font-size: 0.88em;
+  background: rgba(255, 255, 255, 0.07); padding: 0.1em 0.35em; border-radius: 5px; overflow-wrap: anywhere;
+}

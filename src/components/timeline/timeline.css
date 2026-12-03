@@ -1,0 +1,11 @@
+/* Steps down a line, each with a dot. */
+.timeline { list-style: none; padding: 0; margin: 1.75rem 0; max-width: var(--text-width); }
+.timeline li {
+  position: relative; margin: 0; padding: 0 0 1.2rem 1.4rem;
+  border-left: 2px solid var(--line-strong);
+}
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 0.45em; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 3px var(--background);
+}
+.timeline li strong { display: block; }

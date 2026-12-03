@@ -1,0 +1,11 @@
+/* Reviews from the software centres, copied in at build time. */
+.reviews { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); margin: 1.5rem 0; }
+.review {
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  padding: 1.2rem 1.3rem; margin: 0;
+}
+.review h3 { margin: 0.2rem 0 0.5rem; font-size: 1.12rem; }
+.review blockquote { margin: 0 0 0.8rem; }
+.review blockquote p { margin: 0; }
+.review-stars { margin: 0; color: var(--pink); letter-spacing: 0.12em; font-size: 1.05rem; }
+.review-meta { margin: 0; color: var(--text-dim); font-size: 0.88rem; }
