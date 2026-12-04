@@ -7,11 +7,15 @@ import { plural } from "../../services/format";
 function languagesAnswer(): Rich {
   if (!languageProgress) return "English only. Recognising other languages and translating between them are future goals, not current features.";
   const { ready, total } = languageProgress;
+  const learning = total - ready;
   return [
-    `English, for now. NowCaption is learning ${total} more ${plural(total, "language", "languages")}`,
-    ready ? `, and ${ready} of them ${plural(ready, "is", "are")} ready and coming in NowCaption 1.2.5` : "",
-    ". See ", { label: "Languages", href: "#languages" }, ready ? " for the list, and to ask for yours first." : " for the list.",
-    " Translating between languages is a future goal, not a current feature.",
+    ready
+      ? `English, and ${ready} more ${plural(ready, "language", "languages")} you can download under More options → Languages (NowCaption 1.2.5 or newer)${learning ? `. NowCaption is learning ${learning} more` : ""}`
+      : `English, for now. NowCaption is learning ${total} more ${plural(total, "language", "languages")}`,
+    ". See ", { label: "Languages", href: "#languages" }, " for the list, and to ask for yours first.",
+    ready
+      ? " Each one works the way English does: captions are written in the language spoken. Translating from one language into another is still in development."
+      : " Translating between languages is a future goal, not a current feature.",
   ];
 }
 
@@ -41,7 +45,7 @@ export const questions: Question[] = [
   {
     id: "faq-offline",
     question: "Does NowCaption work without the internet?",
-    answer: "Yes. Speech is recognised on your own computer, and the NowCaption Flatpak has no network permission at all. You need the internet only to install it and to get updates.",
+    answer: "Yes. Speech is recognised on your own computer, and NowCaption goes online only when you press Download, Update or Check for updates for a language. You need the internet only for those, to install it and to get updates.",
   },
   {
     id: "faq-gpu",

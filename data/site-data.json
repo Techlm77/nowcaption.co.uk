@@ -3,11 +3,11 @@
     "stars": 24,
     "forks": 2,
     "latest": {
-      "tag": "v1.2.4",
-      "name": "NowCaption 1.2.4",
-      "published": "2026-11-16T12:50:34Z",
-      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.4",
-      "version": "1.2.4"
+      "tag": "v1.2.5",
+      "name": "NowCaption 1.2.5",
+      "published": "2026-12-04T17:18:25Z",
+      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.5",
+      "version": "1.2.5"
     },
     "releases": [
       {
@@ -201,14 +201,26 @@
         "name": "NowCaption 1.2.4",
         "published": "2026-11-16T12:50:34Z",
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.4"
+      },
+      {
+        "tag": "language-packs",
+        "name": "Language packs",
+        "published": "2026-12-03T20:23:16Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/language-packs"
+      },
+      {
+        "tag": "v1.2.5",
+        "name": "NowCaption 1.2.5",
+        "published": "2026-12-04T17:18:25Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.5"
       }
     ],
-    "fetched": "2026-12-03T11:48:12.930Z"
+    "fetched": "2026-12-04T17:21:59.163Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-03T11:45:36Z",
+    "updated": "2026-12-04T17:13:36Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -233,7 +245,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-03T11:47:42.000Z",
+    "updated": "2026-12-04T16:55:14.000Z",
     "languages": [
       {
         "code": "es",
@@ -303,25 +315,24 @@
       {
         "code": "el",
         "name": "Greek",
-        "status": "training",
-        "estimate": "2026-12-06"
+        "status": "ready"
       },
       {
         "code": "fi",
         "name": "Finnish",
-        "status": "next",
-        "estimate": "2026-12-09"
+        "status": "training",
+        "estimate": "2026-12-07"
       },
       {
         "code": "hu",
         "name": "Hungarian",
         "status": "next",
-        "estimate": "2026-12-13"
+        "estimate": "2026-12-11"
       }
     ]
   },
   "requests": {
     "languages": {},
-    "fetched": "2026-12-03T11:48:13.537Z"
+    "fetched": "2026-12-04T17:21:59.649Z"
   }
 }

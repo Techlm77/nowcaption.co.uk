@@ -4,7 +4,12 @@ import { languageProgress } from "../../services/data";
 import { plural } from "../../services/format";
 
 const total = languageProgress?.total;
-const englishOnly: Rich = total
+const ready = languageProgress?.ready ?? 0;
+const learning = (total ?? 0) - ready;
+const englishOnly: Rich = ready
+  ? [`English and ${ready} more ${plural(ready, "language", "languages")} so far, with no translation between them yet`,
+     ...(learning ? ["; ", { label: `${learning} more ${plural(learning, "is", "are")} on the way`, href: "#languages" }] : []), "."]
+  : total
   ? ["English only for now; ", { label: `${total} more ${plural(total, "language is", "languages are")} on the way`, href: "#languages" }, "."]
   : "English only.";
 
@@ -19,7 +24,7 @@ export const prosCons: Section = {
           title: "Advantages",
           items: [
             "Works offline: speech is recognised on your computer.",
-            "Private: audio never leaves your computer, and the Flatpak has no network permission.",
+            "Private: audio never leaves your computer, and NowCaption goes online only when you download or update a language.",
             "Free: no account, no adverts, no subscription.",
             "Uses no GPU memory for recognition, leaving the graphics card to your games.",
             "Measured to be light: 7.2% of one CPU core for the speech model, and about 385 MB of memory for the whole app.",

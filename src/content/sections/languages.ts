@@ -6,7 +6,7 @@ import { languageProgress as progress } from "../../services/data";
 import { plural } from "../../services/format";
 import { site } from "../site";
 
-const STATUS = { ready: "Ready", training: "Training now", next: "Up next", waiting: "On hold" };
+const STATUS = { ready: "Available", training: "Training now", next: "Up next", waiting: "On hold" };
 
 /** GitHub's form for a language request, filled in with the language */
 const askLink = (name: string) =>
@@ -17,7 +17,7 @@ const list: Language[] = (progress?.languages ?? []).map(({ name, status, expect
   state: status,
   status: STATUS[status],
   expected,
-  ask: status === "ready" ? { label: "Ask for it first", href: askLink(name) } : undefined,
+  ask: status === "ready" ? undefined : { label: "Ask for it first", href: askLink(name) },
   asked: people ? `Asked for by ${people} ${plural(people, "person", "people")}` : undefined,
   working: working ? "Being worked on" : undefined,
 }));
@@ -25,7 +25,7 @@ const list: Language[] = (progress?.languages ?? []).map(({ name, status, expect
 function blocks({ ready, total, updated }: NonNullable<typeof progress>): Block[] {
   return [
     { p: `NowCaption is learning ${total} more ${plural(total, "language", "languages")}. Each one has to pass the same four checks as English before it ships: fewer than 14 wrong words in every 100 on everyday speech, less than a fifth of one CPU core, under 380 MB of memory and a download under 150 MB.` },
-    ...(ready ? [{ note: `${ready} of ${total} ${plural(ready, "is", "are")} ready and coming in NowCaption 1.2.5.` }] : []),
+    ...(ready ? [{ note: `${ready} of ${total} ${plural(ready, "is", "are")} ready: download ${plural(ready, "it", "them")} in NowCaption 1.2.5 or newer, under More options → Languages.` }] : []),
     { p: "Want yours first? Ask for it on GitHub (you'll need a free GitHub account). I'll move it to the front of the queue and reply to you there when I start on it." },
     { languages: list, label: `The ${total} ${plural(total, "language", "languages")} and how far along each one is` },
     { p: `Updated ${updated}. Expected dates are worked out from how long the other languages took to train and test, so they're a guide, not a promise. On hold means a language's training has stopped for now, for example while more speech is gathered for it.`, style: "small muted" },

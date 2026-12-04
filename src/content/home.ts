@@ -30,7 +30,7 @@ export const sections: Section[] = [
 /** the facts for the page's SoftwareApplication data */
 export const app = {
   dateCreated: "2026-10-11",
-  description: "The official NowCaption, made by Techlm77: free, open-source live captions for the Linux desktop. NowCaption recognises English speech from your computer's sound output or your microphone on your own computer, offline, and shows it as captions.",
+  description: "The official NowCaption, made by Techlm77: free, open-source live captions for the Linux desktop. NowCaption recognises speech in English and other languages from your computer's sound output or your microphone on your own computer, offline, and shows it as captions.",
   applicationCategory: "UtilitiesApplication",
   applicationSubCategory: "Live captioning (speech to text)",
   operatingSystem: "Linux",

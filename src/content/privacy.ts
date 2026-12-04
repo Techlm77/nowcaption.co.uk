@@ -40,7 +40,7 @@ export const sections: Section[] = [
         ],
       },
       { h2: "The NowCaption app", id: "app-title" },
-      { p: "The app is separate from this website. It recognises speech on your own computer: your audio isn’t sent anywhere, there is no account, and the Flatpak version doesn’t even have permission to use the network. Transcript history stays on your computer, and you can turn it off." },
+      { p: "The app is separate from this website. It recognises speech on your own computer: your audio isn’t sent anywhere, there is no account, and it goes online only when you ask it to download or update a language. Transcript history stays on your computer, and you can turn it off." },
       { h2: "Contact", id: "contact-title" },
       {
         p: [

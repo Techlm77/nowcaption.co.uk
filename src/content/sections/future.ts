@@ -3,11 +3,16 @@ import type { Rich, Section } from "../types";
 import { languageProgress } from "../../services/data";
 import { plural } from "../../services/format";
 
-// English only; with a training status to point to, also that the first step is under way
+// Translation isn't here yet; with languages ready, how they work meanwhile (or that the first step is under way)
 const total = languageProgress?.total;
+const ready = languageProgress?.ready;
 const notYet: Rich = [
   { strong: "Not available yet" },
-  ...(total ? [
+  ...(ready ? [
+    `Translation is still in development. Since NowCaption 1.2.5, each of its ${ready + 1} languages works the way English always has: choose the language of the videos, calls and games you listen to, and the captions are written in that language, such as Spanish captions for Spanish videos (see `,
+    { label: "Languages", href: "#languages" },
+    ").",
+  ] : total ? [
     `Everything in this section is a future goal, not a feature: for now, NowCaption recognises English speech only. The first step is under way, though: NowCaption is learning ${total} more ${plural(total, "language", "languages")} (see `,
     { label: "Languages", href: "#languages" },
     ").",

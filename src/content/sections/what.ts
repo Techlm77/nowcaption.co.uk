@@ -46,7 +46,7 @@ export const what: Section = {
     {
       note: [
         { strong: "Your audio never leaves your computer." },
-        " There is no cloud recognition and no account. The NowCaption Flatpak doesn't even have permission to use the network: you need the internet only to install it and to get updates.",
+        " There is no cloud recognition and no account. NowCaption goes online only when you press Download, Update or Check for updates for a language: you need the internet only for those, to install it and to get updates.",
       ],
     },
     { h3: "What it looks like", id: "screenshots" },
