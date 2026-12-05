@@ -9,10 +9,10 @@ import { site } from "../site";
 const STATUS = { ready: "Available", training: "Training now", next: "Up next", waiting: "On hold" };
 
 /** GitHub's form for a language request, filled in with the language */
-const askLink = (name: string) =>
+export const askLink = (name: string) =>
   `${site.repo}/issues/new?template=language-request.yml&title=${encodeURIComponent(`Language request: ${name}`)}&language=${encodeURIComponent(name)}`;
 
-const list: Language[] = (progress?.languages ?? []).map(({ name, status, expected, people, working }) => ({
+export const list: Language[] = (progress?.languages ?? []).map(({ name, status, expected, people, working }) => ({
   name,
   state: status,
   status: STATUS[status],
@@ -27,6 +27,7 @@ function blocks({ ready, total, updated }: NonNullable<typeof progress>): Block[
     { p: `NowCaption is learning ${total} more ${plural(total, "language", "languages")}. Each one has to pass the same four checks as English before it ships: fewer than 14 wrong words in every 100 on everyday speech, less than a fifth of one CPU core, under 380 MB of memory and a download under 150 MB.` },
     ...(ready ? [{ note: `${ready} of ${total} ${plural(ready, "is", "are")} ready: download ${plural(ready, "it", "them")} in NowCaption 1.2.5 or newer, under More options → Languages.` }] : []),
     { p: "Want yours first? Ask for it on GitHub (you'll need a free GitHub account). I'll move it to the front of the queue and reply to you there when I start on it." },
+    { p: ["Every language that's planned after these, and what each one needs: ", { label: "all languages", href: "/languages/" }, "."] },
     { languages: list, label: `The ${total} ${plural(total, "language", "languages")} and how far along each one is` },
     { p: `Updated ${updated}. Expected dates are worked out from how long the other languages took to train and test, so they're a guide, not a promise. On hold means a language's training has stopped for now, for example while more speech is gathered for it.`, style: "small muted" },
   ];
