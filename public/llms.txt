@@ -16,3 +16,4 @@
 - [Source code and downloads](https://github.com/Techlm77/NowCaption)
 - [Official sources and history of the name](https://nowcaption.co.uk/notice/)
 - [Every release and milestone](https://nowcaption.co.uk/history/)
+- [Languages: available, in training and planned, and the checks each must pass](https://nowcaption.co.uk/languages/)

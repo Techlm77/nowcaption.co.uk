@@ -8,8 +8,9 @@ import { home } from "./pages/home";
 import { history } from "./pages/history";
 import { privacy } from "./pages/privacy";
 import { notice } from "./pages/notice";
+import { languagesPage } from "./pages/languages";
 
 export { site } from "./content/site";
-export const pages: Page[] = [home, history, privacy, notice];
+export const pages: Page[] = [home, history, languagesPage, privacy, notice];
 
 export const render = (page: Page, assets: Assets) => `<!DOCTYPE html>\n${layout(page, assets).element.outerHTML}\n`;

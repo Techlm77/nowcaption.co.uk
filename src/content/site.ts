@@ -22,6 +22,7 @@ export const footerGroups: { title: string; links: Link[] }[] = [
       { label: "On GitHub", href: site.repo },
       { label: "All releases", href: `${site.repo}/releases` },
       { label: "History", href: "/history/" },
+      { label: "Languages", href: "/languages/" },
       { label: "Official sources", href: "/notice/" },
     ],
   },
