@@ -1,6 +1,22 @@
-/* The foot of every page: links, then the notices. */
-.site-footer { padding: 3rem 1.25rem 3.5rem; color: var(--text-dim); font-size: 0.92rem; background: rgba(8, 5, 11, 0.6); }
+/* The foot of every page: the name and link columns, the small print, then a bottom line. */
+.site-footer { padding: 3rem 1.25rem 2.5rem; color: var(--text-dim); font-size: 0.92rem; background: rgba(8, 5, 11, 0.6); border-top: 1px solid var(--line); }
 .site-footer .inner { max-width: var(--wide); margin: 0 auto; }
-.footer-links { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; }
-.footer-links li { margin: 0; }
-.footer-links a { color: var(--text); }
+.footer-top { display: grid; grid-template-columns: minmax(14rem, 1.2fr) 3fr; gap: 2rem 3rem; padding-bottom: 2rem; }
+.footer-name { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 0.5rem; font-weight: 700; font-size: 1.05rem; color: var(--text); }
+.footer-name img { border-radius: 7px; }
+.footer-tagline { margin: 0; max-width: 20rem; }
+.footer-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.footer-title { margin: 0 0 0.6rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+.footer-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+.footer-group li { margin: 0; }
+.footer-group a { color: var(--text); text-decoration: none; }
+.footer-group a:hover, .footer-group a:focus-visible { color: var(--link); text-decoration: underline; }
+.footer-notices { border-top: 1px solid var(--line); padding-top: 1.5rem; font-size: 0.82rem; line-height: 1.6; }
+.footer-notices p { margin: 0 0 0.6rem; max-width: 62rem; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; font-size: 0.82rem; }
+.footer-bottom p { margin: 0; }
+
+@media (max-width: 52rem) {
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

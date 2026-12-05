@@ -14,33 +14,58 @@ export const site = {
   },
 };
 
-export const footerLinks: Link[] = [
-  { label: "NowCaption on GitHub", href: site.repo },
-  { label: "All releases", href: `${site.repo}/releases` },
-  { label: "NowCaption history", href: "/history/" },
-  { label: "Support NowCaption on Ko-fi", href: "https://ko-fi.com/techlm77" },
-  { label: "GitHub Sponsors", href: "https://github.com/sponsors/Techlm77" },
-  { label: "Benchmark methods", href: `${site.repo}/blob/main/benchmark/README.md` },
-  { label: "Model card", href: `${site.repo}/blob/main/MODEL-CARD-v4.md` },
-  { label: "Licences", href: `${site.repo}/blob/main/MODEL-LICENSES.md` },
-  { label: "techlm77.co.uk", href: "https://techlm77.co.uk/" },
-  { label: "Privacy note", href: "/privacy/" },
+/** the link columns at the foot of every page */
+export const footerGroups: { title: string; links: Link[] }[] = [
+  {
+    title: "NowCaption",
+    links: [
+      { label: "On GitHub", href: site.repo },
+      { label: "All releases", href: `${site.repo}/releases` },
+      { label: "History", href: "/history/" },
+      { label: "Official sources", href: "/notice/" },
+    ],
+  },
+  {
+    title: "Details",
+    links: [
+      { label: "Benchmark methods", href: `${site.repo}/blob/main/benchmark/README.md` },
+      { label: "Model card", href: `${site.repo}/blob/main/MODEL-CARD-v4.md` },
+      { label: "Licences", href: `${site.repo}/blob/main/MODEL-LICENSES.md` },
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      { label: "Ko-fi", href: "https://ko-fi.com/techlm77" },
+      { label: "GitHub Sponsors", href: "https://github.com/sponsors/Techlm77" },
+    ],
+  },
+  {
+    title: "More",
+    links: [
+      { label: "techlm77.co.uk", href: "https://techlm77.co.uk/" },
+      { label: "Privacy note", href: "/privacy/" },
+    ],
+  },
 ];
 
-/** licences, the trade mark, where the official NowCaption comes from, other names, this site's code */
+/** the line under the name in the footer */
+export const footerTagline = "Free, offline live captions for Linux, made by Techlm77.";
+
+/** the trade mark and where the official NowCaption comes from, licences, other names (the small print) */
 export const footerNotices: Rich[] = [
-  "NowCaption is MIT licensed. Its speech model is a fine-tune of NVIDIA's FastConformer, under CC-BY-4.0. Caption examples on this site use recordings from Mozilla Common Voice (CC0).",
-  ["NowCaption™ is a trademark of Techlm77, in use since ", { label: "11 October 2026", href: `${site.repo}/releases/tag/v1.0.0` }, "."],
   [
-    "The official NowCaption is only available from ", { label: "GitHub", href: site.repo },
-    ", nowcaption.co.uk and ", { label: "techlm77.co.uk/nowcaption", href: "https://techlm77.co.uk/nowcaption/" },
-    ". Other websites or apps using the NowCaption name are not made by Techlm77 and are not connected to this project. Anyone can use, change and share NowCaption’s code under the MIT licence, and forks are welcome. Please just make clear that yours is a fork, and don’t present it as the official NowCaption.",
+    "NowCaption™ is a trademark of Techlm77, in use since ", { label: "11 October 2026", href: `${site.repo}/releases/tag/v1.0.0` },
+    ". The official NowCaption only comes from GitHub, nowcaption.co.uk and techlm77.co.uk/nowcaption: see ",
+    { label: "official sources", href: "/notice/" }, ".",
   ],
+  "NowCaption is MIT licensed. Its speech model is a fine-tune of NVIDIA's FastConformer (CC-BY-4.0), and caption examples on this site use recordings from Mozilla Common Voice (CC0).",
   "Other product and company names on this site, such as Discord, NVIDIA, Whisper, Vosk, Moonshine, Parakeet, April-ASR and Live Captions, belong to their owners. They are used only to say what NowCaption works with and to report our own published test results. NowCaption is not affiliated with or endorsed by them.",
-  [
-    "This website is built with ", { label: "Aleta", href: "https://github.com/tiadrop" }, "’s libraries ", { label: "Jel", href: "https://www.npmjs.com/package/@xtia/jel" },
-    " and ", { label: "Timeline", href: "https://www.npmjs.com/package/@xtia/timeline" },
-    " (MIT; ", { label: "licences", href: "/assets/licenses.txt" },
-    ") and published from ", { label: "its own repository", href: "https://github.com/Techlm77/nowcaption.co.uk" }, " on GitHub.",
-  ],
+];
+
+/** who built this website, in the bottom line of the footer */
+export const footerCredit: Rich = [
+  "Built with ", { label: "Aleta", href: "https://github.com/tiadrop" }, "’s ", { label: "Jel", href: "https://www.npmjs.com/package/@xtia/jel" },
+  " and ", { label: "Timeline", href: "https://www.npmjs.com/package/@xtia/timeline" },
+  " (MIT; ", { label: "licences", href: "/assets/licenses.txt" }, ") · ", { label: "source of this site", href: "https://github.com/Techlm77/nowcaption.co.uk" },
 ];

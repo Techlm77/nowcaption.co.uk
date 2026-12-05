@@ -27,6 +27,7 @@ function softwareApplication() {
     url: `${site.url}/`,
     ...app,
     softwareVersion: latest.version,
+    dateCreated: "2026-10-11",
     datePublished: latest.iso,
     inLanguage: "en",
     isAccessibleForFree: true,
@@ -34,6 +35,7 @@ function softwareApplication() {
     downloadUrl: latest.url,
     screenshot: `${site.url}${app.screenshot}`,
     author: { "@type": "Person", name: site.author, url: "https://github.com/Techlm77" },
+    sameAs: [site.repo, "https://appimage.github.io/NowCaption/", "https://techlm77.co.uk/nowcaption/"],
   };
 }
 

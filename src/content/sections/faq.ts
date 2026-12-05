@@ -92,7 +92,9 @@ export const questions: Question[] = [
       { label: "techlm77.co.uk/nowcaption", href: "https://techlm77.co.uk/nowcaption/" },
       ". NowCaption is made by Techlm77 and was first released on ",
       { label: "11 October 2026", href: "https://github.com/Techlm77/NowCaption/releases/tag/v1.0.0" },
-      ". Other websites or apps using the NowCaption name are not made by Techlm77 and are not connected to this project.",
+      ". Other websites or apps using the NowCaption name are not made by Techlm77 and are not connected to this project. ",
+      { label: "Official sources", href: "/notice/" },
+      " lists them all, with the dated history of the name.",
     ],
   },
 ];

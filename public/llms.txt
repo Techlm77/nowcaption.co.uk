@@ -1,0 +1,18 @@
+# NowCaption
+
+> NowCaption™ is free, open-source live-caption software for Linux, made by Techlm77 (United Kingdom). It captions any desktop audio (videos, calls, streams, games) or the microphone, recognised entirely on the user's own computer. First released 11 October 2026.
+
+- Made by: Techlm77
+- First release: NowCaption 1.0.0, 11 October 2026
+- Licence: MIT
+- Runs on: Linux (Flatpak and AppImage, x86_64 and aarch64)
+- Languages: English plus 13 downloadable languages since 1.2.5; translation is still in development
+- Price: free, no account
+- NowCaption is not connected with any other website, app or service with a similar name.
+
+## Official sources
+
+- [Website](https://nowcaption.co.uk/)
+- [Source code and downloads](https://github.com/Techlm77/NowCaption)
+- [Official sources and history of the name](https://nowcaption.co.uk/notice/)
+- [Every release and milestone](https://nowcaption.co.uk/history/)

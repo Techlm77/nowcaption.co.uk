@@ -2,7 +2,7 @@
 // gives its title, description, sections for the bar and its content (see home.ts).
 import { $, type DOMContent } from "@xtia/jel";
 import type { Link, Rich } from "../content/types";
-import { footerLinks, footerNotices, site } from "../content/site";
+import { footerCredit, footerGroups, footerNotices, footerTagline, site } from "../content/site";
 import { footer } from "../components/footer";
 import { head } from "../components/head";
 import { header } from "../components/header";
@@ -35,7 +35,10 @@ export function layout(page: Page, assets: Assets) {
         skipLink("main"),
         header({ name: site.name, icon: site.icon, nav: page.nav }),
         $.main({ attribs: { id: "main" }, content: page.main() }),
-        footer({ links: footerLinks, notices: footerNotices, updated: page.updated }),
+        footer({
+          name: site.name, icon: site.icon, tagline: footerTagline, groups: footerGroups,
+          notices: footerNotices, credit: footerCredit, updated: page.updated,
+        }),
       ]),
     ],
   });
