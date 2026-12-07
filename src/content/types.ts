@@ -71,6 +71,8 @@ export type LanguageState = "ready" | "training" | "next" | "waiting";
  *  `working` once work on it starts */
 export type Language = {
   name: string; state: LanguageState; status: string; expected?: string; ask?: Link; asked?: string; working?: string;
+  /** a short note on what it starts from or needs (languages page only) */
+  note?: string;
 };
 
 /** a question and its answer; `schema: false` leaves it out of the FAQ data for search engines */

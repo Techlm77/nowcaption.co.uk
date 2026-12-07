@@ -38,6 +38,7 @@
   color: var(--pink-pale); font-size: 0.8rem; font-weight: 600;
 }
 .language-asked { color: var(--text-dim); font-size: 0.86rem; line-height: 1.4; }
+.language-note { color: var(--text-dim); font-size: 0.86rem; line-height: 1.4; }
 .language-ask { margin-top: auto; padding-top: 0.35rem; font-size: 0.9rem; font-weight: 600; }
 
 @media print {

@@ -1,6 +1,6 @@
 {
   "github": {
-    "stars": 25,
+    "stars": 26,
     "forks": 2,
     "latest": {
       "tag": "v1.2.5",
@@ -215,12 +215,12 @@
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.5"
       }
     ],
-    "fetched": "2026-12-07T01:59:21.104Z"
+    "fetched": "2026-12-07T20:24:00.155Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-07T01:26:36Z",
+    "updated": "2026-12-07T19:29:41Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -245,7 +245,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-07T01:32:34.000Z",
+    "updated": "2026-12-07T20:12:38.000Z",
     "languages": [
       {
         "code": "es",
@@ -310,8 +310,7 @@
       {
         "code": "ro",
         "name": "Romanian",
-        "status": "training",
-        "estimate": "2026-12-07"
+        "status": "ready"
       },
       {
         "code": "el",
@@ -327,11 +326,130 @@
         "code": "hu",
         "name": "Hungarian",
         "status": "ready"
+      },
+      {
+        "code": "zh",
+        "name": "Chinese (Mandarin)",
+        "status": "training",
+        "estimate": "2026-12-15"
+      },
+      {
+        "code": "sk",
+        "name": "Slovak",
+        "status": "next",
+        "estimate": "2026-12-18"
+      },
+      {
+        "code": "hr",
+        "name": "Croatian",
+        "status": "next",
+        "estimate": "2026-12-20"
+      },
+      {
+        "code": "bg",
+        "name": "Bulgarian",
+        "status": "next",
+        "estimate": "2026-12-23"
+      },
+      {
+        "code": "tr",
+        "name": "Turkish",
+        "status": "next",
+        "estimate": "2026-12-27"
+      },
+      {
+        "code": "id",
+        "name": "Indonesian",
+        "status": "next",
+        "estimate": "2026-12-31"
+      },
+      {
+        "code": "vi",
+        "name": "Vietnamese",
+        "status": "next",
+        "estimate": "2027-01-04"
+      },
+      {
+        "code": "ca",
+        "name": "Catalan",
+        "status": "next",
+        "estimate": "2027-01-07"
+      },
+      {
+        "code": "hi",
+        "name": "Hindi",
+        "status": "next",
+        "estimate": "2027-01-11"
+      },
+      {
+        "code": "et",
+        "name": "Estonian",
+        "status": "next",
+        "estimate": "2027-01-13"
+      },
+      {
+        "code": "lv",
+        "name": "Latvian",
+        "status": "next",
+        "estimate": "2027-01-16"
+      },
+      {
+        "code": "lt",
+        "name": "Lithuanian",
+        "status": "next",
+        "estimate": "2027-01-18"
+      },
+      {
+        "code": "sl",
+        "name": "Slovenian",
+        "status": "next",
+        "estimate": "2027-01-21"
+      },
+      {
+        "code": "no",
+        "name": "Norwegian (Bokmål)",
+        "status": "next",
+        "estimate": "2027-01-24"
+      },
+      {
+        "code": "ar",
+        "name": "Arabic",
+        "status": "next",
+        "estimate": "2027-01-28"
+      },
+      {
+        "code": "fa",
+        "name": "Persian",
+        "status": "next",
+        "estimate": "2027-02-01"
+      },
+      {
+        "code": "ja",
+        "name": "Japanese",
+        "status": "next",
+        "estimate": "2027-02-10"
+      },
+      {
+        "code": "ko",
+        "name": "Korean",
+        "status": "next",
+        "estimate": "2027-02-17"
+      },
+      {
+        "code": "th",
+        "name": "Thai",
+        "status": "next",
+        "estimate": "2027-02-25"
       }
     ]
   },
   "requests": {
-    "languages": {},
-    "fetched": "2026-12-07T01:59:21.583Z"
+    "languages": {
+      "zh": {
+        "people": 1,
+        "working": false
+      }
+    },
+    "fetched": "2026-12-07T20:24:00.740Z"
   }
 }

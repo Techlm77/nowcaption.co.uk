@@ -8,7 +8,7 @@ import { site } from "./site";
 
 export const title = "Languages | NowCaption";
 export const description = "Every language NowCaption has, is learning or plans to learn, and the four checks each language pack must pass before it ships.";
-export const updated = "The plan was last updated on 5 December 2026. The training status updates by itself.";
+export const updated = "The plan was last updated on 7 December 2026. The training status updates by itself.";
 
 const ask = (name: string) => ({ label: "Ask for it first", href: askLink(name) });
 const row = (name: string, note: string): Row => [name, note, ask(name)];
@@ -32,93 +32,66 @@ const checks: Section = {
     { p: "Every language has to pass the same four checks as English before it's released:" },
     {
       list: [
-        [{ strong: "Accuracy:" }, " fewer than 14 wrong words in every 100 on everyday speech, measured on whole videos the model has never heard."],
+        [{ strong: "Accuracy:" }, " fewer than 14 wrong words in every 100 on everyday speech, measured on whole videos the model has never heard. Chinese, Japanese, Korean and Thai are written without spaces between words, so their check counts characters instead: fewer than 12 wrong characters in every 100 for Chinese and Thai, 14 for Japanese and 10 for Korean."],
         [{ strong: "Light on your computer:" }, " less than a fifth of one CPU core."],
         [{ strong: "Memory:" }, " under 380 MB."],
         [{ strong: "Download:" }, " under 150 MB."],
       ],
     },
-    { p: "Every pack is trained only from recordings that are free to use, under the CC0, CC BY or Apache-2.0 licences, so the finished packs can be shared freely too (CC BY 4.0). A language is only released once it passes all four checks, so the order below can change, and asking for a language moves it up." },
+    { p: "Every pack is trained only from recordings that are free to use, under the CC0, CC BY or Apache-2.0 licences, so the finished packs can be shared freely too (CC BY 4.0). A language is only released once it passes all four checks, so the order can change, and asking for a language moves it up." },
   ],
+};
+
+// What each next language starts from or needs (shown on its card; the order and dates come from the training status)
+const notes: Record<string, string> = {
+  "Chinese (Mandarin)": "Moved to the front because it was asked for; counts characters.",
+  "Slovak": "Close to Czech, so it can start from the Czech pack.",
+  "Croatian": "An openly licensed starting model already exists for it.",
+  "Bulgarian": "Can start from the Russian or Ukrainian pack.",
+  "Turkish": "Thousands of hours of openly licensed recordings.",
+  "Indonesian": "Thousands of hours of openly licensed recordings.",
+  "Vietnamese": "Thousands of hours of openly licensed recordings.",
+  "Catalan": "Thousands of hours of donated recordings, and it can start from the Spanish pack.",
+  "Hindi": "An openly licensed starting model already exists for it.",
+  "Estonian": "Can start from the Finnish pack.",
+  "Latvian": "Many donated recordings of read speech.",
+  "Lithuanian": "Mostly recordings of formal speech so far.",
+  "Slovenian": "Can start from a Croatian starting model.",
+  "Norwegian (Bokmål)": "Can start from the Danish or Swedish pack.",
+  "Arabic": "Modern Standard Arabic first; an openly licensed starting model exists.",
+  "Persian": "An openly licensed starting model exists.",
+  "Japanese": "Thousands of hours of openly licensed recordings; counts characters.",
+  "Korean": "Thousands of hours of openly licensed recordings; counts characters.",
+  "Thai": "An openly licensed starting model exists; counts characters.",
+};
+const withNotes = list.map((language) => ({ ...language, note: language.state === "ready" ? undefined : notes[language.name] }));
+const group = (state: string, h3: string, id: string, label: string): Block[] => {
+  const languages = withNotes.filter((language) => language.state === state);
+  return languages.length ? [{ h3, id } as Block, { languages, label } as Block] : [];
 };
 
 const now: Section = {
   id: "now",
-  nav: "Available",
-  title: "Available and being trained",
+  nav: "All languages",
+  title: "Every language, and how far along it is",
   blocks: [
-    { p: "English is built in. These are the other languages, and how far along each one is:" },
+    { p: "English is built in. The languages below are trained one at a time, in this order. Expected dates are worked out from how long the other languages took, so they're a guide, not a promise." },
     ...(progress
-      ? [{ languages: list, label: "The languages available now or being trained" } as Block]
+      ? [
+          ...group("ready", "Available now", "available", "Languages available now"),
+          ...group("training", "Training now", "training", "The language being trained now"),
+          ...group("next", "Up next, in order", "next", "Languages up next, in order"),
+          ...group("waiting", "On hold", "on-hold", "Languages on hold"),
+        ]
       : [{ p: ["The current status is on ", { label: "GitHub", href: `${site.repo}/releases/tag/language-packs` }, "."] } as Block]),
-  ],
-};
-
-const planned: Section = {
-  id: "planned",
-  nav: "Planned",
-  title: "Planned next",
-  blocks: [
-    { p: "Roughly in this order. Each of these has enough freely licensed recordings, or a good starting point, to aim for the four checks." },
-    {
-      table: {
-        id: "planned-next",
-        caption: "Planned next, in order",
-        columns: ["Language", "Why it's next", "Want it sooner?"],
-        rows: [
-          row("Slovak", "Close to Czech, so it can start from the Czech pack."),
-          row("Croatian", "An openly licensed starting model already exists for it."),
-          row("Bulgarian", "Can start from the Russian or Ukrainian pack."),
-          row("Turkish", "Thousands of hours of openly licensed recordings."),
-          row("Indonesian", "Thousands of hours of openly licensed recordings."),
-          row("Vietnamese", "Thousands of hours of openly licensed recordings."),
-          row("Catalan", "Thousands of hours of donated recordings, and it can start from the Spanish pack."),
-          row("Hindi", "An openly licensed starting model already exists for it."),
-        ],
-      },
-    },
   ],
 };
 
 const later: Section = {
   id: "later",
-  nav: "Later",
-  title: "After that",
+  nav: "Waiting",
+  title: "Waiting for more recordings",
   blocks: [
-    { h3: "To try", id: "to-try" },
-    { p: "There are fewer freely licensed recordings of everyday speech for these so far. Each one will be tried, and the four checks decide when it's ready." },
-    {
-      table: {
-        id: "to-try-list",
-        caption: "To try",
-        columns: ["Language", "Note", "Want it sooner?"],
-        rows: [
-          row("Estonian", "Can start from the Finnish pack."),
-          row("Latvian", "Many donated recordings of read speech."),
-          row("Lithuanian", "Mostly recordings of formal speech so far."),
-          row("Slovenian", "Can start from a Croatian starting model."),
-          row("Norwegian (Bokmål)", "Can start from the Danish or Swedish pack."),
-          row("Arabic", "Modern Standard Arabic first; an openly licensed starting model exists."),
-          row("Persian", "An openly licensed starting model exists."),
-        ],
-      },
-    },
-    { h3: "Need a different accuracy check", id: "different-check" },
-    { p: "These are written without spaces between words, so the accuracy check has to count characters instead of words. That check is being worked out first, so they come a little later." },
-    {
-      table: {
-        id: "different-check-list",
-        caption: "Need a different accuracy check",
-        columns: ["Language", "Note", "Want it sooner?"],
-        rows: [
-          row("Japanese", "Thousands of hours of openly licensed recordings."),
-          row("Korean", "Thousands of hours of openly licensed recordings."),
-          row("Thai", "An openly licensed starting model exists."),
-          row("Chinese (Mandarin)", "Freely licensed recordings are mostly read speech so far."),
-        ],
-      },
-    },
-    { h3: "Waiting for more recordings", id: "waiting" },
     { p: "There aren't yet enough freely licensed recordings of everyday speech in these languages to pass the four checks. As more are shared, they move up." },
     {
       table: {
@@ -157,4 +130,4 @@ const missing: Section = {
   ],
 };
 
-export const sections: Section[] = [checks, now, planned, later, missing];
+export const sections: Section[] = [checks, now, later, missing];
