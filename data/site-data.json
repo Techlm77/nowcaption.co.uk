@@ -1,6 +1,6 @@
 {
   "github": {
-    "stars": 24,
+    "stars": 25,
     "forks": 2,
     "latest": {
       "tag": "v1.2.5",
@@ -215,12 +215,12 @@
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.5"
       }
     ],
-    "fetched": "2026-12-04T17:21:59.163Z"
+    "fetched": "2026-12-07T01:59:21.104Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-04T17:13:36Z",
+    "updated": "2026-12-07T01:26:36Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -245,7 +245,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-04T16:55:14.000Z",
+    "updated": "2026-12-07T01:32:34.000Z",
     "languages": [
       {
         "code": "es",
@@ -310,7 +310,8 @@
       {
         "code": "ro",
         "name": "Romanian",
-        "status": "waiting"
+        "status": "training",
+        "estimate": "2026-12-07"
       },
       {
         "code": "el",
@@ -320,19 +321,17 @@
       {
         "code": "fi",
         "name": "Finnish",
-        "status": "training",
-        "estimate": "2026-12-07"
+        "status": "ready"
       },
       {
         "code": "hu",
         "name": "Hungarian",
-        "status": "next",
-        "estimate": "2026-12-11"
+        "status": "ready"
       }
     ]
   },
   "requests": {
     "languages": {},
-    "fetched": "2026-12-04T17:21:59.649Z"
+    "fetched": "2026-12-07T01:59:21.583Z"
   }
 }

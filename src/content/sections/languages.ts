@@ -17,7 +17,7 @@ export const list: Language[] = (progress?.languages ?? []).map(({ name, status,
   state: status,
   status: STATUS[status],
   expected,
-  ask: status === "ready" ? undefined : { label: "Ask for it first", href: askLink(name) },
+  ask: status === "ready" || status === "training" ? undefined : { label: "Ask for it first", href: askLink(name) },
   asked: people ? `Asked for by ${people} ${plural(people, "person", "people")}` : undefined,
   working: working ? "Being worked on" : undefined,
 }));
