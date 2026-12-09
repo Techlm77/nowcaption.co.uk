@@ -64,7 +64,11 @@ const notes: Record<string, string> = {
   "Korean": "Thousands of hours of openly licensed recordings; counts characters.",
   "Thai": "An openly licensed starting model exists; counts characters.",
 };
-const withNotes = list.map((language) => ({ ...language, note: language.state === "ready" ? undefined : notes[language.name] }));
+// What an available language needs (shown on its card)
+const readyNotes: Record<string, string> = {
+  "Chinese (Mandarin)": "Needs NowCaption 1.2.6 or newer.",
+};
+const withNotes = list.map((language) => ({ ...language, note: (language.state === "ready" ? readyNotes : notes)[language.name] }));
 const group = (state: string, h3: string, id: string, label: string): Block[] => {
   const languages = withNotes.filter((language) => language.state === state);
   return languages.length ? [{ h3, id } as Block, { languages, label } as Block] : [];

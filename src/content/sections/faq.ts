@@ -10,7 +10,7 @@ function languagesAnswer(): Rich {
   const learning = total - ready;
   return [
     ready
-      ? `English, and ${ready} more ${plural(ready, "language", "languages")} you can download under More options → Languages (NowCaption 1.2.5 or newer)${learning ? `. NowCaption is learning ${learning} more` : ""}`
+      ? `English, and ${ready} more ${plural(ready, "language", "languages")} you can download under More options → Languages (NowCaption 1.2.5 or newer; Chinese needs 1.2.6)${learning ? `. NowCaption is learning ${learning} more` : ""}`
       : `English, for now. NowCaption is learning ${total} more ${plural(total, "language", "languages")}`,
     ". See ", { label: "Languages", href: "#languages" }, " for the list, and to ask for yours first.",
     ready
