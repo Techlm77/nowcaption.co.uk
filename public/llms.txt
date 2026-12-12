@@ -6,7 +6,7 @@
 - First release: NowCaption 1.0.0, 11 October 2026
 - Licence: MIT
 - Runs on: Linux (Flatpak and AppImage, x86_64 and aarch64)
-- Languages: English built in; Chinese (Mandarin, NowCaption 1.2.6 or newer), Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Italian, Polish, Portuguese, Romanian, Russian, Spanish, Swedish and Ukrainian to download in the app; translation is still in development
+- Languages: English built in; Chinese (Mandarin, NowCaption 1.2.6 or newer), Croatian, Czech, Danish, Dutch, Finnish, French, German, Greek, Hungarian, Italian, Polish, Portuguese, Romanian, Russian, Slovak, Spanish, Swedish and Ukrainian to download in the app; translation is still in development
 - Price: free, no account
 - NowCaption is not connected with any other website, app or service with a similar name.
 

@@ -3,11 +3,11 @@
     "stars": 26,
     "forks": 2,
     "latest": {
-      "tag": "v1.2.5",
-      "name": "NowCaption 1.2.5",
-      "published": "2026-12-04T17:18:25Z",
-      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.5",
-      "version": "1.2.5"
+      "tag": "v1.2.7",
+      "name": "NowCaption 1.2.7",
+      "published": "2026-12-11T03:04:30Z",
+      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.7",
+      "version": "1.2.7"
     },
     "releases": [
       {
@@ -213,14 +213,26 @@
         "name": "NowCaption 1.2.5",
         "published": "2026-12-04T17:18:25Z",
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.5"
+      },
+      {
+        "tag": "v1.2.6",
+        "name": "NowCaption 1.2.6",
+        "published": "2026-12-09T21:12:47Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.6"
+      },
+      {
+        "tag": "v1.2.7",
+        "name": "NowCaption 1.2.7",
+        "published": "2026-12-11T03:04:30Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.7"
       }
     ],
-    "fetched": "2026-12-07T20:24:00.155Z"
+    "fetched": "2026-12-12T01:09:29.019Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-07T19:29:41Z",
+    "updated": "2026-12-12T00:22:16Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -245,7 +257,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-07T20:12:38.000Z",
+    "updated": "2026-12-12T01:08:33.000Z",
     "languages": [
       {
         "code": "es",
@@ -330,116 +342,113 @@
       {
         "code": "zh",
         "name": "Chinese (Mandarin)",
-        "status": "training",
-        "estimate": "2026-12-15"
+        "status": "ready"
       },
       {
         "code": "sk",
         "name": "Slovak",
-        "status": "next",
-        "estimate": "2026-12-18"
+        "status": "ready"
       },
       {
         "code": "hr",
         "name": "Croatian",
-        "status": "next",
-        "estimate": "2026-12-20"
+        "status": "ready"
       },
       {
         "code": "bg",
         "name": "Bulgarian",
         "status": "next",
-        "estimate": "2026-12-23"
+        "estimate": "2026-12-14"
       },
       {
         "code": "tr",
         "name": "Turkish",
-        "status": "next",
-        "estimate": "2026-12-27"
+        "status": "training",
+        "estimate": "2026-12-19"
       },
       {
         "code": "id",
         "name": "Indonesian",
         "status": "next",
-        "estimate": "2026-12-31"
+        "estimate": "2026-12-23"
       },
       {
         "code": "vi",
         "name": "Vietnamese",
         "status": "next",
-        "estimate": "2027-01-04"
+        "estimate": "2026-12-27"
       },
       {
         "code": "ca",
         "name": "Catalan",
         "status": "next",
-        "estimate": "2027-01-07"
+        "estimate": "2026-12-30"
       },
       {
         "code": "hi",
         "name": "Hindi",
         "status": "next",
-        "estimate": "2027-01-11"
+        "estimate": "2027-01-03"
       },
       {
         "code": "et",
         "name": "Estonian",
         "status": "next",
-        "estimate": "2027-01-13"
+        "estimate": "2027-01-05"
       },
       {
         "code": "lv",
         "name": "Latvian",
         "status": "next",
-        "estimate": "2027-01-16"
+        "estimate": "2027-01-08"
       },
       {
         "code": "lt",
         "name": "Lithuanian",
         "status": "next",
-        "estimate": "2027-01-18"
+        "estimate": "2027-01-10"
       },
       {
         "code": "sl",
         "name": "Slovenian",
         "status": "next",
-        "estimate": "2027-01-21"
+        "estimate": "2027-01-13"
       },
       {
-        "code": "no",
+        "code": "nb",
         "name": "Norwegian (Bokmål)",
         "status": "next",
-        "estimate": "2027-01-24"
+        "estimate": "2027-01-16"
       },
       {
         "code": "ar",
         "name": "Arabic",
         "status": "next",
-        "estimate": "2027-01-28"
+        "estimate": "2027-01-20"
       },
       {
         "code": "fa",
         "name": "Persian",
         "status": "next",
-        "estimate": "2027-02-01"
+        "estimate": "2027-01-24"
       },
       {
         "code": "ja",
         "name": "Japanese",
         "status": "next",
-        "estimate": "2027-02-10"
+        "estimate": "2027-02-02"
       },
       {
         "code": "ko",
         "name": "Korean",
         "status": "next",
-        "estimate": "2027-02-17"
+        "estimate": "2027-02-09"
       },
       {
         "code": "th",
         "name": "Thai",
         "status": "next",
-        "estimate": "2027-02-25"
+        "estimate": "2027-02-17"
       }
     ]
   },
@@ -450,6 +459,6 @@
         "working": false
       }
     },
-    "fetched": "2026-12-07T20:24:00.740Z"
+    "fetched": "2026-12-12T01:09:29.686Z"
   }
 }
