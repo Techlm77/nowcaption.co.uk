@@ -61,7 +61,7 @@ export const footerNotices: Rich[] = [
     { label: "official sources", href: "/notice/" }, ".",
   ],
   "NowCaption is MIT licensed. Its speech model is a fine-tune of NVIDIA's FastConformer (CC-BY-4.0), and caption examples on this site use recordings from Mozilla Common Voice (CC0).",
-  "Other product and company names on this site, such as Discord, NVIDIA, Whisper, Vosk, Moonshine, Parakeet, April-ASR and Live Captions, belong to their owners. They are used only to say what NowCaption works with and to report our own published test results. NowCaption is not affiliated with or endorsed by them.",
+  "Other product and company names on this site, such as Discord, Twitch, YouTube, Kick, NVIDIA, Whisper, Vosk, Moonshine, Parakeet, April-ASR and Live Captions, belong to their owners. They are used only to say what NowCaption works with and to report our own published test results. NowCaption is not affiliated with or endorsed by them.",
 ];
 
 /** who built this website, in the bottom line of the footer */
