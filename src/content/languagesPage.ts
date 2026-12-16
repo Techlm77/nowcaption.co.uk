@@ -59,7 +59,6 @@ const notes: Record<string, string> = {
   "Slovenian": "Can start from a Croatian starting model.",
   "Norwegian (Bokmål)": "Can start from the Danish or Swedish pack.",
   "Arabic": "Modern Standard Arabic first; an openly licensed starting model exists.",
-  "Persian": "An openly licensed starting model exists.",
   "Japanese": "Thousands of hours of openly licensed recordings; counts characters.",
   "Korean": "Thousands of hours of openly licensed recordings; counts characters.",
   "Thai": "An openly licensed starting model exists; counts characters.",
@@ -67,6 +66,7 @@ const notes: Record<string, string> = {
 // What an available language needs (shown on its card)
 const readyNotes: Record<string, string> = {
   "Chinese (Mandarin)": "Needs NowCaption 1.2.6 or newer.",
+  "Persian": "Needs NowCaption 1.2.16 or newer; reads right to left.",
 };
 const withNotes = list.map((language) => ({ ...language, note: (language.state === "ready" ? readyNotes : notes)[language.name] }));
 const group = (state: string, h3: string, id: string, label: string): Block[] => {

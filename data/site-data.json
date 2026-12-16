@@ -1,13 +1,13 @@
 {
   "github": {
-    "stars": 26,
+    "stars": 29,
     "forks": 2,
     "latest": {
-      "tag": "v1.2.7",
-      "name": "NowCaption 1.2.7",
-      "published": "2026-12-11T03:04:30Z",
-      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.7",
-      "version": "1.2.7"
+      "tag": "v1.2.16",
+      "name": "NowCaption 1.2.16",
+      "published": "2026-12-16T00:33:18Z",
+      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.16",
+      "version": "1.2.16"
     },
     "releases": [
       {
@@ -225,14 +225,98 @@
         "name": "NowCaption 1.2.7",
         "published": "2026-12-11T03:04:30Z",
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.7"
+      },
+      {
+        "tag": "v1.2.8",
+        "name": "NowCaption 1.2.8",
+        "published": "2026-12-12T20:31:45Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.8"
+      },
+      {
+        "tag": "v1.2.9",
+        "name": "NowCaption 1.2.9",
+        "published": "2026-12-12T22:15:37Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.9"
+      },
+      {
+        "tag": "models-sound-v1",
+        "name": "Sound model v1 (Apache-2.0)",
+        "published": "2026-12-13T03:11:36Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/models-sound-v1"
+      },
+      {
+        "tag": "v1.2.10",
+        "name": "NowCaption 1.2.10",
+        "published": "2026-12-13T03:28:55Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.10"
+      },
+      {
+        "tag": "v1.2.11",
+        "name": "NowCaption 1.2.11",
+        "published": "2026-12-13T03:47:14Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.11"
+      },
+      {
+        "tag": "arch-repo",
+        "name": "Arch Linux repository (pacman)",
+        "published": "2026-12-13T05:43:52Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/arch-repo"
+      },
+      {
+        "tag": "v1.2.12",
+        "name": "NowCaption 1.2.12",
+        "published": "2026-12-13T15:47:40Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.12"
+      },
+      {
+        "tag": "apt-repo",
+        "name": "Debian and Ubuntu repository (apt)",
+        "published": "2026-12-13T17:02:14Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/apt-repo"
+      },
+      {
+        "tag": "v1.2.13",
+        "name": "NowCaption 1.2.13",
+        "published": "2026-12-13T17:02:33Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.13"
+      },
+      {
+        "tag": "v1.2.14",
+        "name": "NowCaption 1.2.14",
+        "published": "2026-12-13T17:22:37Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.14"
+      },
+      {
+        "tag": "fedora-repo/repodata",
+        "name": "Fedora repository (dnf)",
+        "published": "2026-12-13T17:26:59Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/fedora-repo/repodata"
+      },
+      {
+        "tag": "opensuse-repo/repodata",
+        "name": "openSUSE Tumbleweed repository (zypper)",
+        "published": "2026-12-13T17:27:04Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/opensuse-repo/repodata"
+      },
+      {
+        "tag": "v1.2.15",
+        "name": "NowCaption 1.2.15",
+        "published": "2026-12-14T15:11:25Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.15"
+      },
+      {
+        "tag": "v1.2.16",
+        "name": "NowCaption 1.2.16",
+        "published": "2026-12-16T00:33:18Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.16"
       }
     ],
-    "fetched": "2026-12-12T01:09:29.019Z"
+    "fetched": "2026-12-16T00:49:11.693Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-12T00:22:16Z",
+    "updated": "2026-12-16T00:41:33Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -257,7 +341,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-12T01:08:33.000Z",
+    "updated": "2026-12-16T00:48:12.000Z",
     "languages": [
       {
         "code": "es",
@@ -355,100 +439,99 @@
         "status": "ready"
       },
       {
-        "code": "bg",
-        "name": "Bulgarian",
-        "status": "next",
-        "estimate": "2026-12-14"
+        "code": "fa",
+        "name": "Persian",
+        "status": "ready"
+      },
+      {
+        "code": "ja",
+        "name": "Japanese",
+        "status": "training",
+        "estimate": "2026-12-19"
       },
       {
         "code": "tr",
         "name": "Turkish",
-        "status": "training",
-        "estimate": "2026-12-19"
+        "status": "next",
+        "estimate": "2026-12-23"
+      },
+      {
+        "code": "bg",
+        "name": "Bulgarian",
+        "status": "next",
+        "estimate": "2026-12-26"
       },
       {
         "code": "id",
         "name": "Indonesian",
         "status": "next",
-        "estimate": "2026-12-23"
+        "estimate": "2026-12-30"
       },
       {
         "code": "vi",
         "name": "Vietnamese",
         "status": "next",
-        "estimate": "2026-12-27"
+        "estimate": "2027-01-03"
       },
       {
         "code": "ca",
         "name": "Catalan",
         "status": "next",
-        "estimate": "2026-12-30"
+        "estimate": "2027-01-06"
       },
       {
         "code": "hi",
         "name": "Hindi",
         "status": "next",
-        "estimate": "2027-01-03"
+        "estimate": "2027-01-10"
       },
       {
         "code": "et",
         "name": "Estonian",
         "status": "next",
-        "estimate": "2027-01-05"
+        "estimate": "2027-01-12"
       },
       {
         "code": "lv",
         "name": "Latvian",
         "status": "next",
-        "estimate": "2027-01-08"
+        "estimate": "2027-01-15"
       },
       {
         "code": "lt",
         "name": "Lithuanian",
         "status": "next",
-        "estimate": "2027-01-10"
+        "estimate": "2027-01-17"
       },
       {
         "code": "sl",
         "name": "Slovenian",
         "status": "next",
-        "estimate": "2027-01-13"
+        "estimate": "2027-01-20"
       },
       {
         "code": "nb",
         "name": "Norwegian (Bokmål)",
         "status": "next",
-        "estimate": "2027-01-16"
+        "estimate": "2027-01-23"
       },
       {
         "code": "ar",
         "name": "Arabic",
         "status": "next",
-        "estimate": "2027-01-20"
-      },
-      {
-        "code": "fa",
-        "name": "Persian",
-        "status": "next",
-        "estimate": "2027-01-24"
-      },
-      {
-        "code": "ja",
-        "name": "Japanese",
-        "status": "next",
-        "estimate": "2027-02-02"
+        "estimate": "2027-01-27"
       },
       {
         "code": "ko",
         "name": "Korean",
         "status": "next",
-        "estimate": "2027-02-09"
+        "estimate": "2027-02-03"
       },
       {
         "code": "th",
         "name": "Thai",
         "status": "next",
-        "estimate": "2027-02-17"
+        "estimate": "2027-02-11"
       }
     ]
   },
@@ -457,8 +540,16 @@
       "zh": {
         "people": 1,
         "working": false
+      },
+      "fa": {
+        "people": 1,
+        "working": false
+      },
+      "ja": {
+        "people": 1,
+        "working": false
       }
     },
-    "fetched": "2026-12-12T01:09:29.686Z"
+    "fetched": "2026-12-16T00:49:12.280Z"
   }
 }
