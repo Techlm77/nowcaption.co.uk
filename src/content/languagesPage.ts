@@ -67,6 +67,7 @@ const notes: Record<string, string> = {
 const readyNotes: Record<string, string> = {
   "Chinese (Mandarin)": "Needs NowCaption 1.2.6 or newer.",
   "Persian": "Needs NowCaption 1.2.16 or newer; reads right to left.",
+  "Japanese": "Needs NowCaption 1.2.18 or newer, which brings its own Japanese font.",
 };
 const withNotes = list.map((language) => ({ ...language, note: (language.state === "ready" ? readyNotes : notes)[language.name] }));
 const group = (state: string, h3: string, id: string, label: string): Block[] => {
