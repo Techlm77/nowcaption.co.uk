@@ -67,6 +67,7 @@ const notes: Record<string, string> = {
 const readyNotes: Record<string, string> = {
   "Chinese (Mandarin)": "Needs NowCaption 1.2.6 or newer.",
   "Persian": "Needs NowCaption 1.2.16 or newer; reads right to left.",
+  "Hebrew": "Needs NowCaption 1.2.16 or newer; reads right to left. A first version.",
   "Japanese": "Needs NowCaption 1.2.18 or newer, which brings its own Japanese font.",
 };
 const withNotes = list.map((language) => ({ ...language, note: (language.state === "ready" ? readyNotes : notes)[language.name] }));
@@ -107,7 +108,6 @@ const later: Section = {
           row("Welsh", "Donated recordings help most."),
           row("Irish", "Donated recordings help most."),
           row("Maltese", "Donated recordings help most."),
-          row("Hebrew", "Donated recordings help most."),
         ],
       },
     },
