@@ -16,6 +16,8 @@ type Optional = {
 
 const { github: gh, reviews: centres } = data;
 const { training, requests } = data as Optional;
+// read through unknown: the packs have different test sets, which the JSON's own inferred type cannot hold
+const modelData = (data as unknown as { models?: Models }).models;
 
 export const latest = {
   version: gh.latest.version,
@@ -66,3 +68,21 @@ export function releaseName(r: Release) {
   const model = r.tag.match(/^models-v(\d+)$/);
   return model ? `Speech model v${model[1]}` : r.name;
 }
+
+/** one language model's measurements: its own test results (`measure`: wer or cer, in %), and its CPU (share of
+ *  one core), RAM and time per 80 ms step on 1 thread, as NowCaption runs it */
+export type ModelRow = {
+  id: string; language: string; name: string; native: string; version: number; packaged: string; licence: string;
+  measure: "wer" | "cer"; youtube: number; average: number; sets: Record<string, number>;
+  cpu_cores: number; ram_mb: number; step_p95_ms: number; footprint_source: string; onnx_mb: number;
+  download_bytes: number; readme: string; notes: string | null;
+};
+export type Models = {
+  rows: ModelRow[];
+  english?: { name: string; native: string; cpu_cores: number; ram_mb: number; step_p95_ms: number; onnx_mb: number;
+    wer_everyday: number; wer_clear: number };
+  method: string; measured: string; machine: string; fetched: string;
+};
+
+/** every language model, measured; null until the build has fetched them once */
+export const models: Models | null = modelData?.rows?.length ? modelData : null;

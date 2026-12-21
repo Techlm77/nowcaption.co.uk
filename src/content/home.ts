@@ -7,6 +7,7 @@ import { future } from "./sections/future";
 import { gamers } from "./sections/gamers";
 import { install } from "./sections/install";
 import { languages } from "./sections/languages";
+import { modelsSection } from "./sections/models";
 import { obs } from "./sections/obs";
 import { prosCons } from "./sections/prosCons";
 import { reviews } from "./sections/reviews";
@@ -25,7 +26,7 @@ export const updated = `Page last updated on ${buildDate}, for NowCaption ${late
 
 // Languages is left out until there is a training status to show (see sections/languages.ts)
 export const sections: Section[] = [
-  what, install, reviews, gamers, obs, compared, benchmarks, training, prosCons, story, ...(languages ? [languages] : []), future, faq,
+  what, install, reviews, gamers, obs, compared, benchmarks, training, prosCons, story, ...(languages ? [languages] : []), ...(modelsSection ? [modelsSection] : []), future, faq,
 ];
 
 /** the facts for the page's SoftwareApplication data */

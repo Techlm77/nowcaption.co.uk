@@ -94,6 +94,35 @@ if (!data.github || !data.reviews) {
   console.error("No data saved yet and a fetch failed: the build needs data/site-data.json.");
   process.exit(1);
 }
+// Every language model, measured, for the Language models table and /data/language-models.json: the packs
+// NowCaption offers now (NowCaption Web's catalogue lists the same packs as the app's, with their folders on Hugging
+// Face), each pack's own manifest.json there, and data/model-footprint-1t.json: the packs measured on 2 threads before
+// 11 December 2026 measured again on 1 thread, as NowCaption runs them, so the table compares like with like.
+const WEB_CATALOGUE = "https://web.nowcaption.co.uk/models/catalogue.json";
+try {
+  const footprint = JSON.parse(await readFile(new URL("../data/model-footprint-1t.json", import.meta.url), "utf8"));
+  const catalogue = await getJson(WEB_CATALOGUE, { Accept: "application/json" });
+  const base = new URL(catalogue.base, WEB_CATALOGUE).href;
+  const rows = [];
+  for (const language of catalogue.languages) {
+    const folder = language.files?.[0]?.path?.split("/")[0];
+    if (!folder || language.code === "en") continue;
+    const m = await getJson(`${base}${folder}/manifest.json`, { Accept: "application/json" });
+    rows.push(modelRow(language, m, `${base}${folder}/README.txt`, footprint));
+  }
+  if (!rows.length) throw new Error("no packs in the catalogue");
+  const english = footprint.models["english-v4"];
+  data.models = {
+    rows: rows.sort((a, b) => a.name.localeCompare(b.name)),
+    english: english && { ...english, name: "English", native: "English" },
+    method: footprint.method, measured: footprint.measured, machine: footprint.machine,
+    fetched: new Date().toISOString(),
+  };
+  console.log(`Language models: ${rows.length} packs${english ? " and English" : ""}`);
+} catch (e) {
+  console.warn(`Language models fetch failed, ${data.models ? "keeping the saved ones" : "no table"}: ${e.message}`);
+}
+
 await writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
 
 /** the training status, checked: a date, and languages each with a code, a name and a known status */
@@ -170,4 +199,21 @@ function requestedLanguage({ title, body }, byName) {
   const fromTitle = typeof title === "string" ? /^\s*language request:\s*(.+?)\s*$/i.exec(title)?.[1] : undefined;
   const fromForm = typeof body === "string" ? /^###[ \t]*language[ \t]*\r?\n(?:[ \t]*\r?\n)*[ \t]*(\S[^\r\n]*?)[ \t]*$/im.exec(body)?.[1] : undefined;
   return [fromTitle, fromForm].map((name) => name && byName.get(name.toLowerCase())).find(Boolean);
+}
+
+/** one pack's row: its own test results and size, and its footprint on 1 thread (its manifest's own figures when it
+ *  was measured on 1 thread, else the remeasured ones) */
+function modelRow(language, m, readme, footprint) {
+  const t = m.test ?? {}, fp = m.footprint ?? {};
+  const key = "cer_youtube" in t ? "cer" : "wer";
+  const own = fp.threads === 1 ? fp : null, again = footprint.models[m.id];
+  const one = own ?? again;
+  if (!one) throw new Error(`${m.id}: no 1-thread footprint`);
+  return {
+    id: m.id, language: m.language, name: m.language_name, native: language.native, version: m.version,
+    packaged: m.packaged, licence: m.licence, measure: key, youtube: t[`${key}_youtube`], average: t[`${key}_average`],
+    sets: t[`${key}_sets`] ?? {}, cpu_cores: one.cpu_cores, ram_mb: one.ram_mb, step_p95_ms: one.step_p95_ms,
+    footprint_source: own ? "manifest" : "measured again on 1 thread", onnx_mb: fp.onnx_mb,
+    download_bytes: m.download_bytes, readme, notes: m.notes ?? null,
+  };
 }

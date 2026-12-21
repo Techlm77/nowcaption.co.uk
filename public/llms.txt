@@ -17,3 +17,4 @@
 - [Official sources and history of the name](https://nowcaption.co.uk/notice/)
 - [Every release and milestone](https://nowcaption.co.uk/history/)
 - [Languages: available, in training and planned, and the checks each must pass](https://nowcaption.co.uk/languages/)
+- [Every language model, measured: word or character error rate, CPU, RAM, time per 80 ms step, speed and size, as JSON](https://nowcaption.co.uk/data/language-models.json) (the same numbers as the table at https://nowcaption.co.uk/#models)

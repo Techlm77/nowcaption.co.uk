@@ -1,0 +1,136 @@
+{
+ "_about": "CPU, RAM and time per 80 ms step on 1 thread, as NowCaption runs a speech model, for the models whose own manifest has 2-thread figures (the packs made before 11 December 2026) and for the built-in English model (its speech model only; wer_everyday and wer_clear are from the 1.2.2 benchmarks and model card v4). scripts/fetch-data.mjs uses a pack's manifest when it was measured on 1 thread, and these otherwise.",
+ "measured": "on 21 December 2026 for English and the packs made before 11 December 2026, and when it was made for every other pack",
+ "method": "NowCaption's footprint script (sherpa-onnx 2.0.1 on one thread, 120 s of FLEURS test speech fed in 80 ms pieces, the median of 5 runs)",
+ "machine": "an AMD Ryzen 9 7900X",
+ "models": {
+  "english-v4": {
+   "cpu_cores": 0.063,
+   "ram_mb": 300,
+   "step_p95_ms": 10.7,
+   "onnx_mb": 117.9,
+   "runs": 5,
+   "wer_everyday": 13.04,
+   "wer_clear": 2.7
+  },
+  "nowcaption-cs-v4": {
+   "cpu_cores": 0.069,
+   "ram_mb": 317,
+   "step_p95_ms": 11.4,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-da-v3": {
+   "cpu_cores": 0.067,
+   "ram_mb": 317,
+   "step_p95_ms": 11.5,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-de-v4": {
+   "cpu_cores": 0.063,
+   "ram_mb": 319,
+   "step_p95_ms": 10.6,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-el-v1": {
+   "cpu_cores": 0.065,
+   "ram_mb": 313,
+   "step_p95_ms": 11.1,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-es-v4": {
+   "cpu_cores": 0.067,
+   "ram_mb": 314,
+   "step_p95_ms": 11.6,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-fi-v1": {
+   "cpu_cores": 0.065,
+   "ram_mb": 317,
+   "step_p95_ms": 11.1,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-fr-v4": {
+   "cpu_cores": 0.064,
+   "ram_mb": 314,
+   "step_p95_ms": 11.0,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-hu-v1": {
+   "cpu_cores": 0.065,
+   "ram_mb": 315,
+   "step_p95_ms": 11.0,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-it-v4": {
+   "cpu_cores": 0.064,
+   "ram_mb": 318,
+   "step_p95_ms": 11.0,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-nl-v4": {
+   "cpu_cores": 0.065,
+   "ram_mb": 315,
+   "step_p95_ms": 10.9,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-pl-v5": {
+   "cpu_cores": 0.066,
+   "ram_mb": 316,
+   "step_p95_ms": 10.9,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-pt-v8": {
+   "cpu_cores": 0.065,
+   "ram_mb": 316,
+   "step_p95_ms": 10.9,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-ro-v2": {
+   "cpu_cores": 0.065,
+   "ram_mb": 318,
+   "step_p95_ms": 11.0,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-ru-v3": {
+   "cpu_cores": 0.065,
+   "ram_mb": 319,
+   "step_p95_ms": 11.2,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-sk-v1": {
+   "cpu_cores": 0.064,
+   "ram_mb": 318,
+   "step_p95_ms": 10.9,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-sv-v4": {
+   "cpu_cores": 0.064,
+   "ram_mb": 316,
+   "step_p95_ms": 10.9,
+   "onnx_mb": 129.1,
+   "runs": 5
+  },
+  "nowcaption-uk-v5": {
+   "cpu_cores": 0.064,
+   "ram_mb": 317,
+   "step_p95_ms": 10.7,
+   "onnx_mb": 129.1,
+   "runs": 5
+  }
+ }
+}
