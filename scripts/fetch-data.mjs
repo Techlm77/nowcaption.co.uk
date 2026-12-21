@@ -13,6 +13,11 @@ const TRAINING_URL = "https://techlm77.co.uk/data/nowcaption-training.json";
 const LANGUAGE_STATES = ["ready", "training", "next", "waiting"];
 const REQUEST_LABEL = "language request"; // the label the issue form gives a request
 const WORKING_LABEL = "working on it";    // added by hand when work on a requested language starts
+// Requests made in a comment instead of a language request issue, counted by hand with the issues
+// (each person once per language).
+const COMMENT_REQUESTS = [
+  { language: "he", login: "bbb651", url: "https://github.com/Techlm77/NowCaption/issues/2#issuecomment-7086409330" }, // 22 Nov 2026
+];
 const OUT = new URL("../data/site-data.json", import.meta.url);
 
 const headers = { "User-Agent": "nowcaption.co.uk-build", Accept: "application/vnd.github+json" };
@@ -148,6 +153,12 @@ function countRequests(issues, languages) {
     people.get(code).add(issue.user.login.toLowerCase());
     const labels = Array.isArray(issue.labels) ? issue.labels.map((l) => String(typeof l === "string" ? l : l?.name).toLowerCase()) : [];
     if (issue.state === "open" && labels.includes(WORKING_LABEL)) working.add(code);
+  }
+  const codes = new Set(languages.map((l) => l.code));
+  for (const { language, login } of COMMENT_REQUESTS) {
+    if (!codes.has(language)) continue;
+    if (!people.has(language)) people.set(language, new Set());
+    people.get(language).add(login.toLowerCase());
   }
   return Object.fromEntries(languages.filter((l) => people.has(l.code))
     .map((l) => [l.code, { people: people.get(l.code).size, working: working.has(l.code) }]));
