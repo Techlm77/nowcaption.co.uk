@@ -16,7 +16,7 @@ export const obs: Section = {
     },
     {
       list: [
-        [{ strong: "23 languages:" }, " English and the same 22 languages as this app, each downloaded once when you choose it. Its menus follow OBS's own language."],
+        [{ strong: "24 languages:" }, " English and the same 23 languages as this app, each downloaded once when you choose it. Its menus follow OBS's own language."],
         [{ strong: "Captions in your style:" }, " any font, colours, an outline, a shadow, a background box, rows, and words that fade in as they are spoken. Every scene can have its own look."],
         [{ strong: "Captions inside the stream" }, " for platforms whose player lets viewers turn captions on, and a .srt subtitle file beside each recording. The captions and subtitle files are free to use on your own channels."],
         [{ strong: "Light and private:" }, " the same speech engine as this app, on one CPU thread (about 6–9% of one core) and no graphics card. Your sound never leaves your computer, there is no account or tracking, and it only goes online when you press Download."],
