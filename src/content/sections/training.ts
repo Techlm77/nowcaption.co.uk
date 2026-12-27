@@ -45,6 +45,18 @@ export const training: Section = {
           title: "v4 (NowCaption 1.2.2)",
           text: "Most of v3's training speech came with machine labels that often leave out the words at a clip's start and end, which teaches a model to drop them. For v4, NVIDIA's Parakeet TDT 0.6B v2 (CC-BY-4.0) transcribed all 1,387,393 training clips again, and its text replaced those labels where it was plausible; human transcripts were kept. Two more 8-hour runs from v3 followed, with FastEmit and a small penalty for late words. The save with the fewest errors on a held-back dev slice whose words showed as soon as v3's was chosen before any test set was run on it. Its encoder is exported in an equivalent form that keeps each layer's attention keys and values instead of working them out again at every step: the same maths in less than half the CPU time.",
         },
+        {
+          title: "December 2026: the R9700",
+          text: [
+            "A Radeon AI PRO R9700 took over training on the PC, but long runs kept freezing the card, and some matrix products came out wrong without any error. Both came from a few kernels in AMD's maths library (hipBLASLt); training now uses tables that keep away from them, published as ",
+            { label: "a free workaround", href: "https://github.com/Techlm77/gfx1201-hipblaslt-workaround" },
+            " for any gfx1201 card. Along the way it turned out that since Linux 7.3 a stuck card was no longer reset, so every freeze needed a reboot: ",
+            { label: "a fix went to the Linux kernel", href: "https://lore.kernel.org/all/20261227-fix3-staging-v3-1-239931545192@proton.me/" },
+            ", and ",
+            { label: "the root cause to AMD", href: "https://github.com/ROCm/rocm-libraries/issues/18474" },
+            ". Since the workaround, training on the R9700 has run without a hang.",
+          ],
+        },
       ],
     },
     { h3: "Why INT8", id: "int8" },
