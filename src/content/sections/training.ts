@@ -54,7 +54,7 @@ export const training: Section = {
             { label: "a fix went to the Linux kernel", href: "https://lore.kernel.org/all/20261227-fix3-staging-v3-1-239931545192@proton.me/" },
             ", and ",
             { label: "the root cause to AMD", href: "https://github.com/ROCm/rocm-libraries/issues/18474" },
-            ". Since the workaround, training on the R9700 has run without a hang.",
+            ". On 27 Dec 2026, between 05:37 and 07:54 UTC, the fix was also tested with a monitor on the card, with the whole desktop drawn by it, and with the card passed through to a virtual machine: every forced hang ended in a full reset, and the card carried on without a reboot. Since the workaround, training on the R9700 has run without a hang.",
           ],
         },
       ],
