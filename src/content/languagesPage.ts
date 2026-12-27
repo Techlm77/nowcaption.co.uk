@@ -58,7 +58,7 @@ const notes: Record<string, string> = {
   "Lithuanian": "Mostly recordings of formal speech so far.",
   "Slovenian": "Can start from a Croatian starting model.",
   "Norwegian (Bokmål)": "Can start from the Danish or Swedish pack.",
-  "Arabic": "Modern Standard Arabic first; an openly licensed starting model exists.",
+  "Arabic": "Needs NowCaption 1.2.16 or newer; reads right to left. Modern Standard Arabic and everyday online speech.",
   "Japanese": "Thousands of hours of openly licensed recordings; counts characters.",
   "Korean": "Thousands of hours of openly licensed recordings; counts characters.",
   "Thai": "An openly licensed starting model exists; counts characters.",
