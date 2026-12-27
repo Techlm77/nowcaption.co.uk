@@ -3,7 +3,7 @@ import type { Hero, Section } from "./types";
 
 export const title = "Privacy note | NowCaption";
 export const description = "Privacy note for nowcaption.co.uk: no cookies, no analytics and no trackers.";
-export const updated = "Privacy note last updated on 3 December 2026.";
+export const updated = "Privacy note last updated on 27 December 2026.";
 
 export const hero: Hero = {
   title: "Privacy note",
@@ -45,7 +45,7 @@ export const sections: Section[] = [
       {
         p: [
           "Questions about this note: ",
-          { label: "dominicy77@proton.me", href: "mailto:dominicy77@proton.me" },
+          { label: "techlm77@nowcaption.co.uk", href: "mailto:techlm77@nowcaption.co.uk" },
           ".",
         ],
       },
