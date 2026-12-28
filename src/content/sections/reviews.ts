@@ -36,6 +36,6 @@ export const reviews: Section = {
       live: true,
     },
     reviewList,
-    { p: `Reviews and ratings come from ${reviewSource}, copied in on ${dataDate}. GitHub numbers from the same day.${github.downloads !== null ? " Downloads are GitHub's count of the app's AppImage, Flatpak and package files; installs from the Flatpak repository and update checks aren't counted." : ""}`, style: "small muted" },
+    { p: `Reviews and ratings come from ${reviewSource}, copied in on ${dataDate}. GitHub numbers from the same day.${github.downloads !== null ? " Downloads are GitHub's count of the app's AppImage and Flatpak files; installs from the Flatpak repository and the distro repositories aren't counted." : ""}`, style: "small muted" },
   ],
 };

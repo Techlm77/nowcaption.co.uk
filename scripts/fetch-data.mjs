@@ -44,10 +44,11 @@ try {
     releases.push(...part);
     if (part.length < 100) break;
   }
-  // Downloads of the app itself, as GitHub counts them: its AppImage, Flatpak and package files, in every release
-  // (the apt, dnf, zypper and pacman repositories keep their packages in releases too). Left out: the small files
-  // that check for updates (.zsync), signatures, repository indexes and the speech models.
-  const appFile = /\.(AppImage|flatpak|deb|rpm|pkg\.tar\.zst)$/;
+  // Downloads of the app itself, as GitHub counts them: its AppImage and Flatpak files, in every release. Only
+  // people download those. Left out: the .deb, .rpm and pacman packages in the repository releases (the
+  // repository checks in .github/workflows install them after every release, so their counts are mostly ours),
+  // the small files that check for updates (.zsync), signatures, repository indexes and the speech models.
+  const appFile = /\.(AppImage|flatpak)$/;
   const downloads = releases.filter((r) => !r.draft)
     .flatMap((r) => r.assets ?? []).filter((a) => appFile.test(a.name)).reduce((n, a) => n + a.download_count, 0);
   const published = releases.filter((r) => !r.draft && !r.prerelease)
