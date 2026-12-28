@@ -300,7 +300,7 @@ export const benchmarks: Section = {
       list: [
         [
           { strong: "The PC:" },
-          " AMD Ryzen 7 7800X3D (8 cores, 16 threads), Arch Linux; sherpa-onnx 1.13.8 with ONNX Runtime 1.28, on the CPU, one thread; 26 October 2026 (the whole-app memory on the 27th). A separate machine with a Ryzen 9 7900X and an NVIDIA GeForce RTX 5060 Ti trained the model and ran experiments; none of the release figures on this page come from it.",
+          " AMD Ryzen 7 7800X3D (8 cores, 16 threads), Arch Linux; sherpa-onnx 1.13.8 with ONNX Runtime 1.28, on the CPU, one thread; 26 October 2026 (the whole-app memory on the 27th). A separate machine with a Ryzen 9 7900X and an NVIDIA GeForce RTX 5060 Ti trained the English model and ran experiments; none of the release figures on this page come from it.",
         ],
         [
           { strong: "Everyday speech:" },
