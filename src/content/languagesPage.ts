@@ -39,6 +39,7 @@ const checks: Section = {
       ],
     },
     { p: "Every pack is trained only from recordings that are free to use, under the CC0, CC BY or Apache-2.0 licences, so the finished packs can be shared freely too (CC BY 4.0). A language is only released once it passes all four checks, so the order can change, and asking for a language moves it up." },
+    { p: "The research for each new language (which recordings and tools are openly licensed, and what's special about how the language is written) is gathered with Qwen4-35B-A3B, an open model running locally on our own computer, and checked before anything is used." },
   ],
 };
 
