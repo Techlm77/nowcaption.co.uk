@@ -2,6 +2,7 @@
   "github": {
     "stars": 39,
     "forks": 2,
+    "downloads": 776,
     "latest": {
       "tag": "v1.2.31",
       "name": "NowCaption 1.2.31",
@@ -407,12 +408,12 @@
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.31"
       }
     ],
-    "fetched": "2026-12-28T05:37:29.320Z"
+    "fetched": "2026-12-28T07:20:23.572Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-28T05:32:16Z",
+    "updated": "2026-12-28T06:34:21Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -437,7 +438,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-28T05:29:12.000Z",
+    "updated": "2026-12-28T07:10:02.000Z",
     "languages": [
       {
         "code": "es",
@@ -659,7 +660,7 @@
         "working": false
       }
     },
-    "fetched": "2026-12-28T05:37:30.377Z"
+    "fetched": "2026-12-28T07:20:24.560Z"
   },
   "models": {
     "rows": [
@@ -1791,6 +1792,6 @@
       "machine": "a Raspberry Pi 5 with 4 GB of memory, running Debian 13 (64-bit)",
       "errors_method": "NowCaption's own recognition (the desktop app's, version 1.2.30, sherpa-onnx 2.0.1 on one thread) on the test clips played as one live stream, on the Raspberry Pi 5 and on a PC (x86-64), scored the same way as the models' own tests"
     },
-    "fetched": "2026-12-28T05:37:36.802Z"
+    "fetched": "2026-12-28T07:20:30.931Z"
   }
 }
