@@ -408,7 +408,7 @@
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.31"
       }
     ],
-    "fetched": "2026-12-28T07:20:23.572Z"
+    "fetched": "2026-12-28T07:29:52.532Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
@@ -438,7 +438,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-28T07:10:02.000Z",
+    "updated": "2026-12-28T07:27:10.000Z",
     "languages": [
       {
         "code": "es",
@@ -574,8 +574,7 @@
       {
         "code": "id",
         "name": "Indonesian",
-        "status": "training",
-        "estimate": "2026-12-30"
+        "status": "ready"
       },
       {
         "code": "vi",
@@ -660,7 +659,7 @@
         "working": false
       }
     },
-    "fetched": "2026-12-28T07:20:24.560Z"
+    "fetched": "2026-12-28T07:29:53.669Z"
   },
   "models": {
     "rows": [
@@ -1231,6 +1230,45 @@
         }
       },
       {
+        "id": "nowcaption-id-v1",
+        "language": "id",
+        "name": "Indonesian",
+        "native": "Bahasa Indonesia",
+        "version": 1,
+        "packaged": "2026-12-28",
+        "licence": "CC-BY-4.0",
+        "measure": "wer",
+        "youtube": 6.71,
+        "average": 10.08,
+        "sets": {
+          "youtube": 6.71,
+          "fleurs": 11.98,
+          "commonvoice": 11.56,
+          "youtube_b": 6.68
+        },
+        "cpu_cores": 0.062,
+        "ram_mb": 318,
+        "step_p95_ms": 10.6,
+        "footprint_source": "manifest",
+        "onnx_mb": 129.1,
+        "download_bytes": 129148665,
+        "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/indonesian-v1/README.txt",
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.218,
+          "ram_mb": 305,
+          "step_p95_ms": 35.5,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 6.88,
+            "pc": 6.81,
+            "clips": 400,
+            "same_text_clips": 358
+          }
+        }
+      },
+      {
         "id": "nowcaption-it-v4",
         "language": "it",
         "name": "Italian",
@@ -1792,6 +1830,6 @@
       "machine": "a Raspberry Pi 5 with 4 GB of memory, running Debian 13 (64-bit)",
       "errors_method": "NowCaption's own recognition (the desktop app's, version 1.2.30, sherpa-onnx 2.0.1 on one thread) on the test clips played as one live stream, on the Raspberry Pi 5 and on a PC (x86-64), scored the same way as the models' own tests"
     },
-    "fetched": "2026-12-28T07:20:30.931Z"
+    "fetched": "2026-12-28T07:29:59.757Z"
   }
 }

@@ -53,7 +53,7 @@ const notes: Record<string, string> = {
   "Croatian": "An openly licensed starting model already exists for it.",
   "Bulgarian": "Can start from the Russian or Ukrainian pack.",
   "Turkish": "Thousands of hours of openly licensed recordings.",
-  "Indonesian": "Thousands of hours of openly licensed recordings.",
+  "Indonesian": "Works in NowCaption 1.2.5 or newer. Everyday online speech and read speech, in Indonesian's own spelling.",
   "Vietnamese": "Thousands of hours of openly licensed recordings.",
   "Catalan": "Thousands of hours of donated recordings, and it can start from the Spanish pack.",
   "Hindi": "About 1,800 hours of openly licensed videos with subtitles; needs NowCaption 1.2.27 or newer, which brings a font for its script.",
