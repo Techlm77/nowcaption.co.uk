@@ -37,7 +37,19 @@ const data = { ...saved };
 
 try {
   const repo = await getJson(`https://api.github.com/repos/${REPO}`);
-  const releases = await getJson(`https://api.github.com/repos/${REPO}/releases?per_page=100`);
+  // every release, page by page (GitHub gives at most 100 at a time)
+  const releases = [];
+  for (let page = 1; ; page++) {
+    const part = await getJson(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`);
+    releases.push(...part);
+    if (part.length < 100) break;
+  }
+  // Downloads of the app itself, as GitHub counts them: its AppImage, Flatpak and package files, in every release
+  // (the apt, dnf, zypper and pacman repositories keep their packages in releases too). Left out: the small files
+  // that check for updates (.zsync), signatures, repository indexes and the speech models.
+  const appFile = /\.(AppImage|flatpak|deb|rpm|pkg\.tar\.zst)$/;
+  const downloads = releases.filter((r) => !r.draft)
+    .flatMap((r) => r.assets ?? []).filter((a) => appFile.test(a.name)).reduce((n, a) => n + a.download_count, 0);
   const published = releases.filter((r) => !r.draft && !r.prerelease)
     .map((r) => ({ tag: r.tag_name, name: r.name || r.tag_name, published: r.published_at, url: r.html_url }))
     .sort((a, b) => a.published.localeCompare(b.published));
@@ -47,11 +59,12 @@ try {
   data.github = {
     stars: repo.stargazers_count,
     forks: repo.forks_count,
+    downloads,
     latest: { ...latest, version: latest.tag.slice(1) },
     releases: published,
     fetched: new Date().toISOString(),
   };
-  console.log(`GitHub: ${data.github.stars} stars, ${data.github.forks} forks, latest ${latest.tag}`);
+  console.log(`GitHub: ${data.github.stars} stars, ${data.github.forks} forks, ${downloads} downloads, latest ${latest.tag}`);
 } catch (e) {
   console.warn(`GitHub fetch failed, keeping the saved numbers: ${e.message}`);
 }

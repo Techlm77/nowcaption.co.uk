@@ -26,7 +26,8 @@ export const latest = {
   url: gh.latest.url,
 };
 
-export const github = { stars: gh.stars, forks: gh.forks };
+/** downloads: the app's own files from GitHub releases (see scripts/fetch-data.mjs); missing in data saved before it */
+export const github = { stars: gh.stars, forks: gh.forks, downloads: (gh as { downloads?: number }).downloads ?? null };
 export const releases: Release[] = gh.releases;
 export const ratings = { count: centres.ratings.count, average: centres.ratings.average };
 export const writtenReviews = centres.reviews;

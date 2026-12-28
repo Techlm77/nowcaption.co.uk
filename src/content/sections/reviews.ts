@@ -26,12 +26,16 @@ export const reviews: Section = {
         },
         { value: String(github.stars), label: ["stars on ", { label: "GitHub", href: site.repo }] },
         { value: String(github.forks), label: `${plural(github.forks, "fork", "forks")} on GitHub` },
+        ...(github.downloads !== null ? [{
+          value: github.downloads.toLocaleString("en-GB"),
+          label: ["downloads of the app from ", { label: "GitHub", href: `${site.repo}/releases` }],
+        }] : []),
         { value: String(releaseCount), label: ["releases since 11 October 2026 (", { label: "history", href: "/history/" }, ")"] },
       ],
       label: `NowCaption in numbers, as of ${dataDate}`,
       live: true,
     },
     reviewList,
-    { p: `Reviews and ratings come from ${reviewSource}, copied in on ${dataDate}. GitHub numbers from the same day.`, style: "small muted" },
+    { p: `Reviews and ratings come from ${reviewSource}, copied in on ${dataDate}. GitHub numbers from the same day.${github.downloads !== null ? " Downloads are GitHub's count of the app's AppImage, Flatpak and package files; installs from the Flatpak repository and update checks aren't counted." : ""}`, style: "small muted" },
   ],
 };
