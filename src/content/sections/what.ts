@@ -1,6 +1,10 @@
 // What NowCaption is (home page), how it works (the How it works page), and what it looks like
 // (the Features page).
 import type { Section } from "../types";
+import { languageProgress } from "../../services/data";
+
+// how many languages can be downloaded besides English (from the training status, as on the Languages page)
+const more = languageProgress?.ready;
 
 export const what: Section = {
   id: "what",
@@ -22,7 +26,8 @@ export const what: Section = {
       p: [
         "It recognises ",
         { strong: "English" },
-        " speech, adds punctuation and capital letters, and shows the words in a small caption box that floats over your other windows or docks along an edge of the screen. A transcript window keeps what was said, so you can scroll back, search, copy or save it.",
+        ...(more ? [" speech out of the box, and ", { label: `${more} more languages`, href: "/languages/" }, " with a one-time download. It adds"] : [" speech, adds"]),
+        " punctuation and capital letters, and shows the words in a small caption box that floats over your other windows or docks along an edge of the screen. A transcript window keeps what was said, so you can scroll back, search, copy or save it.",
       ],
     },
   ],
