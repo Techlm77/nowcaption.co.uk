@@ -2,13 +2,13 @@
   "github": {
     "stars": 39,
     "forks": 2,
-    "downloads": 776,
+    "downloads": 798,
     "latest": {
-      "tag": "v1.2.31",
-      "name": "NowCaption 1.2.31",
-      "published": "2026-12-27T22:58:43Z",
-      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.31",
-      "version": "1.2.31"
+      "tag": "v1.2.33",
+      "name": "NowCaption 1.2.33",
+      "published": "2026-12-28T16:36:44Z",
+      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.33",
+      "version": "1.2.33"
     },
     "releases": [
       {
@@ -406,14 +406,26 @@
         "name": "NowCaption 1.2.31",
         "published": "2026-12-27T22:58:43Z",
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.31"
+      },
+      {
+        "tag": "v1.2.32",
+        "name": "NowCaption 1.2.32",
+        "published": "2026-12-28T07:31:43Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.32"
+      },
+      {
+        "tag": "v1.2.33",
+        "name": "NowCaption 1.2.33",
+        "published": "2026-12-28T16:36:44Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.33"
       }
     ],
-    "fetched": "2026-12-28T07:29:52.532Z"
+    "fetched": "2026-12-28T16:44:53.370Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-28T06:34:21Z",
+    "updated": "2026-12-28T15:54:57Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -438,7 +450,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-28T07:27:10.000Z",
+    "updated": "2026-12-28T16:44:30.000Z",
     "languages": [
       {
         "code": "es",
@@ -568,8 +580,7 @@
       {
         "code": "bg",
         "name": "Bulgarian",
-        "status": "training",
-        "estimate": "2026-12-29"
+        "status": "ready"
       },
       {
         "code": "id",
@@ -659,7 +670,7 @@
         "working": false
       }
     },
-    "fetched": "2026-12-28T07:29:53.669Z"
+    "fetched": "2026-12-28T16:44:54.668Z"
   },
   "models": {
     "rows": [
@@ -699,6 +710,45 @@
             "pc": 7.98,
             "clips": 400,
             "same_text_clips": 364
+          }
+        }
+      },
+      {
+        "id": "nowcaption-bg-v1",
+        "language": "bg",
+        "name": "Bulgarian",
+        "native": "Български",
+        "version": 1,
+        "packaged": "2026-12-28",
+        "licence": "CC-BY-4.0",
+        "measure": "wer",
+        "youtube": 9.6,
+        "average": 12.14,
+        "sets": {
+          "youtube": 9.6,
+          "fleurs": 16.35,
+          "voxpopuli": 10.46,
+          "youtube_b": 9.84
+        },
+        "cpu_cores": 0.062,
+        "ram_mb": 320,
+        "step_p95_ms": 10.3,
+        "footprint_source": "manifest",
+        "onnx_mb": 129.1,
+        "download_bytes": 129149358,
+        "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/bulgarian-v1/README.txt",
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.208,
+          "ram_mb": 305,
+          "step_p95_ms": 33.7,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 9.52,
+            "pc": 9.51,
+            "clips": 400,
+            "same_text_clips": 333
           }
         }
       },
@@ -1830,6 +1880,6 @@
       "machine": "a Raspberry Pi 5 with 4 GB of memory, running Debian 13 (64-bit)",
       "errors_method": "NowCaption's own recognition (the desktop app's, version 1.2.30, sherpa-onnx 2.0.1 on one thread) on the test clips played as one live stream, on the Raspberry Pi 5 and on a PC (x86-64), scored the same way as the models' own tests"
     },
-    "fetched": "2026-12-28T07:29:59.757Z"
+    "fetched": "2026-12-28T16:45:00.912Z"
   }
 }

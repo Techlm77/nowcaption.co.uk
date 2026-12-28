@@ -31,6 +31,19 @@
     "same_text_clips": 364
    }
   },
+  "nowcaption-bg-v1": {
+   "cpu_cores": 0.208,
+   "ram_mb": 305,
+   "step_p95_ms": 33.7,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 9.52,
+    "pc": 9.51,
+    "clips": 400,
+    "same_text_clips": 333
+   }
+  },
   "nowcaption-cs-v4": {
    "cpu_cores": 0.206,
    "ram_mb": 304,
