@@ -51,7 +51,7 @@ const notes: Record<string, string> = {
   "Chinese (Mandarin)": "Moved to the front because it was asked for; counts characters.",
   "Slovak": "Close to Czech, so it can start from the Czech pack.",
   "Croatian": "An openly licensed starting model already exists for it.",
-  "Bulgarian": "Can start from the Russian or Ukrainian pack.",
+  "Bulgarian": "Works in NowCaption 1.2.5 or newer. Everyday online speech, parliament speech and read speech, in Cyrillic.",
   "Turkish": "Thousands of hours of openly licensed recordings.",
   "Indonesian": "Works in NowCaption 1.2.5 or newer. Everyday online speech and read speech, in Indonesian's own spelling.",
   "Vietnamese": "Thousands of hours of openly licensed recordings.",
