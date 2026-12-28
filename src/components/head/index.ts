@@ -1,6 +1,8 @@
 // A page's <head>: title and description, the security policy (only this site's own files may
 // load), the address search engines should use, the card shown when the page is shared, and
-// structured data for search engines.
+// structured data for search engines. `redirect` is a script that runs before the page is drawn
+// (sending old links on to where their content is now); `refresh` sends browsers without scripts
+// to another address (a page that has moved).
 import { $ } from "@xtia/jel";
 
 const CSP = "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'";
@@ -10,7 +12,7 @@ type Card = { src: string; width: number; height: number; alt: string };
 type HeadOptions = {
   title: string; description: string; url: string;
   siteName: string; author: string; icon: string; themeColour: string; card: Card;
-  css: string; js: string;
+  css: string; js: string; redirect?: string; refresh?: string;
   structuredData: object[];
 };
 
@@ -22,6 +24,8 @@ export function head(o: HeadOptions) {
     meta({ charset: "utf-8" }),
     meta({ name: "viewport", content: "width=device-width, initial-scale=1" }),
     meta({ "http-equiv": "Content-Security-Policy", content: CSP }),
+    o.redirect ? $.script({ src: o.redirect }) : null,
+    o.refresh ? $.noscript(meta({ "http-equiv": "refresh", content: `0; url=${o.refresh}` })) : null,
     $.title(o.title),
     meta({ name: "description", content: o.description }),
     $.link({ href: o.url, attribs: { rel: "canonical" } }),

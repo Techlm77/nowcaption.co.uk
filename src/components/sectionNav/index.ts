@@ -1,5 +1,6 @@
-// The page's sections, in the bar at the top. In the browser it marks the section you're reading,
-// and keeps that link in sight when the bar has to scroll sideways (phones and narrow windows).
+// The site's pages, in the bar at the top, the same on every page; the page you're on is marked.
+// In the browser it keeps that link in sight when the bar has to scroll sideways (phones and narrow
+// windows). Given links to a page's own sections (#id) instead, it marks the section you're reading.
 import { $ } from "@xtia/jel";
 import type { Link, Section } from "../../content/types";
 import { link } from "../link";
@@ -7,15 +8,16 @@ import { rich } from "../richText";
 import { reduceMotion } from "../../services/motion";
 import "./sectionNav.css";
 
-/** links to the sections that have a name for the bar */
+/** links to the sections that have a short name (`nav`) */
 export const sectionLinks = (sections: Section[]): Link[] =>
   sections.flatMap((s) => (s.nav ? [{ label: s.nav, href: `#${s.id}` }] : []));
 
-export function sectionNav(links: Link[]) {
+/** the links in the bar; the one to `current` (the page's own address) is marked as the page you're on */
+export function sectionNav(links: Link[], current?: string) {
   return $.nav({
     classes: "page-nav",
-    attribs: { "aria-label": "Sections" },
-    content: $.ul(links.map((l) => $.li(link(rich(l.label), l.href)))),
+    attribs: { "aria-label": "Pages" },
+    content: $.ul(links.map((l) => $.li(link(rich(l.label), l.href, l.href === current ? { current: true } : {})))),
   });
 }
 
@@ -24,6 +26,9 @@ type Target = { a: HTMLAnchorElement; section: HTMLElement };
 export function enhanceSectionNav() {
   const nav = document.querySelector<HTMLElement>(".page-nav");
   if (!nav) return;
+  // the page you're on, in sight when the bar scrolls sideways
+  const here = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+  if (here && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
   const targets = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
     .map((a) => ({ a, section: document.getElementById(a.hash.slice(1)) }))
     .filter((t): t is Target => !!t.section);

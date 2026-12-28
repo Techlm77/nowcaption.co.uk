@@ -5,10 +5,11 @@ export type Link = { label: Rich; href: string };
 export type Inline = string | Link | { strong: Rich } | { code: string } | { small: Rich };
 export type Rich = Inline | Inline[];
 
-/** the top of a page: an optional line above the title, the title (h1), then blocks */
-export type Hero = { eyebrow?: string; title: string; blocks: Block[] };
+/** the top of a page: an optional line above the title, the title (h1), then blocks; `id` lets a
+ *  link point at it (eg an old address that now lands on this page) */
+export type Hero = { id?: string; eyebrow?: string; title: string; blocks: Block[] };
 
-/** a section of a page; `nav` is its name in the bar at the top (left out: not listed there) */
+/** a section of a page; `nav` is its short name in the page's "On this page" links (left out: not listed there) */
 export type Section = { id: string; nav?: string; title: string; blocks: Block[] };
 
 export type TextStyle = "lead" | "small" | "muted" | "small muted";

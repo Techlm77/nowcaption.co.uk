@@ -16,10 +16,10 @@ export function section({ id, title, blocks: list }: Section) {
   });
 }
 
-export function hero({ eyebrow, title, blocks: list }: Hero) {
+export function hero({ id, eyebrow, title, blocks: list }: Hero) {
   return $.section({
     classes: ["section", "hero"],
-    attribs: { "aria-labelledby": "title" },
+    attribs: { ...(id ? { id } : {}), "aria-labelledby": "title" },
     content: $("div.inner", [
       eyebrow ? $("p.eyebrow", eyebrow) : null,
       $.h1({ attribs: { id: "title" }, content: title }),
