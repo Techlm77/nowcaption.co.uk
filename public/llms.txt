@@ -13,8 +13,12 @@
 ## Official sources
 
 - [Website](https://nowcaption.co.uk/)
+- [Download and install: Flatpak and AppImage, and the systems it is tested on](https://nowcaption.co.uk/download/)
 - [Source code and downloads](https://github.com/Techlm77/NowCaption)
 - [Official sources and history of the name](https://nowcaption.co.uk/notice/)
-- [Every release and milestone](https://nowcaption.co.uk/history/)
+- [Every release and milestone](https://nowcaption.co.uk/about/#milestones)
 - [Languages: available, in training and planned, and the checks each must pass](https://nowcaption.co.uk/languages/)
-- [Every language model, measured: word or character error rate, CPU, RAM, time per 80 ms step, speed and size, as JSON](https://nowcaption.co.uk/data/language-models.json) (the same numbers as the table at https://nowcaption.co.uk/#models)
+- [Features: using it, what it looks like, what it costs a game, and NowCaption for OBS](https://nowcaption.co.uk/features/)
+- [How it works: every language model measured, benchmarks, comparison with other offline recognisers, and training](https://nowcaption.co.uk/how-it-works/)
+- [Help: questions and answers, troubleshooting, advantages and limitations](https://nowcaption.co.uk/help/)
+- [Every language model, measured: word or character error rate, CPU, RAM, time per 80 ms step, speed and size, as JSON](https://nowcaption.co.uk/data/language-models.json) (the same numbers as the table at https://nowcaption.co.uk/how-it-works/#models)

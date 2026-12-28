@@ -8,7 +8,7 @@ captions for Linux, by Techlm77.
 - **Download NowCaption, read its code or report a problem:**
   [github.com/Techlm77/NowCaption](https://github.com/Techlm77/NowCaption)
 - **See which languages are coming, and ask for yours first:**
-  [nowcaption.co.uk/#languages](https://nowcaption.co.uk/#languages)
+  [nowcaption.co.uk/languages](https://nowcaption.co.uk/languages/)
 
 This repository holds the website's source code ([notes for changing it](docs/maintaining.md)). The
 site rebuilds every hour, so the latest release, GitHub
