@@ -101,6 +101,9 @@ if (!data.github || !data.reviews) {
 const WEB_CATALOGUE = "https://web.nowcaption.co.uk/models/catalogue.json";
 try {
   const footprint = JSON.parse(await readFile(new URL("../data/model-footprint-1t.json", import.meta.url), "utf8"));
+  // the same models on a Raspberry Pi 5 (data/pi5-1t.json): footprint on 1 thread, and errors on the Pi and a PC
+  const pi5 = JSON.parse(await readFile(new URL("../data/pi5-1t.json", import.meta.url), "utf8"));
+  const onPi = (id) => pi5.models[id] ?? null;
   const catalogue = await getJson(WEB_CATALOGUE, { Accept: "application/json" });
   const base = new URL(catalogue.base, WEB_CATALOGUE).href;
   const rows = [];
@@ -108,14 +111,15 @@ try {
     const folder = language.files?.[0]?.path?.split("/")[0];
     if (!folder || language.code === "en") continue;
     const m = await getJson(`${base}${folder}/manifest.json`, { Accept: "application/json" });
-    rows.push(modelRow(language, m, `${base}${folder}/README.txt`, footprint));
+    rows.push({ ...modelRow(language, m, `${base}${folder}/README.txt`, footprint), pi5: onPi(m.id) });
   }
   if (!rows.length) throw new Error("no packs in the catalogue");
   const english = footprint.models["english-v4"];
   data.models = {
     rows: rows.sort((a, b) => a.name.localeCompare(b.name)),
-    english: english && { ...english, name: "English", native: "English" },
+    english: english && { ...english, name: "English", native: "English", pi5: onPi("english-v4") },
     method: footprint.method, measured: footprint.measured, machine: footprint.machine,
+    pi5: { method: pi5.method, measured: pi5.measured, machine: pi5.machine, errors_method: pi5.errors_method },
     fetched: new Date().toISOString(),
   };
   console.log(`Language models: ${rows.length} packs${english ? " and English" : ""}`);

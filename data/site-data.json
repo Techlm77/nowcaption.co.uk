@@ -1,13 +1,13 @@
 {
   "github": {
-    "stars": 33,
+    "stars": 39,
     "forks": 2,
     "latest": {
-      "tag": "v1.2.26",
-      "name": "NowCaption 1.2.26",
-      "published": "2026-12-21T03:37:15Z",
-      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.26",
-      "version": "1.2.26"
+      "tag": "v1.2.31",
+      "name": "NowCaption 1.2.31",
+      "published": "2026-12-27T22:58:43Z",
+      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.31",
+      "version": "1.2.31"
     },
     "releases": [
       {
@@ -369,14 +369,50 @@
         "name": "NowCaption 1.2.26",
         "published": "2026-12-21T03:37:15Z",
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.26"
+      },
+      {
+        "tag": "v1.2.27",
+        "name": "NowCaption 1.2.27",
+        "published": "2026-12-22T01:41:18Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.27"
+      },
+      {
+        "tag": "v1.2.28",
+        "name": "NowCaption 1.2.28",
+        "published": "2026-12-23T02:42:03Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.28"
+      },
+      {
+        "tag": "models-sound-v2",
+        "name": "Sound model v2 (Apache-2.0)",
+        "published": "2026-12-26T07:33:58Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/models-sound-v2"
+      },
+      {
+        "tag": "v1.2.29",
+        "name": "NowCaption 1.2.29",
+        "published": "2026-12-26T08:40:20Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.29"
+      },
+      {
+        "tag": "v1.2.30",
+        "name": "NowCaption 1.2.30",
+        "published": "2026-12-26T10:59:00Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.30"
+      },
+      {
+        "tag": "v1.2.31",
+        "name": "NowCaption 1.2.31",
+        "published": "2026-12-27T22:58:43Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.31"
       }
     ],
-    "fetched": "2026-12-21T04:21:09.377Z"
+    "fetched": "2026-12-28T05:37:29.320Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-21T03:49:35Z",
+    "updated": "2026-12-28T05:32:16Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -401,7 +437,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-21T04:18:02.000Z",
+    "updated": "2026-12-28T05:29:12.000Z",
     "languages": [
       {
         "code": "es",
@@ -516,86 +552,83 @@
       {
         "code": "tr",
         "name": "Turkish",
-        "status": "training",
-        "estimate": "2026-12-24"
+        "status": "ready"
+      },
+      {
+        "code": "hi",
+        "name": "Hindi",
+        "status": "ready"
+      },
+      {
+        "code": "ar",
+        "name": "Arabic",
+        "status": "ready"
       },
       {
         "code": "bg",
         "name": "Bulgarian",
-        "status": "next",
-        "estimate": "2026-12-26"
+        "status": "training",
+        "estimate": "2026-12-29"
       },
       {
         "code": "id",
         "name": "Indonesian",
-        "status": "next",
+        "status": "training",
         "estimate": "2026-12-30"
       },
       {
         "code": "vi",
         "name": "Vietnamese",
-        "status": "next",
-        "estimate": "2027-01-03"
+        "status": "training",
+        "estimate": "2026-12-31"
       },
       {
         "code": "ca",
         "name": "Catalan",
         "status": "next",
-        "estimate": "2027-01-06"
-      },
-      {
-        "code": "hi",
-        "name": "Hindi",
-        "status": "next",
-        "estimate": "2027-01-10"
+        "estimate": "2027-01-03"
       },
       {
         "code": "et",
         "name": "Estonian",
         "status": "next",
-        "estimate": "2027-01-13"
+        "estimate": "2027-01-06"
       },
       {
         "code": "lv",
         "name": "Latvian",
         "status": "next",
-        "estimate": "2027-01-15"
+        "estimate": "2027-01-08"
       },
       {
         "code": "lt",
         "name": "Lithuanian",
         "status": "next",
-        "estimate": "2027-01-18"
+        "estimate": "2027-01-11"
       },
       {
         "code": "sl",
         "name": "Slovenian",
         "status": "next",
-        "estimate": "2027-01-20"
+        "estimate": "2027-01-13"
       },
       {
         "code": "nb",
         "name": "Norwegian (Bokmål)",
         "status": "next",
-        "estimate": "2027-01-23"
-      },
-      {
-        "code": "ar",
-        "name": "Arabic",
-        "status": "next",
-        "estimate": "2027-01-27"
+        "estimate": "2027-01-16"
       },
       {
         "code": "ko",
         "name": "Korean",
         "status": "next",
-        "estimate": "2027-02-03"
+        "estimate": "2027-01-23"
       },
       {
         "code": "th",
         "name": "Thai",
         "status": "next",
-        "estimate": "2027-02-11"
+        "estimate": "2027-01-31"
       }
     ]
   },
@@ -616,12 +649,59 @@
       "he": {
         "people": 1,
         "working": false
+      },
+      "hi": {
+        "people": 1,
+        "working": false
+      },
+      "ar": {
+        "people": 1,
+        "working": false
       }
     },
-    "fetched": "2026-12-21T04:21:10.111Z"
+    "fetched": "2026-12-28T05:37:30.377Z"
   },
   "models": {
     "rows": [
+      {
+        "id": "nowcaption-ar-v1",
+        "language": "ar",
+        "name": "Arabic",
+        "native": "العربية",
+        "version": 1,
+        "packaged": "2026-12-27",
+        "licence": "CC-BY-4.0",
+        "measure": "wer",
+        "youtube": 7.65,
+        "average": 13.8,
+        "sets": {
+          "youtube": 7.65,
+          "fleurs": 14.97,
+          "commonvoice": 18.79,
+          "youtube_b": 8.14
+        },
+        "cpu_cores": 0.063,
+        "ram_mb": 319,
+        "step_p95_ms": 10.9,
+        "footprint_source": "manifest",
+        "onnx_mb": 129.1,
+        "download_bytes": 129149650,
+        "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/arabic-v1/README.txt",
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.217,
+          "ram_mb": 305,
+          "step_p95_ms": 35.3,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 8.07,
+            "pc": 7.98,
+            "clips": 400,
+            "same_text_clips": 364
+          }
+        }
+      },
       {
         "id": "nowcaption-zh-v3",
         "language": "zh",
@@ -646,7 +726,20 @@
         "onnx_mb": 180.9,
         "download_bytes": 181412803,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/chinese-mandarin-v3/README.txt",
-        "notes": "a larger model, made from version 2 with 7 more encoder layers (24 instead of 17) and trained further on the same speech and transcripts. It needs more memory and a bigger download than other packs, within NowCaption's limits for Chinese. It keeps hotwords.txt, 50,000 common words from its training transcripts that NowCaption's search favours (NowCaption 1.2.7 and newer). Tested and measured as NowCaption runs Chinese: beam search with 2 paths and that word list (with plain greedy search: YouTube 9.21 %, average 17.77 %)"
+        "notes": "a larger model, made from version 2 with 7 more encoder layers (24 instead of 17) and trained further on the same speech and transcripts. It needs more memory and a bigger download than other packs, within NowCaption's limits for Chinese. It keeps hotwords.txt, 50,000 common words from its training transcripts that NowCaption's search favours (NowCaption 1.2.7 and newer). Tested and measured as NowCaption runs Chinese: beam search with 2 paths and that word list (with plain greedy search: YouTube 9.21 %, average 17.77 %)",
+        "pi5": {
+          "cpu_cores": 0.297,
+          "ram_mb": 401,
+          "step_p95_ms": 49.2,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "cer",
+            "pi5": 9,
+            "pc": 9.03,
+            "clips": 400,
+            "same_text_clips": 234
+          }
+        }
       },
       {
         "id": "nowcaption-hr-v1",
@@ -672,7 +765,20 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146756,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/croatian-v1/README.txt",
-        "notes": null
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.206,
+          "ram_mb": 305,
+          "step_p95_ms": 33.5,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 11.46,
+            "pc": 11.41,
+            "clips": 293,
+            "same_text_clips": 247
+          }
+        }
       },
       {
         "id": "nowcaption-cs-v4",
@@ -698,7 +804,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146789,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/czech-v4/README.txt",
-        "notes": "the model of nowcaption-cs-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 12.37"
+        "notes": "the model of nowcaption-cs-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 12.37",
+        "pi5": {
+          "cpu_cores": 0.206,
+          "ram_mb": 304,
+          "step_p95_ms": 33.6,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 12.64,
+            "pc": 12.76,
+            "clips": 400,
+            "same_text_clips": 310
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 18.37,
+            "pc": 18.59,
+            "clips": 40,
+            "same_text_clips": 31
+          }
+        }
       },
       {
         "id": "nowcaption-da-v3",
@@ -724,7 +850,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146277,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/danish-v3/README.txt",
-        "notes": null
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.205,
+          "ram_mb": 303,
+          "step_p95_ms": 33.3,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 13.64,
+            "pc": 13.55,
+            "clips": 129,
+            "same_text_clips": 103
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 26.76,
+            "pc": 27.12,
+            "clips": 40,
+            "same_text_clips": 32
+          }
+        }
       },
       {
         "id": "nowcaption-nl-v4",
@@ -751,7 +897,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146781,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/dutch-v4/README.txt",
-        "notes": "the model of nowcaption-nl-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 10.26"
+        "notes": "the model of nowcaption-nl-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 10.26",
+        "pi5": {
+          "cpu_cores": 0.206,
+          "ram_mb": 306,
+          "step_p95_ms": 33.4,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 10.36,
+            "pc": 10.41,
+            "clips": 400,
+            "same_text_clips": 332
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 15.69,
+            "pc": 15.49,
+            "clips": 40,
+            "same_text_clips": 31
+          }
+        }
       },
       {
         "id": "nowcaption-fi-v1",
@@ -777,7 +943,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146236,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/finnish-v1/README.txt",
-        "notes": null
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.206,
+          "ram_mb": 304,
+          "step_p95_ms": 33.7,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 12.92,
+            "pc": 12.92,
+            "clips": 327,
+            "same_text_clips": 282
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 12.67,
+            "pc": 12.67,
+            "clips": 40,
+            "same_text_clips": 30
+          }
+        }
       },
       {
         "id": "nowcaption-fr-v4",
@@ -804,7 +990,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129147060,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/french-v4/README.txt",
-        "notes": "the model of nowcaption-fr-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 11.15"
+        "notes": "the model of nowcaption-fr-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 11.15",
+        "pi5": {
+          "cpu_cores": 0.205,
+          "ram_mb": 307,
+          "step_p95_ms": 33.3,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 11.04,
+            "pc": 11.02,
+            "clips": 400,
+            "same_text_clips": 322
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 19.6,
+            "pc": 19.89,
+            "clips": 40,
+            "same_text_clips": 28
+          }
+        }
       },
       {
         "id": "nowcaption-de-v4",
@@ -831,7 +1037,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146713,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/german-v4/README.txt",
-        "notes": "the model of nowcaption-de-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 10.72"
+        "notes": "the model of nowcaption-de-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 10.72",
+        "pi5": {
+          "cpu_cores": 0.204,
+          "ram_mb": 305,
+          "step_p95_ms": 32.8,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 10.75,
+            "pc": 10.9,
+            "clips": 400,
+            "same_text_clips": 344
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 16.52,
+            "pc": 17.08,
+            "clips": 40,
+            "same_text_clips": 32
+          }
+        }
       },
       {
         "id": "nowcaption-el-v1",
@@ -857,7 +1083,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129149050,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/greek-v1/README.txt",
-        "notes": null
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.205,
+          "ram_mb": 304,
+          "step_p95_ms": 32.9,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 11.59,
+            "pc": 11.87,
+            "clips": 380,
+            "same_text_clips": 341
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 22.96,
+            "pc": 22.43,
+            "clips": 40,
+            "same_text_clips": 21
+          }
+        }
       },
       {
         "id": "nowcaption-he-v1",
@@ -883,7 +1129,59 @@
         "onnx_mb": 129.1,
         "download_bytes": 129150322,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/hebrew-v1/README.txt",
-        "notes": "a first version. Its transcripts come from Whisper large-v3, the only speech recogniser NowCaption may learn Hebrew from, which itself gets about 1 word in 4 wrong on FLEURS Hebrew. Against human transcripts this pack gets about 1 word in 3 wrong on FLEURS and 1 in 5 on Common Voice, so it suits following everyday speech; a later version needs better transcripts"
+        "notes": "a first version. Its transcripts come from Whisper large-v3, the only speech recogniser NowCaption may learn Hebrew from, which itself gets about 1 word in 4 wrong on FLEURS Hebrew. Against human transcripts this pack gets about 1 word in 3 wrong on FLEURS and 1 in 5 on Common Voice, so it suits following everyday speech; a later version needs better transcripts",
+        "pi5": {
+          "cpu_cores": 0.205,
+          "ram_mb": 305,
+          "step_p95_ms": 33,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 11.31,
+            "pc": 11.18,
+            "clips": 400,
+            "same_text_clips": 314
+          }
+        }
+      },
+      {
+        "id": "nowcaption-hi-v1",
+        "language": "hi",
+        "name": "Hindi",
+        "native": "हिन्दी",
+        "version": 1,
+        "packaged": "2026-12-26",
+        "licence": "CC-BY-4.0",
+        "measure": "wer",
+        "youtube": 7.18,
+        "average": 14.87,
+        "sets": {
+          "youtube": 7.18,
+          "fleurs": 17.89,
+          "commonvoice": 19.54,
+          "youtube_b": 6.66
+        },
+        "cpu_cores": 0.062,
+        "ram_mb": 319,
+        "step_p95_ms": 10.8,
+        "footprint_source": "manifest",
+        "onnx_mb": 129.1,
+        "download_bytes": 129151101,
+        "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/hindi-v1/README.txt",
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.205,
+          "ram_mb": 306,
+          "step_p95_ms": 33.4,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 7.2,
+            "pc": 7.32,
+            "clips": 400,
+            "same_text_clips": 367
+          }
+        }
       },
       {
         "id": "nowcaption-hu-v1",
@@ -909,7 +1207,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146472,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/hungarian-v1/README.txt",
-        "notes": null
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.206,
+          "ram_mb": 308,
+          "step_p95_ms": 33.5,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 11.85,
+            "pc": 12.01,
+            "clips": 332,
+            "same_text_clips": 299
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 20.45,
+            "pc": 20.45,
+            "clips": 40,
+            "same_text_clips": 25
+          }
+        }
       },
       {
         "id": "nowcaption-it-v4",
@@ -936,7 +1254,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146542,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/italian-v4/README.txt",
-        "notes": "the model of nowcaption-it-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 11.72"
+        "notes": "the model of nowcaption-it-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 11.72",
+        "pi5": {
+          "cpu_cores": 0.205,
+          "ram_mb": 308,
+          "step_p95_ms": 33.3,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 11.31,
+            "pc": 11.27,
+            "clips": 400,
+            "same_text_clips": 324
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 11.33,
+            "pc": 10.92,
+            "clips": 40,
+            "same_text_clips": 31
+          }
+        }
       },
       {
         "id": "nowcaption-ja-v1",
@@ -962,7 +1300,20 @@
         "onnx_mb": 132.8,
         "download_bytes": 132852162,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/japanese-v1/README.txt",
-        "notes": null
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.208,
+          "ram_mb": 310,
+          "step_p95_ms": 33.8,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "cer",
+            "pi5": 6.5,
+            "pc": 6.61,
+            "clips": 400,
+            "same_text_clips": 329
+          }
+        }
       },
       {
         "id": "nowcaption-fa-v1",
@@ -988,7 +1339,20 @@
         "onnx_mb": 129.1,
         "download_bytes": 129150530,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/persian-v1/README.txt",
-        "notes": null
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.205,
+          "ram_mb": 305,
+          "step_p95_ms": 33.2,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 8.44,
+            "pc": 8.47,
+            "clips": 396,
+            "same_text_clips": 361
+          }
+        }
       },
       {
         "id": "nowcaption-pl-v5",
@@ -1015,7 +1379,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146661,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/polish-v5/README.txt",
-        "notes": "the model of nowcaption-pl-v4 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 9.87"
+        "notes": "the model of nowcaption-pl-v4 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 9.87",
+        "pi5": {
+          "cpu_cores": 0.206,
+          "ram_mb": 305,
+          "step_p95_ms": 33.5,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 9.68,
+            "pc": 9.57,
+            "clips": 199,
+            "same_text_clips": 176
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 25.99,
+            "pc": 26.76,
+            "clips": 40,
+            "same_text_clips": 29
+          }
+        }
       },
       {
         "id": "nowcaption-pt-v8",
@@ -1041,7 +1425,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146781,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/portuguese-v8/README.txt",
-        "notes": "the model of nowcaption-pt-v7 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 11.64"
+        "notes": "the model of nowcaption-pt-v7 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 11.64",
+        "pi5": {
+          "cpu_cores": 0.206,
+          "ram_mb": 308,
+          "step_p95_ms": 33.6,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 11.97,
+            "pc": 11.81,
+            "clips": 400,
+            "same_text_clips": 309
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 10.07,
+            "pc": 10.07,
+            "clips": 40,
+            "same_text_clips": 33
+          }
+        }
       },
       {
         "id": "nowcaption-ro-v2",
@@ -1067,7 +1471,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146460,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/romanian-v2/README.txt",
-        "notes": null
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.206,
+          "ram_mb": 300,
+          "step_p95_ms": 33.6,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 13.38,
+            "pc": 13.43,
+            "clips": 400,
+            "same_text_clips": 362
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 17.89,
+            "pc": 17.78,
+            "clips": 40,
+            "same_text_clips": 32
+          }
+        }
       },
       {
         "id": "nowcaption-ru-v3",
@@ -1094,7 +1518,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129148898,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/russian-v3/README.txt",
-        "notes": null
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.203,
+          "ram_mb": 307,
+          "step_p95_ms": 32.6,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 14.12,
+            "pc": 14.16,
+            "clips": 400,
+            "same_text_clips": 319
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 16.8,
+            "pc": 17.48,
+            "clips": 40,
+            "same_text_clips": 30
+          }
+        }
       },
       {
         "id": "nowcaption-sk-v1",
@@ -1120,7 +1564,20 @@
         "onnx_mb": 129.1,
         "download_bytes": 129147166,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/slovak-v1/README.txt",
-        "notes": null
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.206,
+          "ram_mb": 302,
+          "step_p95_ms": 33.4,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 11.17,
+            "pc": 11.13,
+            "clips": 400,
+            "same_text_clips": 321
+          }
+        }
       },
       {
         "id": "nowcaption-es-v4",
@@ -1147,7 +1604,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146209,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/spanish-v4/README.txt",
-        "notes": "the model of nowcaption-es-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 9.05"
+        "notes": "the model of nowcaption-es-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 9.05",
+        "pi5": {
+          "cpu_cores": 0.205,
+          "ram_mb": 309,
+          "step_p95_ms": 33.2,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 9.65,
+            "pc": 9.66,
+            "clips": 400,
+            "same_text_clips": 322
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 7.66,
+            "pc": 7.85,
+            "clips": 40,
+            "same_text_clips": 37
+          }
+        }
       },
       {
         "id": "nowcaption-sv-v4",
@@ -1173,7 +1650,66 @@
         "onnx_mb": 129.1,
         "download_bytes": 129146247,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/swedish-v4/README.txt",
-        "notes": "the model of nowcaption-sv-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 11.66"
+        "notes": "the model of nowcaption-sv-v3 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 11.66",
+        "pi5": {
+          "cpu_cores": 0.206,
+          "ram_mb": 307,
+          "step_p95_ms": 33.4,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 11.5,
+            "pc": 11.32,
+            "clips": 305,
+            "same_text_clips": 250
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 21.06,
+            "pc": 21.38,
+            "clips": 40,
+            "same_text_clips": 30
+          }
+        }
+      },
+      {
+        "id": "nowcaption-tr-v1",
+        "language": "tr",
+        "name": "Turkish",
+        "native": "Türkçe",
+        "version": 1,
+        "packaged": "2026-12-23",
+        "licence": "CC-BY-4.0",
+        "measure": "wer",
+        "youtube": 6.04,
+        "average": 12.51,
+        "sets": {
+          "youtube": 6.04,
+          "fleurs": 16.49,
+          "commonvoice": 15,
+          "youtube_b": 6.64
+        },
+        "cpu_cores": 0.062,
+        "ram_mb": 316,
+        "step_p95_ms": 10.7,
+        "footprint_source": "manifest",
+        "onnx_mb": 129.1,
+        "download_bytes": 129147240,
+        "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/turkish-v1/README.txt",
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.205,
+          "ram_mb": 306,
+          "step_p95_ms": 33.5,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 6.01,
+            "pc": 6.2,
+            "clips": 400,
+            "same_text_clips": 355
+          }
+        }
       },
       {
         "id": "nowcaption-uk-v5",
@@ -1199,7 +1735,27 @@
         "onnx_mb": 129.1,
         "download_bytes": 129149519,
         "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/ukrainian-v5/README.txt",
-        "notes": "the model of nowcaption-uk-v4 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 11.82"
+        "notes": "the model of nowcaption-uk-v4 with the export of 2026-11-28: an int8 encoder that copes with silence, and start frames for a new stream; YouTube test after 1 s of silence 11.82",
+        "pi5": {
+          "cpu_cores": 0.205,
+          "ram_mb": 305,
+          "step_p95_ms": 33,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 11.64,
+            "pc": 11.53,
+            "clips": 291,
+            "same_text_clips": 245
+          },
+          "fleurs_40": {
+            "measure": "wer",
+            "pi5": 22.56,
+            "pc": 22.81,
+            "clips": 40,
+            "same_text_clips": 32
+          }
+        }
       }
     ],
     "english": {
@@ -1211,11 +1767,30 @@
       "wer_everyday": 13.04,
       "wer_clear": 2.7,
       "name": "English",
-      "native": "English"
+      "native": "English",
+      "pi5": {
+        "cpu_cores": 0.201,
+        "ram_mb": 292,
+        "step_p95_ms": 32.6,
+        "runs": 5,
+        "fleurs_40": {
+          "measure": "wer",
+          "pi5": 14.44,
+          "pc": 14.88,
+          "clips": 40,
+          "same_text_clips": 35
+        }
+      }
     },
     "method": "NowCaption's footprint script (sherpa-onnx 2.0.1 on one thread, 120 s of FLEURS test speech fed in 80 ms pieces, the median of 5 runs)",
     "measured": "on 21 December 2026 for English and the packs made before 11 December 2026, and when it was made for every other pack",
     "machine": "an AMD Ryzen 9 7900X",
-    "fetched": "2026-12-21T04:21:15.356Z"
+    "pi5": {
+      "method": "NowCaption's footprint script (sherpa-onnx 2.0.1 on one thread, 120 s of FLEURS test speech fed in 80 ms pieces, the median of 5 runs)",
+      "measured": "on 27 and 28 December 2026",
+      "machine": "a Raspberry Pi 5 with 4 GB of memory, running Debian 13 (64-bit)",
+      "errors_method": "NowCaption's own recognition (the desktop app's, version 1.2.30, sherpa-onnx 2.0.1 on one thread) on the test clips played as one live stream, on the Raspberry Pi 5 and on a PC (x86-64), scored the same way as the models' own tests"
+    },
+    "fetched": "2026-12-28T05:37:36.802Z"
   }
 }

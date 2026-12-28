@@ -71,17 +71,21 @@ export function releaseName(r: Release) {
 
 /** one language model's measurements: its own test results (`measure`: wer or cer, in %), and its CPU (share of
  *  one core), RAM and time per 80 ms step on 1 thread, as NowCaption runs it */
+/** one model on a Raspberry Pi 5: its 1-thread footprint, and its errors on the Pi and on a PC from the same clips */
+export type PiTest = { measure: "wer" | "cer"; pi5: number; pc: number; clips: number; same_text_clips: number };
+export type OnPi = { cpu_cores: number; ram_mb: number; step_p95_ms: number; runs: number; youtube_test?: PiTest; fleurs_40?: PiTest };
 export type ModelRow = {
   id: string; language: string; name: string; native: string; version: number; packaged: string; licence: string;
   measure: "wer" | "cer"; youtube: number; average: number; sets: Record<string, number>;
   cpu_cores: number; ram_mb: number; step_p95_ms: number; footprint_source: string; onnx_mb: number;
-  download_bytes: number; readme: string; notes: string | null;
+  download_bytes: number; readme: string; notes: string | null; pi5?: OnPi | null;
 };
 export type Models = {
   rows: ModelRow[];
   english?: { name: string; native: string; cpu_cores: number; ram_mb: number; step_p95_ms: number; onnx_mb: number;
-    wer_everyday: number; wer_clear: number };
+    wer_everyday: number; wer_clear: number; pi5?: OnPi | null };
   method: string; measured: string; machine: string; fetched: string;
+  pi5?: { method: string; measured: string; machine: string; errors_method: string };
 };
 
 /** every language model, measured; null until the build has fetched them once */

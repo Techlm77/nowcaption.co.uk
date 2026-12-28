@@ -2,16 +2,33 @@
 // and the 1-thread measurements in data/model-footprint-1t.json (see scripts/fetch-data.mjs). The same numbers
 // are published as /data/language-models.json, for researchers and other programs.
 import type { Row, Section } from "../types";
-import { models, type ModelRow } from "../../services/data";
+import { models, type ModelRow, type OnPi } from "../../services/data";
 
 const pc = (n: number) => `${n.toFixed(2)} %`;
 const core = (n: number) => `${(n * 100).toFixed(1)} %`;
 const speed = (n: number) => `${Math.round(1 / n)}×`;
 
+// The same models on a Raspberry Pi 5 (data/pi5-1t.json, see scripts/fetch-data.mjs): one row per model, "—" for a
+// model not measured there yet. Errors: the YouTube test, or for English (which has none) 40 FLEURS test clips.
+function piRow(label: string, p: OnPi | null | undefined): Row {
+  const t = p?.youtube_test ?? p?.fleurs_40;
+  const unit = t?.measure === "cer" ? " (characters)" : "";
+  const what = p?.fleurs_40 && !p.youtube_test ? " (40 read clips)" : "";
+  return p && t
+    ? [label, pc(t.pi5) + unit + what, pc(t.pc) + unit + what, core(p.cpu_cores), `${p.ram_mb} MB`, `${p.step_p95_ms.toFixed(1)} ms`]
+    : [label, "—", "—", "—", "—", "—"];
+}
+const piAll = models ? [models.english?.pi5, ...models.rows.map((m) => m.pi5)].filter((p) => p) as OnPi[] : [];
+// the largest gap between the Pi's and the PC's errors on the same clips, rounded up to 0.1
+const piGap = piAll.length ? Math.ceil(10 * Math.max(...piAll.map((p) => {
+  const t = p.youtube_test ?? p.fleurs_40; return t ? Math.abs(t.pi5 - t.pc) : 0;
+})) - 1e-9) / 10 : null;
+const label = (m: ModelRow) => m.name.endsWith(")") ? `${m.name.slice(0, -1)}, ${m.native})` : `${m.name} (${m.native})`;
+
 function row(m: ModelRow): Row {
   const unit = m.measure === "cer" ? " (characters)" : "";
   return [
-    { label: m.name.endsWith(")") ? `${m.name.slice(0, -1)}, ${m.native})` : `${m.name} (${m.native})`, href: m.readme },
+    { label: label(m), href: m.readme },
     pc(m.youtube) + unit, pc(m.average) + unit, core(m.cpu_cores), `${m.ram_mb} MB`, `${m.step_p95_ms.toFixed(1)} ms`,
     speed(m.cpu_cores), `${m.onnx_mb.toFixed(1)} MB`,
   ];
@@ -61,6 +78,29 @@ export const modelsSection: Section | null = models ? {
         [`CPU, RAM and time per step were measured with ${models.method}, on ${models.machine}, ${models.measured}.`],
       ],
     },
+    ...(models.pi5 && piGap !== null ? [
+      { h3: "On a Raspberry Pi 5", id: "models-pi5" },
+      { p: `The same models on ${models.pi5.machine}, measured the same way ${models.pi5.measured}. Each needs about a fifth of one of the Pi's four cores (Chinese, with its wider search, under a third) and stays far below 80 ms per step, so a Pi 5 keeps up with live speech. On the same test clips, the Pi's errors were within ${piGap.toFixed(1)} points of a PC's for every language: it captions just as accurately.` },
+      {
+        table: {
+          id: "language-models-pi5",
+          caption: "The same models on a Raspberry Pi 5: errors next to a PC's, CPU, memory and time per step",
+          columns: [
+            "Language",
+            { label: "Errors, Raspberry Pi 5", num: true },
+            { label: "Errors, PC", num: true },
+            { label: "CPU", num: true },
+            { label: "RAM", num: true },
+            { label: "Time per 80 ms step (p95)", num: true },
+          ],
+          rows: [
+            ...(models.english ? [piRow("English (built in)", models.english.pi5)] : []),
+            ...models.rows.map((m) => piRow(label(m), m.pi5)),
+          ],
+          note: "Errors from NowCaption's own recognition, with the test clips played as one live stream on both machines, so they differ a little from the table above, which tests each model on its own.",
+        },
+      },
+    ] as Section["blocks"] : []),
     { p: ["The same numbers as JSON, for researchers and other programs: ", { label: "language-models.json", href: "/data/language-models.json" }, ". Every model is on ", { label: "Hugging Face", href: "https://huggingface.co/Techlm77/nowcaption-models" }, ", with its README, licence (CC-BY-4.0) and sources."] },
   ],
 } : null;

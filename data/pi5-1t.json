@@ -1,0 +1,459 @@
+{
+ "_about": "The same speech models on a Raspberry Pi 5, for nowcaption.co.uk's models table: CPU, RAM and time per 80 ms step on 1 thread, as NowCaption runs a model, and the errors on each language's YouTube test (for English, 40 FLEURS test clips) on the Pi 5 and on a PC from the same clips. Made by make_site_data.py from the Pi 5 test of 27 and 28 December 2026.",
+ "measured": "on 27 and 28 December 2026",
+ "method": "NowCaption's footprint script (sherpa-onnx 2.0.1 on one thread, 120 s of FLEURS test speech fed in 80 ms pieces, the median of 5 runs)",
+ "machine": "a Raspberry Pi 5 with 4 GB of memory, running Debian 13 (64-bit)",
+ "errors_method": "NowCaption's own recognition (the desktop app's, version 1.2.30, sherpa-onnx 2.0.1 on one thread) on the test clips played as one live stream, on the Raspberry Pi 5 and on a PC (x86-64), scored the same way as the models' own tests",
+ "models": {
+  "english-v4": {
+   "cpu_cores": 0.201,
+   "ram_mb": 292,
+   "step_p95_ms": 32.6,
+   "runs": 5,
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 14.44,
+    "pc": 14.88,
+    "clips": 40,
+    "same_text_clips": 35
+   }
+  },
+  "nowcaption-ar-v1": {
+   "cpu_cores": 0.217,
+   "ram_mb": 305,
+   "step_p95_ms": 35.3,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 8.07,
+    "pc": 7.98,
+    "clips": 400,
+    "same_text_clips": 364
+   }
+  },
+  "nowcaption-cs-v4": {
+   "cpu_cores": 0.206,
+   "ram_mb": 304,
+   "step_p95_ms": 33.6,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 12.64,
+    "pc": 12.76,
+    "clips": 400,
+    "same_text_clips": 310
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 18.37,
+    "pc": 18.59,
+    "clips": 40,
+    "same_text_clips": 31
+   }
+  },
+  "nowcaption-da-v3": {
+   "cpu_cores": 0.205,
+   "ram_mb": 303,
+   "step_p95_ms": 33.3,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 13.64,
+    "pc": 13.55,
+    "clips": 129,
+    "same_text_clips": 103
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 26.76,
+    "pc": 27.12,
+    "clips": 40,
+    "same_text_clips": 32
+   }
+  },
+  "nowcaption-de-v4": {
+   "cpu_cores": 0.204,
+   "ram_mb": 305,
+   "step_p95_ms": 32.8,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 10.75,
+    "pc": 10.9,
+    "clips": 400,
+    "same_text_clips": 344
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 16.52,
+    "pc": 17.08,
+    "clips": 40,
+    "same_text_clips": 32
+   }
+  },
+  "nowcaption-el-v1": {
+   "cpu_cores": 0.205,
+   "ram_mb": 304,
+   "step_p95_ms": 32.9,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 11.59,
+    "pc": 11.87,
+    "clips": 380,
+    "same_text_clips": 341
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 22.96,
+    "pc": 22.43,
+    "clips": 40,
+    "same_text_clips": 21
+   }
+  },
+  "nowcaption-es-v4": {
+   "cpu_cores": 0.205,
+   "ram_mb": 309,
+   "step_p95_ms": 33.2,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 9.65,
+    "pc": 9.66,
+    "clips": 400,
+    "same_text_clips": 322
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 7.66,
+    "pc": 7.85,
+    "clips": 40,
+    "same_text_clips": 37
+   }
+  },
+  "nowcaption-fa-v1": {
+   "cpu_cores": 0.205,
+   "ram_mb": 305,
+   "step_p95_ms": 33.2,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 8.44,
+    "pc": 8.47,
+    "clips": 396,
+    "same_text_clips": 361
+   }
+  },
+  "nowcaption-fi-v1": {
+   "cpu_cores": 0.206,
+   "ram_mb": 304,
+   "step_p95_ms": 33.7,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 12.92,
+    "pc": 12.92,
+    "clips": 327,
+    "same_text_clips": 282
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 12.67,
+    "pc": 12.67,
+    "clips": 40,
+    "same_text_clips": 30
+   }
+  },
+  "nowcaption-fr-v4": {
+   "cpu_cores": 0.205,
+   "ram_mb": 307,
+   "step_p95_ms": 33.3,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 11.04,
+    "pc": 11.02,
+    "clips": 400,
+    "same_text_clips": 322
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 19.6,
+    "pc": 19.89,
+    "clips": 40,
+    "same_text_clips": 28
+   }
+  },
+  "nowcaption-he-v1": {
+   "cpu_cores": 0.205,
+   "ram_mb": 305,
+   "step_p95_ms": 33.0,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 11.31,
+    "pc": 11.18,
+    "clips": 400,
+    "same_text_clips": 314
+   }
+  },
+  "nowcaption-hi-v1": {
+   "cpu_cores": 0.205,
+   "ram_mb": 306,
+   "step_p95_ms": 33.4,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 7.2,
+    "pc": 7.32,
+    "clips": 400,
+    "same_text_clips": 367
+   }
+  },
+  "nowcaption-hr-v1": {
+   "cpu_cores": 0.206,
+   "ram_mb": 305,
+   "step_p95_ms": 33.5,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 11.46,
+    "pc": 11.41,
+    "clips": 293,
+    "same_text_clips": 247
+   }
+  },
+  "nowcaption-hu-v1": {
+   "cpu_cores": 0.206,
+   "ram_mb": 308,
+   "step_p95_ms": 33.5,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 11.85,
+    "pc": 12.01,
+    "clips": 332,
+    "same_text_clips": 299
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 20.45,
+    "pc": 20.45,
+    "clips": 40,
+    "same_text_clips": 25
+   }
+  },
+  "nowcaption-it-v4": {
+   "cpu_cores": 0.205,
+   "ram_mb": 308,
+   "step_p95_ms": 33.3,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 11.31,
+    "pc": 11.27,
+    "clips": 400,
+    "same_text_clips": 324
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 11.33,
+    "pc": 10.92,
+    "clips": 40,
+    "same_text_clips": 31
+   }
+  },
+  "nowcaption-ja-v1": {
+   "cpu_cores": 0.208,
+   "ram_mb": 310,
+   "step_p95_ms": 33.8,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "cer",
+    "pi5": 6.5,
+    "pc": 6.61,
+    "clips": 400,
+    "same_text_clips": 329
+   }
+  },
+  "nowcaption-nl-v4": {
+   "cpu_cores": 0.206,
+   "ram_mb": 306,
+   "step_p95_ms": 33.4,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 10.36,
+    "pc": 10.41,
+    "clips": 400,
+    "same_text_clips": 332
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 15.69,
+    "pc": 15.49,
+    "clips": 40,
+    "same_text_clips": 31
+   }
+  },
+  "nowcaption-pl-v5": {
+   "cpu_cores": 0.206,
+   "ram_mb": 305,
+   "step_p95_ms": 33.5,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 9.68,
+    "pc": 9.57,
+    "clips": 199,
+    "same_text_clips": 176
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 25.99,
+    "pc": 26.76,
+    "clips": 40,
+    "same_text_clips": 29
+   }
+  },
+  "nowcaption-pt-v8": {
+   "cpu_cores": 0.206,
+   "ram_mb": 308,
+   "step_p95_ms": 33.6,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 11.97,
+    "pc": 11.81,
+    "clips": 400,
+    "same_text_clips": 309
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 10.07,
+    "pc": 10.07,
+    "clips": 40,
+    "same_text_clips": 33
+   }
+  },
+  "nowcaption-ro-v2": {
+   "cpu_cores": 0.206,
+   "ram_mb": 300,
+   "step_p95_ms": 33.6,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 13.38,
+    "pc": 13.43,
+    "clips": 400,
+    "same_text_clips": 362
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 17.89,
+    "pc": 17.78,
+    "clips": 40,
+    "same_text_clips": 32
+   }
+  },
+  "nowcaption-ru-v3": {
+   "cpu_cores": 0.203,
+   "ram_mb": 307,
+   "step_p95_ms": 32.6,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 14.12,
+    "pc": 14.16,
+    "clips": 400,
+    "same_text_clips": 319
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 16.8,
+    "pc": 17.48,
+    "clips": 40,
+    "same_text_clips": 30
+   }
+  },
+  "nowcaption-sk-v1": {
+   "cpu_cores": 0.206,
+   "ram_mb": 302,
+   "step_p95_ms": 33.4,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 11.17,
+    "pc": 11.13,
+    "clips": 400,
+    "same_text_clips": 321
+   }
+  },
+  "nowcaption-sv-v4": {
+   "cpu_cores": 0.206,
+   "ram_mb": 307,
+   "step_p95_ms": 33.4,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 11.5,
+    "pc": 11.32,
+    "clips": 305,
+    "same_text_clips": 250
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 21.06,
+    "pc": 21.38,
+    "clips": 40,
+    "same_text_clips": 30
+   }
+  },
+  "nowcaption-tr-v1": {
+   "cpu_cores": 0.205,
+   "ram_mb": 306,
+   "step_p95_ms": 33.5,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 6.01,
+    "pc": 6.2,
+    "clips": 400,
+    "same_text_clips": 355
+   }
+  },
+  "nowcaption-uk-v5": {
+   "cpu_cores": 0.205,
+   "ram_mb": 305,
+   "step_p95_ms": 33.0,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 11.64,
+    "pc": 11.53,
+    "clips": 291,
+    "same_text_clips": 245
+   },
+   "fleurs_40": {
+    "measure": "wer",
+    "pi5": 22.56,
+    "pc": 22.81,
+    "clips": 40,
+    "same_text_clips": 32
+   }
+  },
+  "nowcaption-zh-v3": {
+   "cpu_cores": 0.297,
+   "ram_mb": 401,
+   "step_p95_ms": 49.2,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "cer",
+    "pi5": 9.0,
+    "pc": 9.03,
+    "clips": 400,
+    "same_text_clips": 234
+   }
+  }
+ }
+}
