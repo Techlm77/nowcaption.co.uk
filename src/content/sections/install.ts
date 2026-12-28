@@ -1,4 +1,5 @@
-// Installing (Flatpak, AppImage), the systems it's tested on, using it, and getting help.
+// Installing (Flatpak, AppImage) and the systems it's tested on (the Download page), using it (the
+// Features page), and what to try when something isn't working (the Help page).
 import type { Section } from "../types";
 import { latest } from "../../services/data";
 
@@ -85,7 +86,14 @@ export const install: Section = {
         [{ strong: "Sound:" }, " PipeWire or PulseAudio."],
       ],
     },
-    { h3: "Using it", id: "use" },
+  ],
+};
+
+export const use: Section = {
+  id: "use",
+  nav: "Using it",
+  title: "Using it",
+  blocks: [
     {
       p: [
         "Captions start straight away from whatever your computer is playing. Drag the captions to move them and drag an edge to resize them. ",
@@ -117,7 +125,14 @@ export const install: Section = {
         ").",
       ],
     },
-    { h3: "If something isn't working", id: "help" },
+  ],
+};
+
+export const help: Section = {
+  id: "help",
+  nav: "Troubleshooting",
+  title: "If something isn't working",
+  blocks: [
     {
       p: [
         { strong: "No captions?" },

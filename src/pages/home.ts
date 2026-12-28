@@ -1,8 +1,7 @@
 // The home page: the hero, then each section from content/home.ts, and what search engines are
-// told about the app and its FAQ.
-import { plainText } from "../components/richText";
+// told about the app. It also sends old links to its sections (nowcaption.co.uk/#models) on to
+// the page that has them now (content/oldLinks.ts).
 import { hero, section } from "../components/section";
-import { sectionLinks } from "../components/sectionNav";
 import * as content from "../content/home";
 import { site } from "../content/site";
 import { latest } from "../services/data";
@@ -12,10 +11,10 @@ export const home: Page = {
   path: "/",
   title: content.title,
   description: content.description,
-  nav: [...sectionLinks(content.sections), { label: "History", href: "/history/" }],
   main: () => [hero(content.hero), content.sections.map(section)],
   updated: content.updated,
-  structuredData: [softwareApplication(), faqPage()],
+  structuredData: [softwareApplication()],
+  oldLinks: true,
 };
 
 function softwareApplication() {
@@ -36,17 +35,5 @@ function softwareApplication() {
     screenshot: `${site.url}${app.screenshot}`,
     author: { "@type": "Person", name: site.author, url: "https://github.com/Techlm77" },
     sameAs: [site.repo, "https://appimage.github.io/NowCaption/", "https://techlm77.co.uk/nowcaption/"],
-  };
-}
-
-function faqPage() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: content.questions.filter((q) => q.schema !== false).map((q) => ({
-      "@type": "Question",
-      name: q.question,
-      acceptedAnswer: { "@type": "Answer", text: plainText(q.answer) },
-    })),
   };
 }

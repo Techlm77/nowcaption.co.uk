@@ -1,4 +1,5 @@
-// What NowCaption is, how it works, and what it looks like.
+// What NowCaption is (home page), how it works (the How it works page), and what it looks like
+// (the Features page).
 import type { Section } from "../types";
 
 export const what: Section = {
@@ -24,7 +25,13 @@ export const what: Section = {
         " speech, adds punctuation and capital letters, and shows the words in a small caption box that floats over your other windows or docks along an edge of the screen. A transcript window keeps what was said, so you can scroll back, search, copy or save it.",
       ],
     },
-    { h3: "How it works", id: "how" },
+  ],
+};
+
+export const how: Section = {
+  id: "how",
+  title: "How it works",
+  blocks: [
     {
       list: [
         [
@@ -49,7 +56,14 @@ export const what: Section = {
         " There is no cloud recognition and no account. NowCaption goes online only when you press Download, Update or Check for updates for a language: you need the internet only for those, to install it and to get updates.",
       ],
     },
-    { h3: "What it looks like", id: "screenshots" },
+  ],
+};
+
+export const screenshots: Section = {
+  id: "screenshots",
+  nav: "Screenshots",
+  title: "What it looks like",
+  blocks: [
     {
       screenshots: [
         {

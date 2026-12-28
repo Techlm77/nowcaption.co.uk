@@ -1,4 +1,5 @@
-// The site as a whole: its name and address, and the links and notices at the foot of every page.
+// The site as a whole: its name and address, the pages in the bar at the top, and the links and
+// notices at the foot of every page.
 import type { Link, Rich } from "./types";
 
 export const site = {
@@ -6,6 +7,7 @@ export const site = {
   url: "https://nowcaption.co.uk",
   author: "Techlm77",
   repo: "https://github.com/Techlm77/NowCaption",
+  email: "techlm77@nowcaption.co.uk",
   icon: "/assets/nowcaption-icon.png",
   themeColour: "#0b0810",
   socialCard: {
@@ -14,21 +16,27 @@ export const site = {
   },
 };
 
+/** the pages in the bar at the top of every page (the name on the left goes home) */
+export const siteNav: Link[] = [
+  { label: "Download", href: "/download/" },
+  { label: "Features", href: "/features/" },
+  { label: "Languages", href: "/languages/" },
+  { label: "How it works", href: "/how-it-works/" },
+  { label: "About", href: "/about/" },
+  { label: "Help", href: "/help/" },
+];
+
 /** the link columns at the foot of every page */
 export const footerGroups: { title: string; links: Link[] }[] = [
   {
     title: "NowCaption",
-    links: [
-      { label: "On GitHub", href: site.repo },
-      { label: "All releases", href: `${site.repo}/releases` },
-      { label: "History", href: "/history/" },
-      { label: "Languages", href: "/languages/" },
-      { label: "Official sources", href: "/notice/" },
-    ],
+    links: siteNav,
   },
   {
     title: "Details",
     links: [
+      { label: "On GitHub", href: site.repo },
+      { label: "All releases", href: `${site.repo}/releases` },
       { label: "Benchmark methods", href: `${site.repo}/blob/main/benchmark/README.md` },
       { label: "Model card", href: `${site.repo}/blob/main/MODEL-CARD-v4.md` },
       { label: "Licences", href: `${site.repo}/blob/main/MODEL-LICENSES.md` },
@@ -44,14 +52,18 @@ export const footerGroups: { title: string; links: Link[] }[] = [
   {
     title: "More",
     links: [
-      { label: "techlm77.co.uk", href: "https://techlm77.co.uk/" },
       { label: "Privacy note", href: "/privacy/" },
+      { label: "Official sources", href: "/notice/" },
+      { label: "techlm77.co.uk", href: "https://techlm77.co.uk/" },
     ],
   },
 ];
 
 /** the line under the name in the footer */
 export const footerTagline = "Free, offline live captions for Linux, made by Techlm77.";
+
+/** how to get in touch, under the tagline */
+export const footerContact: Rich = ["Contact: ", { label: site.email, href: `mailto:${site.email}` }];
 
 /** the trade mark and where the official NowCaption comes from, licences, other names (the small print) */
 export const footerNotices: Rich[] = [

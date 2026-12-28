@@ -12,7 +12,7 @@ export const hero: Hero = {
     },
     {
       actions: [
-        { label: "Install NowCaption", href: "#install", primary: true },
+        { label: "Download NowCaption", href: "/download/", primary: true },
         {
           label: "Source code on GitHub",
           href: "https://github.com/Techlm77/NowCaption",

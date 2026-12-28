@@ -1,8 +1,9 @@
-// The languages page: what every language pack has to pass, the languages that are available or
-// being trained (from the training status, as on the home page), and the ones planned after them.
+// The languages page: how many languages and how many are ready (from the training status, see
+// sections/languages.ts), what every language pack has to pass, the languages that are available or
+// being trained, and the ones planned after them. Links to nowcaption.co.uk/#languages land at its top.
 // The plan is typed in by hand; a language moves from here to the training status when work on it starts.
 import type { Block, Hero, Row, Section } from "./types";
-import { askLink, list } from "./sections/languages";
+import { askLink, list, overview, statusNote } from "./sections/languages";
 import { languageProgress as progress } from "../services/data";
 import { site } from "./site";
 
@@ -14,6 +15,7 @@ const ask = (name: string) => ({ label: "Ask for it first", href: askLink(name) 
 const row = (name: string, note: string): Row => [name, note, ask(name)];
 
 export const hero: Hero = {
+  id: "languages",
   eyebrow: "Languages",
   title: "Every language NowCaption is learning",
   blocks: [
@@ -21,6 +23,7 @@ export const hero: Hero = {
       p: "Each language is its own small download, about 120 MB, and NowCaption only loads the one you choose. This page lists every language that's available, being trained or planned, and what each one has to pass before it ships.",
       style: "lead",
     },
+    ...overview,
   ],
 };
 
@@ -89,6 +92,7 @@ const now: Section = {
           ...group("training", "Training now", "training", "The language being trained now"),
           ...group("next", "Up next, in order", "next", "Languages up next, in order"),
           ...group("waiting", "On hold", "on-hold", "Languages on hold"),
+          ...statusNote,
         ]
       : [{ p: ["The current status is on ", { label: "GitHub", href: `${site.repo}/releases/tag/language-packs` }, "."] } as Block]),
   ],

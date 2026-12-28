@@ -26,7 +26,7 @@ export const questions: Question[] = [
     answer: [
       "It depends on what you need. For live English captions on the Linux desktop, NowCaption had the fewest words wrong of every engine in our tests (Moonshine Medium was within luck of it, but about four times slower to show words), at about 0.2 seconds of delay, 7.2% of one CPU core and no GPU. Live Captions (which uses April-ASR) is another free, local option. The ",
       { label: "comparison", href: "#compare" },
-      " above shows the trade-offs.",
+      " shows the trade-offs.",
     ],
     schema: false,
   },

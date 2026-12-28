@@ -1,14 +1,21 @@
-// The history page: milestones, then every release.
-import { hero, section } from "../components/section";
-import { sectionLinks } from "../components/sectionNav";
+// /history/ moved to the About page (content/about.ts). Its old address only sends visitors on,
+// keeping any #id (/history/#releases goes to /about/#releases); without a script, a link and a
+// refresh do it.
+import { hero } from "../components/section";
 import * as content from "../content/history";
+import { movedPages } from "../content/oldLinks";
 import type { Page } from "./layout";
 
-export const history: Page = {
+const to = movedPages["/history/"];
+
+export const historyMoved: Page = {
   path: "/history/",
+  movedTo: to,
   title: content.title,
   description: content.description,
-  nav: [{ label: "NowCaption", href: "/" }, ...sectionLinks(content.sections)],
-  main: () => [hero(content.hero), content.sections.map(section)],
   updated: content.updated,
+  main: () => hero({
+    title: content.hero.title,
+    blocks: [{ p: ["NowCaption’s history is now on the ", { label: "About page", href: to }, "."], style: "lead" }],
+  }),
 };

@@ -1,8 +1,9 @@
 // Builds the site into dist/:
-//   1. bundles src/index.ts, the small browser script (Jel + Timeline), named by its content;
+//   1. bundles src/index.ts, the small browser script (Jel + Timeline), and src/oldLinks.ts, the tiny
+//      one that sends old links on (nowcaption.co.uk/#models), each named by its content;
 //   2. bundles src/render.ts and runs it here in Node, with linkedom standing in for the browser's
 //      DOM, so every page is written out as finished HTML: visitors (and search engines) get all
-//      of it without running a script;
+//      of it without running a script. Links between the pages are checked on the way;
 //   3. puts every component's CSS into one stylesheet, also named by its content;
 //   4. copies public/, and writes the licences, robots.txt, sitemap.xml and .nojekyll.
 // The numbers come from data/site-data.json (scripts/fetch-data.mjs), bundled in at step 2.
@@ -32,26 +33,33 @@ const js = await bundle({
   legalComments: "eof",
   banner: { js: "/* nowcaption.co.uk. Includes Jel and Timeline by Aleta Lovelace (MIT): /assets/licenses.txt */" },
 });
+const oldLinks = await bundle({
+  entryPoints: { "old-links": join(root, "src/oldLinks.ts") },
+  format: "iife",
+  minify: true,
+  outdir: assets,
+  entryNames: "[name]-[hash]",
+});
 
 // ---------------------------------------------------------------- 2. the pages
 await bundle({ entryPoints: { render: join(root, "src/render.ts") }, format: "esm", platform: "node", outdir: temp });
 useLinkedom();
-const { pages, render, site } = await import(pathToFileURL(join(temp, "render.js")).href);
+const { pages, renderAll, site } = await import(pathToFileURL(join(temp, "render.js")).href);
 
 // ---------------------------------------------------------------- 3. the stylesheet
 const css = await bundle({ entryPoints: { main: join(temp, "render.css") }, minify: true, outdir: assets, entryNames: "[name]-[hash]" });
 
-for (const page of pages) {
+for (const { page, html } of renderAll({ css, js, oldLinks })) {
   const file = join(dist, page.path, "index.html");
   await mkdir(dirname(file), { recursive: true });
-  await writeFile(file, render(page, { css, js }));
+  await writeFile(file, html);
 }
 
 // ---------------------------------------------------------------- 4. static files, notices, sitemap
 await cp(join(root, "public"), dist, { recursive: true });
 await writeFile(join(assets, "licenses.txt"), await licences(js));
 await writeFile(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
-await writeFile(join(dist, "sitemap.xml"), sitemap(pages.map((p) => p.path)));
+await writeFile(join(dist, "sitemap.xml"), sitemap(pages.filter((p) => !p.movedTo).map((p) => p.path)));
 await writeFile(join(dist, ".nojekyll"), "");
 await rm(temp, { recursive: true, force: true });
 
@@ -113,7 +121,7 @@ function modelsJson(m) {
     },
   } : {};
   return {
-    about: "NowCaption's speech models (https://nowcaption.co.uk/#models): streaming int8 ONNX transducers for sherpa-onnx, 16 kHz audio in 80 ms steps, CPU only. " +
+    about: "NowCaption's speech models (https://nowcaption.co.uk/how-it-works/#models): streaming int8 ONNX transducers for sherpa-onnx, 16 kHz audio in 80 ms steps, CPU only. " +
       "Errors are in %, lower is better: word error rate, or character error rate for languages written without spaces. " +
       "youtube_test: 400 clips from whole videos held out from training, scored against machine transcripts; tests: every test set, with its average. " +
       "cpu_share_of_one_core, ram_mb and step_p95_ms (the 95th percentile of the compute time per 80 ms step) on 1 thread, as NowCaption runs a model.",
