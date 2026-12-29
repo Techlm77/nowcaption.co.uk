@@ -26,7 +26,7 @@ export const list: Language[] = (progress?.languages ?? []).map(({ name, status,
 /** the top of the languages page: how many, the checks in short, how many are ready, and asking for yours first */
 function summary({ ready, total }: NonNullable<typeof progress>): Block[] {
   return [
-    { p: `NowCaption is learning ${total} more ${plural(total, "language", "languages")}. Each one has to pass the same four checks as English before it ships: fewer than 14 wrong words in every 100 on everyday speech (for languages written without spaces between words, characters are counted instead), less than a fifth of one CPU core, under 380 MB of memory and a download under 150 MB.` },
+    { p: `NowCaption is learning ${total} more ${plural(total, "language", "languages")}. Each one has to pass the same checks as English before it ships: fewer than 14 wrong words in every 100 on everyday speech (for languages written without spaces between words, characters are counted instead), less than a fifth of one CPU core, under 380 MB of memory and a download under 150 MB; and, on speech that people transcribed, fewer than 25 wrong words in every 100.` },
     ...(ready ? [{ note: `${ready} of ${total} ${plural(ready, "is", "are")} ready: download ${plural(ready, "it", "them")} in NowCaption 1.2.5 or newer (Chinese: 1.2.6 or newer), under More options → Languages.` }] : []),
     { p: "Want yours first? Ask for it on GitHub (you'll need a free GitHub account). I'll move it to the front of the queue and reply to you there when I start on it." },
   ];

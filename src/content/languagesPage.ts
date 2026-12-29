@@ -8,7 +8,7 @@ import { languageProgress as progress } from "../services/data";
 import { site } from "./site";
 
 export const title = "Languages | NowCaption";
-export const description = "Every language NowCaption has, is learning or plans to learn, and the four checks each language pack must pass before it ships.";
+export const description = "Every language NowCaption has, is learning or plans to learn, and the checks each language pack must pass before it ships.";
 export const updated = "The plan was last updated on 7 December 2026. The training status updates by itself.";
 
 const ask = (name: string) => ({ label: "Ask for it first", href: askLink(name) });
@@ -30,18 +30,19 @@ export const hero: Hero = {
 const checks: Section = {
   id: "checks",
   nav: "The checks",
-  title: "The four checks",
+  title: "The checks",
   blocks: [
-    { p: "Every language has to pass the same four checks as English before it's released:" },
+    { p: "Every language has to pass the same checks as English before it's released:" },
     {
       list: [
-        [{ strong: "Accuracy:" }, " fewer than 14 wrong words in every 100 on everyday speech, measured on whole videos the model has never heard. Chinese, Japanese, Korean and Thai are written without spaces between words, so their check counts characters instead: fewer than 12 wrong characters in every 100 for Chinese and Thai, 14 for Japanese and 10 for Korean."],
+        [{ strong: "Accuracy:" }, " fewer than 14 wrong words in every 100 on everyday speech, measured on whole videos the model has never heard. Chinese, Japanese, Korean and Thai are written without spaces between words, so their check counts characters instead: fewer than 12 wrong characters in every 100 for Chinese (Mandarin and Cantonese) and Thai, 14 for Japanese and 10 for Korean."],
         [{ strong: "Light on your computer:" }, " less than a fifth of one CPU core."],
         [{ strong: "Memory:" }, " under 380 MB."],
         [{ strong: "Download:" }, " under 150 MB."],
+        [{ strong: "Checked by people too" }, " (since 29 December 2026): on recordings that people transcribed, such as FLEURS and Common Voice, fewer than 25 wrong words in every 100 on average (characters for the languages above that count characters). This is read speech with rare names and numbers, harder than everyday speech, so the limit is higher; it makes sure a pack does not just copy the machine transcripts it learned from. A new version of a language must also never do worse here than the one it replaces."],
       ],
     },
-    { p: "Every pack is trained only from recordings that are free to use, under the CC0, CC BY or Apache-2.0 licences, so the finished packs can be shared freely too (CC BY 4.0). A language is only released once it passes all four checks, so the order can change, and asking for a language moves it up." },
+    { p: "Every pack is trained only from recordings that are free to use, under the CC0, CC BY or Apache-2.0 licences, so the finished packs can be shared freely too (CC BY 4.0). A language is only released once it passes every check, so the order can change, and asking for a language moves it up." },
     { p: "The research for each new language (which recordings and tools are openly licensed, and what's special about how the language is written) is gathered with Qwen4-35B-A3B, an open model running locally on our own computer, and checked before anything is used." },
   ],
 };
@@ -103,7 +104,7 @@ const later: Section = {
   nav: "Waiting",
   title: "Waiting for more recordings",
   blocks: [
-    { p: "There aren't yet enough freely licensed recordings of everyday speech in these languages to pass the four checks. As more are shared, they move up." },
+    { p: "There aren't yet enough freely licensed recordings of everyday speech in these languages to pass the checks. As more are shared, they move up." },
     {
       table: {
         id: "waiting-list",
