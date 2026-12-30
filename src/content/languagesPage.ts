@@ -55,7 +55,7 @@ const notes: Record<string, string> = {
   "Bulgarian": "Works in NowCaption 1.2.5 or newer. Everyday online speech, parliament speech and read speech, in Cyrillic.",
   "Turkish": "Thousands of hours of openly licensed recordings.",
   "Indonesian": "Works in NowCaption 1.2.5 or newer. Everyday online speech and read speech, in Indonesian's own spelling.",
-  "Vietnamese": "Thousands of hours of openly licensed recordings.",
+  "Vietnamese": "Works in NowCaption 1.2.5 or newer. Everyday online speech and read speech.",
   "Catalan": "Thousands of hours of donated recordings, and it can start from the Spanish pack.",
   "Hindi": "About 1,800 hours of openly licensed videos with subtitles; needs NowCaption 1.2.27 or newer, which brings a font for its script.",
   "Estonian": "Can start from the Finnish pack.",
