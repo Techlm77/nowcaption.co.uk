@@ -76,7 +76,7 @@ export const modelsSection: Section | null = models ? {
         [{ strong: "Time per 80 ms step (p95)" }, ": how long the slowest 5% of the 80 ms steps take to compute. Well under 80 ms means captions never fall behind."],
         [{ strong: "Model files" }, ": the size of the model on disk (the download is a little smaller, compressed)."],
         [`CPU, RAM and time per step were measured with ${models.method}, on ${models.machine}, ${models.measured}.`],
-        [{ strong: "Trained on" }, ": Arabic and Bulgarian from start to finish on an AMD Radeon AI PRO R9700 graphics card (32 GB) in our desktop PC, as was the start of the Chinese model's training; English and the other languages on an NVIDIA GeForce RTX 5060 Ti (16 GB) in a second computer."],
+        [{ strong: "Trained on" }, ": Arabic, Bulgarian and Lithuanian from start to finish on an AMD Radeon AI PRO R9700 graphics card (32 GB) in our desktop PC, as was the start of the Chinese model's training; English, Vietnamese and the other languages on an NVIDIA GeForce RTX 5060 Ti (16 GB) in a second computer."],
       ],
     },
     ...(models.pi5 && piGap !== null ? [
