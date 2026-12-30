@@ -1,14 +1,14 @@
 {
   "github": {
-    "stars": 39,
+    "stars": 40,
     "forks": 2,
-    "downloads": 798,
+    "downloads": 833,
     "latest": {
-      "tag": "v1.2.33",
-      "name": "NowCaption 1.2.33",
-      "published": "2026-12-28T16:36:44Z",
-      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.33",
-      "version": "1.2.33"
+      "tag": "v1.2.34",
+      "name": "NowCaption 1.2.34",
+      "published": "2026-12-30T00:54:58Z",
+      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.34",
+      "version": "1.2.34"
     },
     "releases": [
       {
@@ -418,14 +418,20 @@
         "name": "NowCaption 1.2.33",
         "published": "2026-12-28T16:36:44Z",
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.33"
+      },
+      {
+        "tag": "v1.2.34",
+        "name": "NowCaption 1.2.34",
+        "published": "2026-12-30T00:54:58Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.34"
       }
     ],
-    "fetched": "2026-12-28T16:44:53.370Z"
+    "fetched": "2026-12-30T01:12:40.122Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-28T15:54:57Z",
+    "updated": "2026-12-30T00:17:18Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -450,7 +456,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-28T16:44:30.000Z",
+    "updated": "2026-12-30T01:05:56.000Z",
     "languages": [
       {
         "code": "es",
@@ -594,52 +600,75 @@
         "estimate": "2026-12-31"
       },
       {
+        "code": "lt",
+        "name": "Lithuanian",
+        "status": "ready"
+      },
+      {
         "code": "ca",
         "name": "Catalan",
         "status": "next",
-        "estimate": "2027-01-03"
-      },
-      {
-        "code": "et",
-        "name": "Estonian",
-        "status": "next",
-        "estimate": "2027-01-06"
-      },
-      {
-        "code": "lv",
-        "name": "Latvian",
-        "status": "next",
         "estimate": "2027-01-08"
-      },
-      {
-        "code": "lt",
-        "name": "Lithuanian",
-        "status": "next",
-        "estimate": "2027-01-11"
-      },
-      {
-        "code": "sl",
-        "name": "Slovenian",
-        "status": "next",
-        "estimate": "2027-01-13"
-      },
-      {
-        "code": "nb",
-        "name": "Norwegian (Bokmål)",
-        "status": "next",
-        "estimate": "2027-01-16"
       },
       {
         "code": "ko",
         "name": "Korean",
         "status": "next",
-        "estimate": "2027-01-23"
+        "estimate": "2027-01-07"
       },
       {
         "code": "th",
         "name": "Thai",
         "status": "next",
-        "estimate": "2027-01-31"
+        "estimate": "2027-01-13"
+      },
+      {
+        "code": "fil",
+        "name": "Filipino",
+        "status": "next",
+        "estimate": "2027-01-17"
+      },
+      {
+        "code": "nb",
+        "name": "Norwegian (Bokmål)",
+        "status": "next",
+        "estimate": "2027-01-22"
+      },
+      {
+        "code": "yue",
+        "name": "Cantonese",
+        "status": "next",
+        "estimate": "2027-01-26"
+      },
+      {
+        "code": "ms",
+        "name": "Malay",
+        "status": "next",
+        "estimate": "2027-01-29"
+      },
+      {
+        "code": "sr",
+        "name": "Serbian",
+        "status": "next",
+        "estimate": "2027-02-01"
+      },
+      {
+        "code": "et",
+        "name": "Estonian",
+        "status": "next",
+        "estimate": "2027-02-04"
+      },
+      {
+        "code": "lv",
+        "name": "Latvian",
+        "status": "next",
+        "estimate": "2027-02-06"
+      },
+      {
+        "code": "sl",
+        "name": "Slovenian",
+        "status": "next",
+        "estimate": "2027-02-09"
       }
     ]
   },
@@ -670,7 +699,7 @@
         "working": false
       }
     },
-    "fetched": "2026-12-28T16:44:54.668Z"
+    "fetched": "2026-12-30T01:12:40.939Z"
   },
   "models": {
     "rows": [
@@ -1405,6 +1434,46 @@
         }
       },
       {
+        "id": "nowcaption-lt-v1",
+        "language": "lt",
+        "name": "Lithuanian",
+        "native": "Lietuvių",
+        "version": 1,
+        "packaged": "2026-12-30",
+        "licence": "CC-BY-4.0",
+        "measure": "wer",
+        "youtube": 11.92,
+        "average": 20.28,
+        "sets": {
+          "youtube": 11.92,
+          "fleurs": 22.76,
+          "voxpopuli": 26.98,
+          "commonvoice": 19.46,
+          "youtube_b": 11.97
+        },
+        "cpu_cores": 0.063,
+        "ram_mb": 316,
+        "step_p95_ms": 10.9,
+        "footprint_source": "manifest",
+        "onnx_mb": 129.1,
+        "download_bytes": 129148475,
+        "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/lithuanian-v1/README.txt",
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.211,
+          "ram_mb": 309,
+          "step_p95_ms": 34.3,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 12.35,
+            "pc": 12.42,
+            "clips": 400,
+            "same_text_clips": 349
+          }
+        }
+      },
+      {
         "id": "nowcaption-fa-v1",
         "language": "fa",
         "name": "Persian",
@@ -1880,6 +1949,6 @@
       "machine": "a Raspberry Pi 5 with 4 GB of memory, running Debian 13 (64-bit)",
       "errors_method": "NowCaption's own recognition (the desktop app's, version 1.2.30, sherpa-onnx 2.0.1 on one thread) on the test clips played as one live stream, on the Raspberry Pi 5 and on a PC (x86-64), scored the same way as the models' own tests"
     },
-    "fetched": "2026-12-28T16:45:00.912Z"
+    "fetched": "2026-12-30T01:12:47.033Z"
   }
 }
