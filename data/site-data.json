@@ -2,13 +2,13 @@
   "github": {
     "stars": 40,
     "forks": 2,
-    "downloads": 864,
+    "downloads": 868,
     "latest": {
-      "tag": "v1.2.37",
-      "name": "NowCaption 1.2.37",
-      "published": "2026-12-30T22:18:14Z",
-      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.37",
-      "version": "1.2.37"
+      "tag": "v1.2.38",
+      "name": "NowCaption 1.2.38",
+      "published": "2026-12-30T22:57:47Z",
+      "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.38",
+      "version": "1.2.38"
     },
     "releases": [
       {
@@ -442,9 +442,15 @@
         "name": "NowCaption 1.2.37",
         "published": "2026-12-30T22:18:14Z",
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.37"
+      },
+      {
+        "tag": "v1.2.38",
+        "name": "NowCaption 1.2.38",
+        "published": "2026-12-30T22:57:47Z",
+        "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.38"
       }
     ],
-    "fetched": "2026-12-30T22:35:40.134Z"
+    "fetched": "2026-12-30T23:05:31.634Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
@@ -474,7 +480,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-30T22:29:45.000Z",
+    "updated": "2026-12-30T23:03:01.000Z",
     "languages": [
       {
         "code": "es",
@@ -716,7 +722,7 @@
         "working": false
       }
     },
-    "fetched": "2026-12-30T22:35:40.878Z"
+    "fetched": "2026-12-30T23:05:32.334Z"
   },
   "models": {
     "rows": [
@@ -2005,6 +2011,6 @@
       "machine": "a Raspberry Pi 5 with 4 GB of memory, running Debian 13 (64-bit)",
       "errors_method": "NowCaption's own recognition (the desktop app's, version 1.2.30, sherpa-onnx 2.0.1 on one thread) on the test clips played as one live stream, on the Raspberry Pi 5 and on a PC (x86-64), scored the same way as the models' own tests"
     },
-    "fetched": "2026-12-30T22:35:45.044Z"
+    "fetched": "2026-12-30T23:05:39.637Z"
   }
 }
