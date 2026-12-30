@@ -1,6 +1,6 @@
 {
- "_about": "The same speech models on a Raspberry Pi 5, for nowcaption.co.uk's models table: CPU, RAM and time per 80 ms step on 1 thread, as NowCaption runs a model, and the errors on each language's YouTube test (for English, 40 FLEURS test clips) on the Pi 5 and on a PC from the same clips. Made by make_site_data.py from the Pi 5 test of 27 and 28 December 2026.",
- "measured": "on 27 and 28 December 2026",
+ "_about": "The same speech models on a Raspberry Pi 5, for nowcaption.co.uk's models table: CPU, RAM and time per 80 ms step on 1 thread, as NowCaption runs a model, and the errors on each language's YouTube test (for English, 40 FLEURS test clips) on the Pi 5 and on a PC from the same clips. Made by make_site_data.py from the Pi 5 test of 27 to 30 December 2026.",
+ "measured": "from 27 to 30 December 2026",
  "method": "NowCaption's footprint script (sherpa-onnx 2.0.1 on one thread, 120 s of FLEURS test speech fed in 80 ms pieces, the median of 5 runs)",
  "machine": "a Raspberry Pi 5 with 4 GB of memory, running Debian 13 (64-bit)",
  "errors_method": "NowCaption's own recognition (the desktop app's, version 1.2.30, sherpa-onnx 2.0.1 on one thread) on the test clips played as one live stream, on the Raspberry Pi 5 and on a PC (x86-64), scored the same way as the models' own tests",
@@ -479,6 +479,19 @@
     "pc": 22.81,
     "clips": 40,
     "same_text_clips": 32
+   }
+  },
+  "nowcaption-vi-v1": {
+   "cpu_cores": 0.212,
+   "ram_mb": 309,
+   "step_p95_ms": 34.6,
+   "runs": 5,
+   "youtube_test": {
+    "measure": "wer",
+    "pi5": 5.87,
+    "pc": 5.88,
+    "clips": 400,
+    "same_text_clips": 340
    }
   },
   "nowcaption-zh-v3": {

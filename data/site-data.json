@@ -2,7 +2,7 @@
   "github": {
     "stars": 40,
     "forks": 2,
-    "downloads": 833,
+    "downloads": 842,
     "latest": {
       "tag": "v1.2.34",
       "name": "NowCaption 1.2.34",
@@ -426,12 +426,12 @@
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.34"
       }
     ],
-    "fetched": "2026-12-30T01:12:40.122Z"
+    "fetched": "2026-12-30T13:18:14.890Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-30T00:17:18Z",
+    "updated": "2026-12-30T12:54:36Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -456,7 +456,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-30T01:05:56.000Z",
+    "updated": "2026-12-30T13:02:15.000Z",
     "languages": [
       {
         "code": "es",
@@ -596,8 +596,7 @@
       {
         "code": "vi",
         "name": "Vietnamese",
-        "status": "training",
-        "estimate": "2026-12-31"
+        "status": "ready"
       },
       {
         "code": "lt",
@@ -608,7 +607,7 @@
         "code": "ca",
         "name": "Catalan",
         "status": "next",
-        "estimate": "2027-01-08"
+        "estimate": "2027-01-07"
       },
       {
         "code": "ko",
@@ -620,55 +619,55 @@
         "code": "th",
         "name": "Thai",
         "status": "next",
-        "estimate": "2027-01-13"
+        "estimate": "2027-01-12"
       },
       {
         "code": "fil",
         "name": "Filipino",
         "status": "next",
-        "estimate": "2027-01-17"
+        "estimate": "2027-01-16"
       },
       {
         "code": "nb",
         "name": "Norwegian (Bokmål)",
         "status": "next",
-        "estimate": "2027-01-22"
+        "estimate": "2027-01-21"
       },
       {
         "code": "yue",
         "name": "Cantonese",
         "status": "next",
-        "estimate": "2027-01-26"
+        "estimate": "2027-01-25"
       },
       {
         "code": "ms",
         "name": "Malay",
         "status": "next",
-        "estimate": "2027-01-29"
+        "estimate": "2027-01-28"
       },
       {
         "code": "sr",
         "name": "Serbian",
         "status": "next",
-        "estimate": "2027-02-01"
+        "estimate": "2027-01-31"
       },
       {
         "code": "et",
         "name": "Estonian",
         "status": "next",
-        "estimate": "2027-02-04"
+        "estimate": "2027-02-02"
       },
       {
         "code": "lv",
         "name": "Latvian",
         "status": "next",
-        "estimate": "2027-02-06"
+        "estimate": "2027-02-05"
       },
       {
         "code": "sl",
         "name": "Slovenian",
         "status": "next",
-        "estimate": "2027-02-09"
+        "estimate": "2027-02-07"
       }
     ]
   },
@@ -699,7 +698,7 @@
         "working": false
       }
     },
-    "fetched": "2026-12-30T01:12:40.939Z"
+    "fetched": "2026-12-30T13:18:15.893Z"
   },
   "models": {
     "rows": [
@@ -1914,6 +1913,45 @@
             "same_text_clips": 32
           }
         }
+      },
+      {
+        "id": "nowcaption-vi-v1",
+        "language": "vi",
+        "name": "Vietnamese",
+        "native": "Tiếng Việt",
+        "version": 1,
+        "packaged": "2026-12-30",
+        "licence": "CC-BY-4.0",
+        "measure": "wer",
+        "youtube": 5.81,
+        "average": 14.1,
+        "sets": {
+          "youtube": 5.81,
+          "fleurs": 15.06,
+          "commonvoice": 21.44,
+          "youtube_b": 5.65
+        },
+        "cpu_cores": 0.063,
+        "ram_mb": 322,
+        "step_p95_ms": 10.8,
+        "footprint_source": "manifest",
+        "onnx_mb": 129.1,
+        "download_bytes": 129150473,
+        "readme": "https://huggingface.co/Techlm77/nowcaption-models/resolve/main/vietnamese-v1/README.txt",
+        "notes": null,
+        "pi5": {
+          "cpu_cores": 0.212,
+          "ram_mb": 309,
+          "step_p95_ms": 34.6,
+          "runs": 5,
+          "youtube_test": {
+            "measure": "wer",
+            "pi5": 5.87,
+            "pc": 5.88,
+            "clips": 400,
+            "same_text_clips": 340
+          }
+        }
       }
     ],
     "english": {
@@ -1945,10 +1983,10 @@
     "machine": "an AMD Ryzen 9 7900X",
     "pi5": {
       "method": "NowCaption's footprint script (sherpa-onnx 2.0.1 on one thread, 120 s of FLEURS test speech fed in 80 ms pieces, the median of 5 runs)",
-      "measured": "on 27 and 28 December 2026",
+      "measured": "from 27 to 30 December 2026",
       "machine": "a Raspberry Pi 5 with 4 GB of memory, running Debian 13 (64-bit)",
       "errors_method": "NowCaption's own recognition (the desktop app's, version 1.2.30, sherpa-onnx 2.0.1 on one thread) on the test clips played as one live stream, on the Raspberry Pi 5 and on a PC (x86-64), scored the same way as the models' own tests"
     },
-    "fetched": "2026-12-30T01:12:47.033Z"
+    "fetched": "2026-12-30T13:18:22.971Z"
   }
 }
