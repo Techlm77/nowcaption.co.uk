@@ -60,7 +60,7 @@ const notes: Record<string, string> = {
   "Hindi": "About 1,800 hours of openly licensed videos with subtitles; needs NowCaption 1.2.27 or newer, which brings a font for its script.",
   "Estonian": "Can start from the Finnish pack.",
   "Latvian": "Many donated recordings of read speech.",
-  "Lithuanian": "Mostly recordings of formal speech so far.",
+  "Lithuanian": "Works in NowCaption 1.2.5 or newer. Everyday online speech, parliament speech and read speech.",
   "Slovenian": "Can start from a Croatian starting model.",
   "Norwegian (Bokmål)": "Can start from the Danish or Swedish pack.",
   "Arabic": "Needs NowCaption 1.2.16 or newer; reads right to left. Modern Standard Arabic and everyday online speech.",
