@@ -426,12 +426,12 @@
         "url": "https://github.com/Techlm77/NowCaption/releases/tag/v1.2.34"
       }
     ],
-    "fetched": "2026-12-30T13:18:14.890Z"
+    "fetched": "2026-12-30T14:41:54.953Z"
   },
   "reviews": {
     "app_id": "io.github.Techlm77.NowCaption",
     "source": "GNOME Open Desktop Ratings (used by KDE Discover and GNOME Software)",
-    "updated": "2026-12-30T12:54:36Z",
+    "updated": "2026-12-30T13:56:01Z",
     "ratings": {
       "count": 1,
       "average": 5,
@@ -456,7 +456,7 @@
     ]
   },
   "training": {
-    "updated": "2026-12-30T13:02:15.000Z",
+    "updated": "2026-12-30T14:31:00.000Z",
     "languages": [
       {
         "code": "es",
@@ -698,7 +698,7 @@
         "working": false
       }
     },
-    "fetched": "2026-12-30T13:18:15.893Z"
+    "fetched": "2026-12-30T14:41:55.756Z"
   },
   "models": {
     "rows": [
@@ -1987,6 +1987,6 @@
       "machine": "a Raspberry Pi 5 with 4 GB of memory, running Debian 13 (64-bit)",
       "errors_method": "NowCaption's own recognition (the desktop app's, version 1.2.30, sherpa-onnx 2.0.1 on one thread) on the test clips played as one live stream, on the Raspberry Pi 5 and on a PC (x86-64), scored the same way as the models' own tests"
     },
-    "fetched": "2026-12-30T13:18:22.971Z"
+    "fetched": "2026-12-30T14:42:04.638Z"
   }
 }

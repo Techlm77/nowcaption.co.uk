@@ -74,6 +74,9 @@ const readyNotes: Record<string, string> = {
   "Persian": "Needs NowCaption 1.2.16 or newer; reads right to left.",
   "Hebrew": "Needs NowCaption 1.2.16 or newer; reads right to left. A first version.",
   "Japanese": "Needs NowCaption 1.2.18 or newer, which brings its own Japanese font.",
+  "Arabic": "Needs NowCaption 1.2.16 or newer; reads right to left.",
+  "Hindi": "Needs NowCaption 1.2.27 or newer, which brings a font for its script.",
+  "Vietnamese": "Puts punctuation in about 4 of 10 lines of everyday speech, so many caption lines end without a full stop. Capitals with two marks (Ỗ, Ễ) show whole from NowCaption 1.2.35.",
 };
 const withNotes = list.map((language) => ({ ...language, note: (language.state === "ready" ? readyNotes : notes)[language.name] }));
 const group = (state: string, h3: string, id: string, label: string): Block[] => {

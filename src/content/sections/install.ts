@@ -119,7 +119,7 @@ export const use: Section = {
     },
     {
       p: [
-        { strong: `New in ${latest.version}.` },
+        { strong: "Since 1.2.4." },
         " A word said several times in a row, such as “no no no”, no longer shows many more copies than were said. More options and the transcript fit laptop screens such as 1366×768, and the menu always fits on screen. On Debian 12, desktop audio now captions what you hear instead of the microphone. And one optional command lets the Flatpak dock on Hyprland, Sway and COSMIC (see ",
         { label: "Where it runs", href: "#platforms" },
         ").",
