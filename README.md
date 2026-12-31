@@ -14,7 +14,7 @@ captions for Linux, by Techlm77.
 
 - **This repository** holds the website's source code. To change or build it, see
   [Working on the site](docs/maintaining.md).
-- **Always up to date:** the site rebuilds every hour, with the latest release, GitHub numbers,
+- **Kept up to date:** the site rebuilds every hour, with the latest release, GitHub numbers,
   reviews and language progress.
 - **Private:** visitors' browsers only load files from nowcaption.co.uk, with no cookies, analytics,
   adverts or trackers (see the [privacy note](https://nowcaption.co.uk/privacy/)).

@@ -1,16 +1,17 @@
 # Working on the site
 
 How to build, change and publish nowcaption.co.uk. For what the site is, see the
-[README](../README.md). For how the build works, [what is on each page](structure.md#the-pages) and
-[where things are](structure.md#where-things-are) in the source, see
+[README](../README.md); for the build, the pages and the source tree, see
 [How the site is put together](structure.md).
 
-- [How it's built](#how-its-built)
+- [Build and preview](#build-and-preview)
 - [The numbers and the languages' status](#the-numbers-and-the-languages-status)
 - [How to...](#how-to) change words, sections, pages, FAQs, charts and the look
 - [Deploy](#deploy)
 
-## How it's built
+<a id="how-its-built"></a>
+
+## Build and preview
 
 You need Node 20 or newer, nothing else.
 
@@ -21,8 +22,9 @@ npm run build     # type-check, then build everything into dist/
 npm run preview   # http://127.0.0.1:8795/
 ```
 
-[The build](structure.md#the-build) writes each page out as finished HTML, and stops with a message if
-a link between the pages doesn't land on anything.
+[The build](structure.md#the-build) writes each page out as finished HTML. It stops with a message if a
+[link between the pages](structure.md#links-between-the-pages), or an address in
+`src/content/oldLinks.ts`, doesn't land on anything.
 
 ## The numbers and the languages' status
 
@@ -97,9 +99,9 @@ its FAQ data for search engines (add `schema: false` to leave it out of the data
 
 Use a `{ chart: { ... } }` block:
 
-- `bars` for one bar per row, or `series` and `rows` to compare two versions;
-- `max` is the value a full-length bar stands for;
-- `ours: true` marks NowCaption's bars.
+- `bars` for one bar per row, or `series` and `rows` to compare two versions
+- `max` is the value a full-length bar stands for
+- `ours: true` marks NowCaption's bars
 
 ### Change the look
 
