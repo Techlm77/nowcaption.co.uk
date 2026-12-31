@@ -10,11 +10,14 @@ captions for Linux, by Techlm77.
 - **See which languages are coming, and ask for yours first:**
   [nowcaption.co.uk/languages](https://nowcaption.co.uk/languages/)
 
-This repository holds the website's source code ([notes for changing it](docs/maintaining.md)). The
-site rebuilds every hour, so the latest release, GitHub
-numbers, reviews and language progress stay up to date. Visitors' browsers only load files from
-nowcaption.co.uk, with no cookies, analytics, adverts or trackers (see the
-[privacy note](https://nowcaption.co.uk/privacy/)).
+## About the site
+
+- **This repository** holds the website's source code. To change or build it, see
+  [Working on the site](docs/maintaining.md).
+- **Always up to date:** the site rebuilds every hour, with the latest release, GitHub numbers,
+  reviews and language progress.
+- **Private:** visitors' browsers only load files from nowcaption.co.uk, with no cookies, analytics,
+  adverts or trackers (see the [privacy note](https://nowcaption.co.uk/privacy/)).
 
 ## Thanks
 
@@ -25,4 +28,4 @@ Their notices are kept in the built site at `/assets/licenses.txt`.
 
 ## Licence
 
-The website's code is MIT licensed (see `LICENSE`). NowCaption™ is a trademark of Techlm77.
+The website's code is MIT licensed (see [LICENSE](LICENSE)). NowCaption™ is a trademark of Techlm77.
